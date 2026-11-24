@@ -23,7 +23,7 @@
         "build": "pnpm run build:electron && pnpm run build:remote",
         "build:electron": "cross-env NODE_OPTIONS=--max-old-space-size=4096 electron-vite build",
         "build:remote": "vite build --config remote.vite.config.ts",
-        "build:web": "vite build --config web.vite.config.ts",
+        "build:web": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vite build --config web.vite.config.ts",
         "dev": "electron-vite dev",
         "dev:remote": "vite dev --config remote.vite.config.ts",
         "dev:validate-api": "cross-env VITE_VALIDATE_API_RESPONSES=true electron-vite dev",
