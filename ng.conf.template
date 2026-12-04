@@ -11,7 +11,7 @@ server {
   gzip_min_length   256;
   gzip_vary         on;
   gzip_proxied      expired no-cache no-store private auth;
-  gzip_types        text/plain text/css application/json application/javascript application/x-javascript text/xml application/xml application/xml+rss text/javascript application/manifest+json;
+  gzip_types        text/plain text/css application/json application/javascript application/x-javascript application/manifest+json application/wasm text/xml application/xml application/xml+rss text/javascript;
   gzip_comp_level   9;
 
   location = /healthz {
@@ -34,9 +34,15 @@ server {
     add_header Cache-Control "public, max-age=31536000, immutable" always;
   }
 
-  location ~ ^${PUBLIC_PATH}/?settings\.js$ {
+  location ~ ^${PUBLIC_PATH}(sw\.js|registerSW\.js|manifest\.webmanifest)$ {
+    root /usr/share/nginx/html;
+    try_files /$1 =404;
+    include /etc/nginx/conf.d/security-headers.inc;
+    add_header Cache-Control "no-cache" always;
+  }
+
+  location = ${PUBLIC_PATH}settings.js {
     alias /etc/nginx/conf.d/settings.js;
-    default_type application/javascript;
     include /etc/nginx/conf.d/security-headers.inc;
     add_header Cache-Control "no-store" always;
   }

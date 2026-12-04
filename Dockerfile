@@ -1,5 +1,5 @@
 # --- Builder stage
-FROM node:24.11.1-alpine3.22 AS builder
+FROM node:24.22.3-alpine3.24 AS builder
 WORKDIR /app
 
 # Copy package.json first to cache node_modules
@@ -15,18 +15,19 @@ COPY . .
 RUN NODE_OPTIONS=--max-old-space-size=8192 pnpm run build:web
 
 # --- Production stage
-FROM nginxinc/nginx-unprivileged:1.29.3-alpine3.22-slim
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24-slim
 
 LABEL org.opencontainers.image.title="SpotyLight" \
       org.opencontainers.image.description="Client musicale self-hosted per Navidrome, installabile come app" \
       org.opencontainers.image.source="https://github.com/LightYagami28/spotylight" \
-      org.opencontainers.image.licenses="GPL-3.0"
+      org.opencontainers.image.url="https://github.com/LightYagami28/spotylight" \
+      org.opencontainers.image.licenses="GPL-3.0-only"
 
 COPY --chown=nginx:nginx --from=builder /app/out/web /usr/share/nginx/html
-COPY --chown=nginx:nginx ./settings.js.template /etc/nginx/spotylight/settings.js.template
+COPY --chown=nginx:nginx ./settings.js.template /etc/spotylight/settings.js.template
+COPY --chown=nginx:nginx --chmod=755 ./docker/40-spotylight-settings.sh /docker-entrypoint.d/40-spotylight-settings.sh
 COPY --chown=nginx:nginx ng.conf.template /etc/nginx/templates/default.conf.template
 COPY --chown=nginx:nginx security-headers.inc.template /etc/nginx/templates/security-headers.inc.template
-COPY --chmod=755 docker/40-spotylight-settings.sh /docker-entrypoint.d/40-spotylight-settings.sh
 
 ENV SERVER_LOCK=false SERVER_NAME="" SERVER_TYPE="" SERVER_URL="" REMOTE_URL=""
 ENV LEGACY_AUTHENTICATION="" ANALYTICS_DISABLED="" PUBLIC_PATH="/" CSP_EXTRA_SRC=""
