@@ -1,14 +1,12 @@
 import { ReactNode } from 'react';
 
 // Inspired by https://github.com/navidrome/navidrome/blob/c530ccf13854e3a840ddf63eef5e2323fbe2827d/ui/src/common/AnchorMe.js
-// eslint-disable-next-line security/detect-unsafe-regex -- bounded quantifiers ({1,32}) prevent catastrophic backtracking
 const URL_REGEX =
     /((?:https?:\/\/)?(?:[\w-]{1,32}(?:\.[\w-]{1,32})+)(?:\/[\w\-./?%&=][^\s.|]*)?)/g;
 
 export const replaceURLWithHTMLLinks = (text: string) => {
-    // eslint-disable-next-line security/detect-non-literal-regexp -- source is derived from a static bounded literal
-    const urlRegex = new RegExp(URL_REGEX.source, 'g');
-    const matches = text.matchAll(urlRegex);
+    URL_REGEX.lastIndex = 0;
+    const matches = text.matchAll(URL_REGEX);
     const elements: (ReactNode | string)[] = [];
     let lastIndex = 0;
 

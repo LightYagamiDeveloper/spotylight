@@ -77,22 +77,42 @@ const forwardToElectronLog = (level: LogSeverity, message: string, meta?: any, c
         return;
     }
 
-    const logByLevel = (lvl: LogLevel, msg: string, extra?: unknown) => {
+    const logByLevel = (lvl: LogSeverity, msg: string, extra?: unknown) => {
         switch (lvl) {
             case 'debug':
-                return extra !== undefined ? electronLog.debug(msg, extra) : electronLog.debug(msg);
+                if (extra !== undefined) {
+                    electronLog.debug(msg, extra);
+                } else {
+                    electronLog.debug(msg);
+                }
+                return;
             case 'error':
-                return extra !== undefined ? electronLog.error(msg, extra) : electronLog.error(msg);
+                if (extra !== undefined) {
+                    electronLog.error(msg, extra);
+                } else {
+                    electronLog.error(msg);
+                }
+                return;
             case 'info':
-                return extra !== undefined ? electronLog.info(msg, extra) : electronLog.info(msg);
-            case 'verbose':
-                return extra !== undefined
-                    ? electronLog.verbose(msg, extra)
-                    : electronLog.verbose(msg);
+                if (extra !== undefined) {
+                    electronLog.info(msg, extra);
+                } else {
+                    electronLog.info(msg);
+                }
+                return;
             case 'warn':
-                return extra !== undefined ? electronLog.warn(msg, extra) : electronLog.warn(msg);
+                if (extra !== undefined) {
+                    electronLog.warn(msg, extra);
+                } else {
+                    electronLog.warn(msg);
+                }
+                return;
             default:
-                return extra !== undefined ? electronLog.info(msg, extra) : electronLog.info(msg);
+                if (extra !== undefined) {
+                    electronLog.info(msg, extra);
+                } else {
+                    electronLog.info(msg);
+                }
         }
     };
 

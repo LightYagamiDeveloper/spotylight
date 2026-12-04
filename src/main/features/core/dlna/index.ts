@@ -655,15 +655,30 @@ function getActiveProxyState(uri: string) {
     return null;
 }
 
-function escapeRegExp(value: string): string {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function getAttr(attrString: string, name: string): string {
-    const safeName = escapeRegExp(name);
-    // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- attribute name is escaped before RegExp construction
-    const m = attrString.match(new RegExp(`\\b${safeName}=["']([^"']*)["']`, 'i'));
-    return m ? m[1] : '';
+    const lower = attrString.toLowerCase();
+    const needle = name.toLowerCase();
+    let pos = 0;
+
+    while (pos < lower.length) {
+        const idx = lower.indexOf(needle, pos);
+        if (idx === -1) return '';
+
+        const before = idx === 0 ? ' ' : lower[idx - 1];
+        const afterIdx = idx + needle.length;
+        const isBoundary = !/[a-z0-9_-]/i.test(before);
+        if (isBoundary && attrString[afterIdx] === '=') {
+            const quote = attrString[afterIdx + 1];
+            if (quote === '"' || quote === "'") {
+                const end = attrString.indexOf(quote, afterIdx + 2);
+                if (end !== -1) return attrString.slice(afterIdx + 2, end);
+            }
+        }
+
+        pos = idx + 1;
+    }
+
+    return '';
 }
 
 function getEventUrl(device: DlnaDevice): string {

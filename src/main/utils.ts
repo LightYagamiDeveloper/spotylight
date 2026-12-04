@@ -13,9 +13,10 @@ if (process.env.NODE_ENV === 'development') {
     };
 } else {
     resolveHtmlPath = (htmlFileName: string) => {
-        const rendererDir = path.resolve(__dirname, '../renderer/');
+        const rendererDir = path.resolve(__dirname, '../renderer');
         const resolved = path.resolve(rendererDir, htmlFileName);
-        if (!resolved.startsWith(rendererDir)) {
+        const relative = path.relative(rendererDir, resolved);
+        if (relative.startsWith('..') || path.isAbsolute(relative)) {
             throw new Error('Invalid html file path');
         }
         return `file://${resolved}`;

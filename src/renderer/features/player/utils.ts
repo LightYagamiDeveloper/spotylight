@@ -390,8 +390,11 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
         case 'regex': {
             try {
                 const pattern = String(filterValue);
-                if (pattern.length > 256) return false;
-                // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- user-provided filter regex; length-capped and guarded by try/catch
+                // Reject long or nested-quantifier patterns to avoid catastrophic backtracking on user input.
+                const hasNestedQuantifiers =
+                    /(\((?:[^()\\]|\\.)*[+*](?:[^()\\]|\\.)*\))[+*{?]/.test(pattern) ||
+                    /([+*?]|\{\d+,?\d*\})\s*[+*?]/.test(pattern);
+                if (pattern.length > 256 || hasNestedQuantifiers) return false;
                 const regex = new RegExp(pattern, 'i');
                 return regex.test(String(songValue));
             } catch {
