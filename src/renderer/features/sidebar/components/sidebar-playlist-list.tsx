@@ -490,7 +490,6 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
         if (filterRegex) {
             try {
                 if (filterRegex.length <= 256) {
-                    // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- user-provided filter regex; length-capped and guarded by try/catch
                     regex = new RegExp(filterRegex, 'i');
                 }
             } catch {
