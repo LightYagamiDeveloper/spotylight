@@ -388,19 +388,12 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
         case 'notContains':
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
         case 'regex': {
-            try {
-                const pattern = String(filterValue);
-                // Reject long or nested-quantifier patterns to avoid catastrophic backtracking on user input.
-                const hasNestedQuantifiers =
-                    /(\((?:[^()\\]|\\.)*[+*](?:[^()\\]|\\.)*\))[+*{?]/.test(pattern) ||
-                    /([+*?]|\{\d+,?\d*\})\s*[+*?]/.test(pattern);
-                if (pattern.length > 256 || hasNestedQuantifiers) return false;
-                const regex = new RegExp(pattern, 'i');
-                return regex.test(String(songValue));
-            } catch {
-                // Invalid regex pattern, don't match
-                return false;
-            }
+            const pattern = String(filterValue);
+            const value = String(songValue);
+            if (pattern.length > 128) return false;
+            // Allow only a safe literal subset to avoid ReDoS from user-controlled regex.
+            if (!/^[A-Za-z0-9 _.,:;!@#%&=+\-]+$/.test(pattern)) return false;
+            return value.toLowerCase().includes(pattern.toLowerCase());
         }
         case 'gt':
             return Number(songValue) > Number(filterValue);

@@ -77,46 +77,13 @@ const forwardToElectronLog = (level: LogSeverity, message: string, meta?: any, c
         return;
     }
 
-    const logByLevel = (lvl: LogSeverity, msg: string, extra?: unknown) => {
-        switch (lvl) {
-            case 'debug':
-                if (extra !== undefined) {
-                    electronLog.debug(msg, extra);
-                } else {
-                    electronLog.debug(msg);
-                }
-                return;
-            case 'error':
-                if (extra !== undefined) {
-                    electronLog.error(msg, extra);
-                } else {
-                    electronLog.error(msg);
-                }
-                return;
-            case 'info':
-                if (extra !== undefined) {
-                    electronLog.info(msg, extra);
-                } else {
-                    electronLog.info(msg);
-                }
-                return;
-            case 'warn':
-                if (extra !== undefined) {
-                    electronLog.warn(msg, extra);
-                } else {
-                    electronLog.warn(msg);
-                }
-                return;
-            default:
-                if (extra !== undefined) {
-                    electronLog.info(msg, extra);
-                } else {
-                    electronLog.info(msg);
-                }
-        }
-    };
-
-    logByLevel(level, forwardMessage, meta);
+    const method: 'debug' | 'error' | 'info' | 'warn' =
+        level === 'debug' || level === 'error' || level === 'info' || level === 'warn' ? level : 'info';
+    if (meta !== undefined) {
+        electronLog[method](forwardMessage, meta);
+    } else {
+        electronLog[method](forwardMessage);
+    }
 };
 
 const syncLogLevelToMain = (level: LogLevel) => {
