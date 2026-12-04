@@ -78,7 +78,9 @@ const forwardToElectronLog = (level: LogSeverity, message: string, meta?: any, c
     }
 
     const method: 'debug' | 'error' | 'info' | 'warn' =
-        level === 'debug' || level === 'error' || level === 'info' || level === 'warn' ? level : 'info';
+        level === 'debug' || level === 'error' || level === 'info' || level === 'warn'
+            ? level
+            : 'info';
     if (meta !== undefined) {
         electronLog[method](forwardMessage, meta);
     } else {

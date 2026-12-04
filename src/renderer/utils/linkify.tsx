@@ -2,8 +2,8 @@ import { ReactNode } from 'react';
 
 const isWord = (ch: string) => /[A-Za-z0-9-]/.test(ch);
 
-const findUrls = (text: string): Array<{ start: number; end: number; value: string }> => {
-    const out: Array<{ start: number; end: number; value: string }> = [];
+const findUrls = (text: string): Array<{ end: number; start: number; value: string }> => {
+    const out: Array<{ end: number; start: number; value: string }> = [];
     let i = 0;
     while (i < text.length) {
         const http = text.startsWith('http://', i) || text.startsWith('https://', i);
@@ -56,7 +56,7 @@ const findUrls = (text: string): Array<{ start: number; end: number; value: stri
         // trim trailing punctuation
         while (end > start && /[.,|)\]]/.test(text[end - 1])) end--;
         const value = text.slice(start, end);
-        if (value.includes('.')) out.push({ start, end, value });
+        if (value.includes('.')) out.push({ end, start, value });
         i = Math.max(end, start + 1);
     }
     return out;
@@ -75,7 +75,12 @@ export const replaceURLWithHTMLLinks = (text: string) => {
 
         const prefix = match.value.startsWith('http') ? '' : 'https://';
         elements.push(
-            <a href={prefix + match.value} key={lastIndex} rel="noopener noreferrer" target="_blank">
+            <a
+                href={prefix + match.value}
+                key={lastIndex}
+                rel="noopener noreferrer"
+                target="_blank"
+            >
                 {match.value}
             </a>,
         );

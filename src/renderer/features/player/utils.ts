@@ -387,16 +387,16 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return Number(songValue) < Number(filterValue);
         case 'notContains':
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
+        case 'gt':
+            return Number(songValue) > Number(filterValue);
         case 'regex': {
             const pattern = String(filterValue);
             const value = String(songValue);
             if (pattern.length > 128) return false;
             // Allow only a safe literal subset to avoid ReDoS from user-controlled regex.
-            if (!/^[A-Za-z0-9 _.,:;!@#%&=+\-]+$/.test(pattern)) return false;
+            if (!/^[A-Za-z0-9 _.,:;!@#%&=+-]+$/.test(pattern)) return false;
             return value.toLowerCase().includes(pattern.toLowerCase());
         }
-        case 'gt':
-            return Number(songValue) > Number(filterValue);
         case 'startsWith':
             return String(songValue).toLowerCase().startsWith(String(filterValue).toLowerCase());
         default:
