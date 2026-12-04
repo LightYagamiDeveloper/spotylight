@@ -40,7 +40,8 @@ export type LyricsQueryResult = {
 
 // Match LRC lyrics format by https://github.com/ustbhuangyi/lyric-parser
 // [mm:ss.SSS] text
-const timeExp = /\[(\d{2,}):(\d{2})(?:\.(\d{2,3}))?]([^\n]+)(\n|$)/g;
+// eslint-disable-next-line security/detect-unsafe-regex -- linear timestamp pattern with no ambiguous nested quantifiers
+const timeExp = /\[(\d{2,}):(\d{2})(?:\.(\d{2,3}))?\]([^\n]+)(\n|$)/g;
 
 // Match karaoke lyrics format returned by NetEase
 // [SSS,???] text

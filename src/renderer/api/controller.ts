@@ -133,6 +133,7 @@ const apiController = <K extends keyof ControllerEndpoint>(
         throw new Error(`No server selected`);
     }
 
+    // nosemgrep: javascript.lang.security.audit.unsafe-dynamic-method.unsafe-dynamic-method -- endpoint is constrained by ControllerEndpoint union and guarded by typeof check below
     const controllerFn = endpoints?.[serverType]?.[endpoint];
 
     if (typeof controllerFn !== 'function') {

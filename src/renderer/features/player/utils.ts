@@ -389,7 +389,10 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
         case 'regex': {
             try {
-                const regex = new RegExp(String(filterValue), 'i');
+                const pattern = String(filterValue);
+                if (pattern.length > 256) return false;
+                // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- user-provided filter regex; length-capped and guarded by try/catch
+                const regex = new RegExp(pattern, 'i');
                 return regex.test(String(songValue));
             } catch {
                 // Invalid regex pattern, don't match

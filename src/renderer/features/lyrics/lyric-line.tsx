@@ -39,15 +39,21 @@ export const LyricLine = memo(
             <Box className={clsx(styles.lyricLine, className)} style={style} {...props}>
                 <Stack gap={0}>
                     {lines.map((line, index) => (
+                        // nosemgrep: javascript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- sanitized via DOMPurify
+                        // eslint-disable-next-line xss/no-mixed-html -- sanitized via DOMPurify
                         <span dangerouslySetInnerHTML={{ __html: sanitize(line) }} key={index} />
                     ))}
                     {romajiText && (
+                        // nosemgrep: javascript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- sanitized via DOMPurify
+                        // eslint-disable-next-line xss/no-mixed-html -- sanitized via DOMPurify
                         <span
                             className={styles.romajiLine}
                             dangerouslySetInnerHTML={{ __html: sanitize(romajiText) }}
                         />
                     )}
                     {translatedText && translatedText !== text && (
+                        // nosemgrep: javascript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- sanitized via DOMPurify
+                        // eslint-disable-next-line xss/no-mixed-html -- sanitized via DOMPurify
                         <span dangerouslySetInnerHTML={{ __html: sanitize(translatedText) }} />
                     )}
                 </Stack>

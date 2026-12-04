@@ -4,9 +4,11 @@ const SANITIZE_OPTIONS: Config = {
     ALLOWED_ATTR: ['href'],
     ALLOWED_TAGS: ['a', 'b', 'div', 'em', 'i', 'p', 'span', 'strong', 'ruby', 'rt', 'rp'],
     // allow http://, https://, and // (mapped to https)
-    ALLOWED_URI_REGEXP: /^(http(s?):)?\/\/.+/i,
+    // eslint-disable-next-line security/detect-unsafe-regex -- anchored URL allowlist with no nested quantifiers
+    ALLOWED_URI_REGEXP: /^(?:https?:)?\/\/.+/i,
 };
 
+// eslint-disable-next-line security/detect-unsafe-regex -- simple lookahead, no nested quantifiers
 const regex = /(url\(["'](?!data:))/gim;
 
 const addStyles = (output: string[], styles: CSSStyleDeclaration) => {

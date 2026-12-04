@@ -55,7 +55,7 @@ const SearchResult = ({ data, isSelected, onClick }: SearchResultProps) => {
     }, [score]);
 
     const cleanId =
-        source === LyricSource.GENIUS ? id.replace(/^((http[s]?|ftp):\/)?\/?([^:/\s]+)/g, '') : id;
+        source === LyricSource.GENIUS ? id.replace(/^https?:\/\/[^/\s]+/i, '') : id;
 
     const syncStatus = useMemo(() => {
         if (isSync === true) {

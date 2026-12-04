@@ -432,7 +432,12 @@ async function ensureEventServer(): Promise<void> {
                 const qs = new URLSearchParams(req.url.split('?')[1] ?? '');
                 const filePath = qs.get('path');
                 const resolvedPath = filePath ? path.resolve(filePath) : '';
-                if (!resolvedPath || !servedTempFiles.has(resolvedPath)) {
+                const tmpRoot = path.resolve(os.tmpdir());
+                if (
+                    !resolvedPath ||
+                    !resolvedPath.startsWith(tmpRoot + path.sep) ||
+                    !servedTempFiles.has(resolvedPath)
+                ) {
                     res.writeHead(403);
                     return res.end();
                 }
@@ -650,8 +655,14 @@ function getActiveProxyState(uri: string) {
     return null;
 }
 
+function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function getAttr(attrString: string, name: string): string {
-    const m = attrString.match(new RegExp(`\\b${name}=["']([^"']*)["']`, 'i'));
+    const safeName = escapeRegExp(name);
+    // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- attribute name is escaped before RegExp construction
+    const m = attrString.match(new RegExp(`\\b${safeName}=["']([^"']*)["']`, 'i'));
     return m ? m[1] : '';
 }
 

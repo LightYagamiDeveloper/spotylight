@@ -47,6 +47,7 @@ const JoinedArtistsComponent = ({
         // Avoid an infinite loop when `artist.name` is an empty string.
         if (!name) continue;
 
+        // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- artist name is escaped via escapeRegex()
         const regex = new RegExp(escapeRegex(name), 'gi');
         let match: null | RegExpExecArray = null;
         while ((match = regex.exec(artistName)) !== null) {
