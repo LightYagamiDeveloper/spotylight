@@ -3,7 +3,7 @@ import { app, ipcMain } from 'electron';
 import { promises, Stats } from 'fs';
 import { readFile } from 'fs/promises';
 import { createServer, IncomingMessage, Server, ServerResponse } from 'http';
-import { join, resolve } from 'path';
+import { resolve, sep } from 'path';
 import { WebSocket, WebSocketServer, Server as WsServer } from 'ws';
 import { deflate, gzip } from 'zlib';
 
@@ -252,7 +252,7 @@ async function serveFile(
         ? resolve(__dirname, '../remote')
         : resolve(__dirname, '../../out/remote');
     const path = resolve(remoteDir, fileName);
-    if (!path.startsWith(remoteDir)) {
+    if (path !== remoteDir && !path.startsWith(remoteDir + sep)) {
         res.statusCode = 403;
         res.setHeader('Content-Type', 'text/plain');
         res.end('Forbidden');

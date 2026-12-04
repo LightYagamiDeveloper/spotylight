@@ -82,13 +82,6 @@ const SEARCH_FETCHERS: Record<LyricSource, SearchFetcher> = {
     [LyricSource.SIMPMUSIC]: searchSimpMusic,
 };
 
-const GET_FETCHERS: Record<LyricSource, GetFetcher> = {
-    [LyricSource.GENIUS]: getGenius,
-    [LyricSource.LRCLIB]: getLrcLib,
-    [LyricSource.NETEASE]: getNetease,
-    [LyricSource.SIMPMUSIC]: getSimpMusic,
-};
-
 const getFetcher = (source: string): GetFetcher | null => {
     switch (source) {
         case LyricSource.GENIUS:

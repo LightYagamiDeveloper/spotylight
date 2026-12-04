@@ -93,12 +93,6 @@ const mpvLog = (
         case 'error':
             log.error(action);
             break;
-        case 'silly':
-            log.silly(action);
-            break;
-        case 'verbose':
-            log.verbose(action);
-            break;
         case 'warn':
             log.warn(action);
             break;
