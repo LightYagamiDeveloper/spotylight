@@ -86,7 +86,20 @@ const mpvLog = (
     }
 
     const level = data.level ?? 'info';
-    log[level](action);
+    switch (level) {
+        case 'debug':
+            log.debug(action);
+            break;
+        case 'error':
+            log.error(action);
+            break;
+        case 'warn':
+            log.warn(action);
+            break;
+        default:
+            log.info(action);
+            break;
+    }
     if (toast) {
         sendToastToRenderer({ message: action, type: toast });
     }

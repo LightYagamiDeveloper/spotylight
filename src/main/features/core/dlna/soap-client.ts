@@ -429,16 +429,27 @@ function escapeXml(unsafe: string): string {
     });
 }
 
+function getTagValue(xml: string, tag: string): null | string {
+    const open = `<${tag}>`;
+    const close = `</${tag}>`;
+    const start = xml.indexOf(open);
+    if (start === -1) return null;
+    const from = start + open.length;
+    const end = xml.indexOf(close, from);
+    if (end === -1) return null;
+    return xml.slice(from, end);
+}
+
 function parseBool(xml: string, tag: string): boolean {
-    const m = xml.match(new RegExp(`<${tag}>(.*?)</${tag}>`));
-    if (!m) return false;
-    const v = m[1].trim().toLowerCase();
+    const value = getTagValue(xml, tag);
+    if (value === null) return false;
+    const v = value.trim().toLowerCase();
     return v === '1' || v === 'true';
 }
 
 function parseInt2(xml: string, tag: string): number {
-    const m = xml.match(new RegExp(`<${tag}>(.*?)</${tag}>`));
-    return m ? parseInt(m[1], 10) : 0;
+    const value = getTagValue(xml, tag);
+    return value ? parseInt(value, 10) : 0;
 }
 
 // Renderers stall: a Yamaha HTR-6067 has taken 7 s to answer SetAVTransportURI and has

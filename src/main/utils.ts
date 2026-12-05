@@ -13,7 +13,15 @@ if (process.env.NODE_ENV === 'development') {
     };
 } else {
     resolveHtmlPath = (htmlFileName: string) => {
-        return `file://${path.resolve(__dirname, '../renderer/', htmlFileName)}`;
+        const rendererDir = path.resolve(__dirname, '../renderer');
+        const resolved = path.resolve(rendererDir, htmlFileName);
+        const relative = path.relative(rendererDir, resolved);
+        const insideRenderer =
+            resolved === rendererDir || resolved.startsWith(rendererDir + path.sep);
+        if (!insideRenderer || relative.startsWith('..') || path.isAbsolute(relative)) {
+            throw new Error('Invalid html file path');
+        }
+        return `file://${resolved}`;
     };
 }
 

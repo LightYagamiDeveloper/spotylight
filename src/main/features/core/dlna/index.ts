@@ -432,7 +432,12 @@ async function ensureEventServer(): Promise<void> {
                 const qs = new URLSearchParams(req.url.split('?')[1] ?? '');
                 const filePath = qs.get('path');
                 const resolvedPath = filePath ? path.resolve(filePath) : '';
-                if (!resolvedPath || !servedTempFiles.has(resolvedPath)) {
+                const tmpRoot = path.resolve(os.tmpdir());
+                if (
+                    !resolvedPath ||
+                    !resolvedPath.startsWith(tmpRoot + path.sep) ||
+                    !servedTempFiles.has(resolvedPath)
+                ) {
                     res.writeHead(403);
                     return res.end();
                 }
@@ -651,8 +656,29 @@ function getActiveProxyState(uri: string) {
 }
 
 function getAttr(attrString: string, name: string): string {
-    const m = attrString.match(new RegExp(`\\b${name}=["']([^"']*)["']`, 'i'));
-    return m ? m[1] : '';
+    const lower = attrString.replace(/[A-Z]/g, (char) => char.toLowerCase());
+    const needle = name.replace(/[A-Z]/g, (char) => char.toLowerCase());
+    let pos = 0;
+
+    while (pos < lower.length) {
+        const idx = lower.indexOf(needle, pos);
+        if (idx === -1) return '';
+
+        const before = idx === 0 ? ' ' : lower[idx - 1];
+        const afterIdx = idx + needle.length;
+        const isBoundary = !/[a-z0-9_-]/i.test(before);
+        if (isBoundary && attrString[afterIdx] === '=') {
+            const quote = attrString[afterIdx + 1];
+            if (quote === '"' || quote === "'") {
+                const end = attrString.indexOf(quote, afterIdx + 2);
+                if (end !== -1) return attrString.slice(afterIdx + 2, end);
+            }
+        }
+
+        pos = idx + 1;
+    }
+
+    return '';
 }
 
 function getEventUrl(device: DlnaDevice): string {
