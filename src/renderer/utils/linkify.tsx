@@ -30,7 +30,7 @@ const findUrls = (text: string): Array<{ end: number; start: number; value: stri
                 continue;
             }
             let j = i;
-            while (j < text.length && isWord(text[j])) j++;
+            while (j < text.length && j - i < 63 && isWord(text[j])) j++;
             if (j >= text.length || text[j] !== '.') {
                 i += 1;
                 continue;
@@ -59,9 +59,21 @@ const findUrls = (text: string): Array<{ end: number; start: number; value: stri
             i += text.startsWith('https://', i) ? 8 : 7;
         }
 
-        // consume domain/path chars for http URLs or rest of domain for bare domains
+        // Consume a URL suffix only after the domain.
         let end = i;
-        while (end < text.length && !isSpace(text[end])) end++;
+        if (!http && text[end] === ':' && text[end + 1] >= '0' && text[end + 1] <= '9') {
+            end++;
+            while (text[end] >= '0' && text[end] <= '9') end++;
+        }
+        if (http || text[end] === '/' || text[end] === '?' || text[end] === '#') {
+            while (
+                end < text.length &&
+                !isSpace(text[end]) &&
+                (http || (text[end] !== ',' && text[end] !== '|'))
+            ) {
+                end++;
+            }
+        }
         // trim trailing punctuation
         while (end > start && isTrailingPunct(text[end - 1])) end--;
         const value = text.slice(start, end);

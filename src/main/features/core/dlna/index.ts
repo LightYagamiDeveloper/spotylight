@@ -656,8 +656,8 @@ function getActiveProxyState(uri: string) {
 }
 
 function getAttr(attrString: string, name: string): string {
-    const lower = attrString.toLowerCase();
-    const needle = name.toLowerCase();
+    const lower = attrString.replace(/[A-Z]/g, (char) => char.toLowerCase());
+    const needle = name.replace(/[A-Z]/g, (char) => char.toLowerCase());
     let pos = 0;
 
     while (pos < lower.length) {

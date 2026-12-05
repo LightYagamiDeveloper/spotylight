@@ -47,6 +47,7 @@ import {
     useSidebarPlaylistSorting,
 } from '/@/renderer/store';
 import { formatDurationString } from '/@/renderer/utils';
+import { compileFilterRegex } from '/@/renderer/utils/filter-regex';
 import { Accordion } from '/@/shared/components/accordion/accordion';
 import { ActionIcon } from '/@/shared/components/action-icon/action-icon';
 import { animationProps } from '/@/shared/components/animations/animation-props';
@@ -486,16 +487,7 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
             return playlistsQuery.data?.items;
         }
 
-        let regex: null | RegExp = null;
-        if (filterRegex) {
-            try {
-                if (filterRegex.length <= 256) {
-                    regex = new RegExp(filterRegex, 'i');
-                }
-            } catch {
-                // Invalid regex, ignore filtering
-            }
-        }
+        const regex = filterRegex ? compileFilterRegex(filterRegex) : null;
 
         const scopedPlaylistItems: Array<Playlist> = [];
 

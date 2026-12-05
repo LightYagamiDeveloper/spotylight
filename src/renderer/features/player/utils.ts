@@ -4,6 +4,7 @@ import { api } from '/@/renderer/api';
 import { queryKeys } from '/@/renderer/api/query-keys';
 import { folderQueries } from '/@/renderer/features/folders/api/folder-api';
 import { PlayerFilter, useSettingsStore } from '/@/renderer/store';
+import { compileFilterRegex } from '/@/renderer/utils/filter-regex';
 import { logger } from '/@/renderer/utils/logger';
 import { resolveSongPath } from '/@/renderer/utils/resolve-song-path';
 import { sortSongList } from '/@/shared/api/utils';
@@ -365,35 +366,11 @@ const getSongFieldValue = (song: Song, field: string): boolean | null | number |
     }
 };
 
-const isSafeRegexPattern = (pattern: string): boolean => {
-    for (let i = 0; i < pattern.length; i++) {
-        const c = pattern.charCodeAt(i);
-        const isDigit = c >= 48 && c <= 57;
-        const isUpper = c >= 65 && c <= 90;
-        const isLower = c >= 97 && c <= 122;
-        const isAllowedSymbol =
-            c === 32 || // space
-            c === 33 || // !
-            c === 35 || // #
-            c === 37 || // %
-            c === 38 || // &
-            c === 43 || // +
-            c === 44 || // ,
-            c === 45 || // -
-            c === 46 || // .
-            c === 58 || // :
-            c === 59 || // ;
-            c === 61 || // =
-            c === 64 || // @
-            c === 95; // _
-        if (!isDigit && !isUpper && !isLower && !isAllowedSymbol) {
-            return false;
-        }
-    }
-    return true;
-};
-
-const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
+const matchesFilter = (
+    song: Song,
+    filter: PlayerFilter,
+    regex: ReturnType<typeof compileFilterRegex>,
+): boolean => {
     const songValue = getSongFieldValue(song, filter.field);
     const filterValue = filter.value;
 
@@ -417,15 +394,8 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return Number(songValue) < Number(filterValue);
         case 'notContains':
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
-        case 'regex': {
-            const pattern = String(filterValue);
-            const value = String(songValue);
-            if (pattern.length > 128 || !isSafeRegexPattern(pattern)) {
-                return false;
-            }
-            // Constrained literal match (no user-controlled regex execution).
-            return value.toLowerCase().includes(pattern.toLowerCase());
-        }
+        case 'regex':
+            return regex?.test(String(songValue)) ?? false;
         case 'startsWith':
             return String(songValue).toLowerCase().startsWith(String(filterValue).toLowerCase());
         default:
@@ -450,12 +420,20 @@ export const filterSongsByPlayerFilters = (songs: Song[], filters: PlayerFilter[
         return songs;
     }
 
+    const regexes = new Map(
+        validFilters
+            .filter((filter) => filter.operator === 'regex')
+            .map((filter) => [filter, compileFilterRegex(String(filter.value))]),
+    );
+
     // Track filtered songs and their matching conditions
     const filteredSongs: Array<{ filter: PlayerFilter; song: Song }> = [];
 
     // Filter OUT songs that match any of the filters (exclude matching songs)
     const filtered = songs.filter((song) => {
-        const matchingFilter = validFilters.find((filter) => matchesFilter(song, filter));
+        const matchingFilter = validFilters.find((filter) =>
+            matchesFilter(song, filter, regexes.get(filter) ?? null),
+        );
         if (matchingFilter) {
             filteredSongs.push({ filter: matchingFilter, song });
             return false;
