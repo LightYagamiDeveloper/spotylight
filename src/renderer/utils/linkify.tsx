@@ -1,6 +1,20 @@
 import { ReactNode } from 'react';
 
-const isWord = (ch: string) => /[A-Za-z0-9-]/.test(ch);
+const isWord = (ch: string) => {
+    if (!ch) return false;
+    const c = ch.charCodeAt(0);
+    return (
+        (c >= 48 && c <= 57) || // 0-9
+        (c >= 65 && c <= 90) || // A-Z
+        (c >= 97 && c <= 122) || // a-z
+        c === 45 // -
+    );
+};
+
+const isSpace = (ch: string) => ch === ' ' || ch === '\n' || ch === '\r' || ch === '\t' || ch === '\f';
+
+const isTrailingPunct = (ch: string) =>
+    ch === '.' || ch === ',' || ch === '|' || ch === ')' || ch === ']';
 
 const findUrls = (text: string): Array<{ end: number; start: number; value: string }> => {
     const out: Array<{ end: number; start: number; value: string }> = [];
@@ -46,15 +60,9 @@ const findUrls = (text: string): Array<{ end: number; start: number; value: stri
 
         // consume domain/path chars for http URLs or rest of domain for bare domains
         let end = i;
-        if (http) {
-            // consume until whitespace
-            while (end < text.length && !/\s/.test(text[end])) end++;
-        } else {
-            // include optional path
-            while (end < text.length && !/\s/.test(text[end])) end++;
-        }
+        while (end < text.length && !isSpace(text[end])) end++;
         // trim trailing punctuation
-        while (end > start && /[.,|)\]]/.test(text[end - 1])) end--;
+        while (end > start && isTrailingPunct(text[end - 1])) end--;
         const value = text.slice(start, end);
         if (value.includes('.')) out.push({ end, start, value });
         i = Math.max(end, start + 1);

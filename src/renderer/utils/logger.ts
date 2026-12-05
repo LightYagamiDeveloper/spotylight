@@ -77,14 +77,34 @@ const forwardToElectronLog = (level: LogSeverity, message: string, meta?: any, c
         return;
     }
 
-    const method: 'debug' | 'error' | 'info' | 'warn' =
-        level === 'debug' || level === 'error' || level === 'info' || level === 'warn'
-            ? level
-            : 'info';
+    if (level === 'debug') {
+        if (meta !== undefined) {
+            electronLog.debug(forwardMessage, meta);
+        } else {
+            electronLog.debug(forwardMessage);
+        }
+        return;
+    }
+    if (level === 'error') {
+        if (meta !== undefined) {
+            electronLog.error(forwardMessage, meta);
+        } else {
+            electronLog.error(forwardMessage);
+        }
+        return;
+    }
+    if (level === 'warn') {
+        if (meta !== undefined) {
+            electronLog.warn(forwardMessage, meta);
+        } else {
+            electronLog.warn(forwardMessage);
+        }
+        return;
+    }
     if (meta !== undefined) {
-        electronLog[method](forwardMessage, meta);
+        electronLog.info(forwardMessage, meta);
     } else {
-        electronLog[method](forwardMessage);
+        electronLog.info(forwardMessage);
     }
 };
 

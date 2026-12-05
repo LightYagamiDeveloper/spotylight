@@ -365,6 +365,34 @@ const getSongFieldValue = (song: Song, field: string): boolean | null | number |
     }
 };
 
+const isSafeRegexPattern = (pattern: string): boolean => {
+    for (let i = 0; i < pattern.length; i++) {
+        const c = pattern.charCodeAt(i);
+        const isDigit = c >= 48 && c <= 57;
+        const isUpper = c >= 65 && c <= 90;
+        const isLower = c >= 97 && c <= 122;
+        const isAllowedSymbol =
+            c === 32 || // space
+            c === 33 || // !
+            c === 35 || // #
+            c === 37 || // %
+            c === 38 || // &
+            c === 43 || // +
+            c === 44 || // ,
+            c === 45 || // -
+            c === 46 || // .
+            c === 58 || // :
+            c === 59 || // ;
+            c === 61 || // =
+            c === 64 || // @
+            c === 95; // _
+        if (!isDigit && !isUpper && !isLower && !isAllowedSymbol) {
+            return false;
+        }
+    }
+    return true;
+};
+
 const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
     const songValue = getSongFieldValue(song, filter.field);
     const filterValue = filter.value;
@@ -379,6 +407,8 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
         case 'endsWith':
             return String(songValue).toLowerCase().endsWith(String(filterValue).toLowerCase());
+        case 'gt':
+            return Number(songValue) > Number(filterValue);
         case 'is':
             return String(songValue).toLowerCase() === String(filterValue).toLowerCase();
         case 'isNot':
@@ -387,14 +417,13 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return Number(songValue) < Number(filterValue);
         case 'notContains':
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
-        case 'gt':
-            return Number(songValue) > Number(filterValue);
         case 'regex': {
             const pattern = String(filterValue);
             const value = String(songValue);
-            if (pattern.length > 128) return false;
-            // Allow only a safe literal subset to avoid ReDoS from user-controlled regex.
-            if (!/^[A-Za-z0-9 _.,:;!@#%&=+-]+$/.test(pattern)) return false;
+            if (pattern.length > 128 || !isSafeRegexPattern(pattern)) {
+                return false;
+            }
+            // Constrained literal match (no user-controlled regex execution).
             return value.toLowerCase().includes(pattern.toLowerCase());
         }
         case 'startsWith':
