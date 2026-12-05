@@ -11,7 +11,8 @@ const isWord = (ch: string) => {
     );
 };
 
-const isSpace = (ch: string) => ch === ' ' || ch === '\n' || ch === '\r' || ch === '\t' || ch === '\f';
+const isSpace = (ch: string) =>
+    ch === ' ' || ch === '\n' || ch === '\r' || ch === '\t' || ch === '\f';
 
 const isTrailingPunct = (ch: string) =>
     ch === '.' || ch === ',' || ch === '|' || ch === ')' || ch === ']';
