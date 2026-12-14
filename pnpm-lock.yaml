@@ -176,6 +176,9 @@ importers:
       qs:
         specifier: ^6.17.1
         version: 6.17.1
+      re2js:
+        specifier: 2.10.0
+        version: 2.10.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -4718,6 +4721,10 @@ packages:
 
   raf-schd@4.0.3:
     resolution: {integrity: sha512-tQkJl2GRWh83ui2DiPTJz9wEiMN20syf+5oKfB03yYP7ioZcJwsIK8FjrtLwH1m7C7e+Tt2yYBlrOpdT+dyeIQ==}
+
+  re2js@2.10.0:
+    resolution: {integrity: sha512-/P6FNnLbHjXJMRF1dPoZoVTyHvFcuVhbDpzml9DPMlbeErYlZ18GueAaG9GhYhAm/9AN7i7Y6crmDrLX0DeJ4Q==}
+    engines: {node: '>=20.0.0'}
 
   react-call@1.8.2:
     resolution: {integrity: sha512-0CYGYn3e5jl14RXyUAKt9x5JfsPwLKzCOBexlXaof0hrPtHiAWRzJOBe9oyLryjPHqE0ebH+A/PAgCkrkOJGcw==}
@@ -10617,6 +10624,8 @@ snapshots:
       underscore.string: 3.3.6
 
   raf-schd@4.0.3: {}
+
+  re2js@2.10.0: {}
 
   react-call@1.8.2(react@19.3.1):
     dependencies:

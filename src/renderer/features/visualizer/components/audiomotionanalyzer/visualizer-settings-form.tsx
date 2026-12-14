@@ -639,8 +639,7 @@ const PresetSettings = () => {
                 .map((p) => p.name);
 
             if (existingNames.includes(trimmedName)) {
-                const pattern = /^(.+?)(\s+\((\d+)\))?$/;
-                const match = trimmedName.match(pattern);
+                const match = /^(.*)\s+\((\d+)\)$/.exec(trimmedName);
                 const baseName = match ? match[1] : trimmedName;
                 let counter = 1;
                 while (existingNames.includes(`${baseName} (${counter})`)) {

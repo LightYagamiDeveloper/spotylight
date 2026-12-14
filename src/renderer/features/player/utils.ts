@@ -4,6 +4,7 @@ import { api } from '/@/renderer/api';
 import { queryKeys } from '/@/renderer/api/query-keys';
 import { folderQueries } from '/@/renderer/features/folders/api/folder-api';
 import { PlayerFilter, useSettingsStore } from '/@/renderer/store';
+import { compileFilterRegex } from '/@/renderer/utils/filter-regex';
 import { logger } from '/@/renderer/utils/logger';
 import { resolveSongPath } from '/@/renderer/utils/resolve-song-path';
 import { sortSongList } from '/@/shared/api/utils';
@@ -365,7 +366,11 @@ const getSongFieldValue = (song: Song, field: string): boolean | null | number |
     }
 };
 
-const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
+const matchesFilter = (
+    song: Song,
+    filter: PlayerFilter,
+    regex: ReturnType<typeof compileFilterRegex>,
+): boolean => {
     const songValue = getSongFieldValue(song, filter.field);
     const filterValue = filter.value;
 
@@ -379,6 +384,8 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
         case 'endsWith':
             return String(songValue).toLowerCase().endsWith(String(filterValue).toLowerCase());
+        case 'gt':
+            return Number(songValue) > Number(filterValue);
         case 'is':
             return String(songValue).toLowerCase() === String(filterValue).toLowerCase();
         case 'isNot':
@@ -387,17 +394,8 @@ const matchesFilter = (song: Song, filter: PlayerFilter): boolean => {
             return Number(songValue) < Number(filterValue);
         case 'notContains':
             return !String(songValue).toLowerCase().includes(String(filterValue).toLowerCase());
-        case 'regex': {
-            try {
-                const regex = new RegExp(String(filterValue), 'i');
-                return regex.test(String(songValue));
-            } catch {
-                // Invalid regex pattern, don't match
-                return false;
-            }
-        }
-        case 'gt':
-            return Number(songValue) > Number(filterValue);
+        case 'regex':
+            return regex?.test(String(songValue)) ?? false;
         case 'startsWith':
             return String(songValue).toLowerCase().startsWith(String(filterValue).toLowerCase());
         default:
@@ -422,12 +420,20 @@ export const filterSongsByPlayerFilters = (songs: Song[], filters: PlayerFilter[
         return songs;
     }
 
+    const regexes = new Map(
+        validFilters
+            .filter((filter) => filter.operator === 'regex')
+            .map((filter) => [filter, compileFilterRegex(String(filter.value))]),
+    );
+
     // Track filtered songs and their matching conditions
     const filteredSongs: Array<{ filter: PlayerFilter; song: Song }> = [];
 
     // Filter OUT songs that match any of the filters (exclude matching songs)
     const filtered = songs.filter((song) => {
-        const matchingFilter = validFilters.find((filter) => matchesFilter(song, filter));
+        const matchingFilter = validFilters.find((filter) =>
+            matchesFilter(song, filter, regexes.get(filter) ?? null),
+        );
         if (matchingFilter) {
             filteredSongs.push({ filter: matchingFilter, song });
             return false;

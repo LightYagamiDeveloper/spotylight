@@ -12,7 +12,7 @@ jobs:
             pull-requests: write
         runs-on: ubuntu-latest
         steps:
-            - uses: dessant/lock-threads@v6
+            - uses: dessant/lock-threads@89ae32b08ed1a541efecbab17912962a5e38981c # v6
 
               with:
                   process-only: 'issues, prs'
@@ -21,7 +21,7 @@ jobs:
                   log-output: true
                   add-issue-labels: 'frozen-due-to-age'
                   add-pr-labels: 'frozen-due-to-age'
-            - uses: actions/stale@v9
+            - uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9
               with:
                   operations-per-run: 999
                   days-before-issue-stale: 180

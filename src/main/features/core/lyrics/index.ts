@@ -82,11 +82,19 @@ const SEARCH_FETCHERS: Record<LyricSource, SearchFetcher> = {
     [LyricSource.SIMPMUSIC]: searchSimpMusic,
 };
 
-const GET_FETCHERS: Record<LyricSource, GetFetcher> = {
-    [LyricSource.GENIUS]: getGenius,
-    [LyricSource.LRCLIB]: getLrcLib,
-    [LyricSource.NETEASE]: getNetease,
-    [LyricSource.SIMPMUSIC]: getSimpMusic,
+const getFetcher = (source: string): GetFetcher | null => {
+    switch (source) {
+        case LyricSource.GENIUS:
+            return getGenius;
+        case LyricSource.LRCLIB:
+            return getLrcLib;
+        case LyricSource.NETEASE:
+            return getNetease;
+        case LyricSource.SIMPMUSIC:
+            return getSimpMusic;
+        default:
+            return null;
+    }
 };
 
 const MAX_CACHED_ITEMS = 10;
@@ -168,7 +176,8 @@ const getRemoteLyrics = async (song: Song) => {
     let lyricsFromSource: InternetProviderLyricResponse | null = null;
 
     try {
-        const lyrics = await GET_FETCHERS[bestMatch.source](bestMatch.id);
+        const fetcher = getFetcher(bestMatch.source);
+        const lyrics = fetcher ? await fetcher(bestMatch.id) : null;
         if (lyrics) {
             lyricsFromSource = {
                 artist: bestMatch.artist,
@@ -220,7 +229,11 @@ const searchRemoteLyrics = async (params: LyricSearchQuery) => {
 
 const getRemoteLyricsById = async (params: LyricGetQuery): Promise<null | string> => {
     const { remoteSongId, remoteSource } = params;
-    const response = await GET_FETCHERS[remoteSource](remoteSongId);
+    const fetcher = getFetcher(remoteSource);
+    if (!fetcher) {
+        return null;
+    }
+    const response = await fetcher(remoteSongId);
 
     if (!response) {
         return null;

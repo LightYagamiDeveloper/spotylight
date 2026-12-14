@@ -3,7 +3,7 @@ import { app, ipcMain } from 'electron';
 import { promises, Stats } from 'fs';
 import { readFile } from 'fs/promises';
 import { createServer, IncomingMessage, Server, ServerResponse } from 'http';
-import { join } from 'path';
+import { resolve, sep } from 'path';
 import { WebSocket, WebSocketServer, Server as WsServer } from 'ws';
 import { deflate, gzip } from 'zlib';
 
@@ -248,9 +248,16 @@ async function serveFile(
     res: ServerResponse,
 ): Promise<void> {
     const fileName = `${file}.${extension}`;
-    const path = app.isPackaged
-        ? join(__dirname, '../remote', fileName)
-        : join(__dirname, '../../out/remote', fileName);
+    const remoteDir = app.isPackaged
+        ? resolve(__dirname, '../remote')
+        : resolve(__dirname, '../../out/remote');
+    const path = resolve(remoteDir, fileName);
+    if (path !== remoteDir && !path.startsWith(remoteDir + sep)) {
+        res.statusCode = 403;
+        res.setHeader('Content-Type', 'text/plain');
+        res.end('Forbidden');
+        return;
+    }
 
     let stats: Stats;
 
