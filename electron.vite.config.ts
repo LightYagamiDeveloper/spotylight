@@ -13,6 +13,9 @@ const electronRendererTarget = 'chrome87';
 const createConfig = (isDevelopment: boolean): UserConfig => ({
     main: {
         build: {
+            externalizeDeps: {
+                exclude: ['electron-store'],
+            },
             rollupOptions: {
                 external: ['source-map-support'],
             },
