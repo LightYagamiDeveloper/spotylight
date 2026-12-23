@@ -71,7 +71,9 @@ export const UpdatePlaylistContextModal = ({
         }
         const url = URL.createObjectURL(pendingFile);
         setPendingPreviewUrl(url);
-        return () => URL.revokeObjectURL(url);
+        return () => {
+            URL.revokeObjectURL(url);
+        };
     }, [pendingFile]);
 
     const form = useForm<UpdatePlaylistBody>({
@@ -180,7 +182,12 @@ export const UpdatePlaylistContextModal = ({
 
     fieldNodes.push(
         <Group justify="flex-end" key="actions">
-            <ModalButton disabled={isSaving} onClick={() => closeModal(id)}>
+            <ModalButton
+                disabled={isSaving}
+                onClick={() => {
+                    closeModal(id);
+                }}
+            >
                 {t('common.cancel')}
             </ModalButton>
             <ModalButton
@@ -200,13 +207,17 @@ export const UpdatePlaylistContextModal = ({
                 <Flex align="flex-start" gap="lg" wrap="wrap">
                     <PlaylistCoverField
                         hadUploadedCover={hadUploadedCover}
-                        onClearPending={() => setPendingFile(null)}
+                        onClearPending={() => {
+                            setPendingFile(null);
+                        }}
                         onFileSelect={(file) => {
                             if (!file) return;
                             setRemoveCustomCover(false);
                             setPendingFile(file);
                         }}
-                        onToggleRemoveCover={() => setRemoveCustomCover((v) => !v)}
+                        onToggleRemoveCover={() => {
+                            setRemoveCustomCover((v) => !v);
+                        }}
                         pendingFile={pendingFile}
                         pendingPreviewUrl={pendingPreviewUrl}
                         playlistImage={playlistImage}
@@ -309,7 +320,9 @@ function PlaylistCoverField({
             <DragDropZone
                 accept="image/*"
                 mode="file"
-                onFileSelected={(file) => onFileSelect(file)}
+                onFileSelected={(file) => {
+                    onFileSelect(file);
+                }}
                 style={{
                     height: '100%',
                     overflow: 'hidden',

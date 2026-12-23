@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Select, SelectProps } from '/@/shared/components/select/select';
 
-export interface YesNoSelectProps extends SelectProps {}
+export type YesNoSelectProps = SelectProps;
 
 export const YesNoSelect = ({ ...props }: YesNoSelectProps) => {
     const { t } = useTranslation();

@@ -32,7 +32,9 @@ const withBatchProgress = async <T>(
     onProgress: (data: BatchProgress) => void,
     fn: () => Promise<T>,
 ): Promise<T> => {
-    const handler = (_e: unknown, data: BatchProgress) => onProgress(data);
+    const handler = (_e: unknown, data: BatchProgress) => {
+        onProgress(data);
+    };
     utils.onBatchProgress(handler);
     try {
         return await fn();
@@ -120,7 +122,9 @@ export const useMetadataEditor = ({ browser, songs: songsProp, utils }: UseMetad
     const [artworkOp, setArtworkOp] = useState<ArtworkOp | null>(null);
 
     const setRescan = useCallback(
-        (value: boolean) => setSettings({ tagEditor: { triggerRescan: value } }),
+        (value: boolean) => {
+            setSettings({ tagEditor: { triggerRescan: value } });
+        },
         [setSettings],
     );
 
@@ -316,7 +320,9 @@ export const useMetadataEditor = ({ browser, songs: songsProp, utils }: UseMetad
     useEffect(() => {
         reload();
 
-        return () => utils.cancelReadSongMetadata();
+        return () => {
+            utils.cancelReadSongMetadata();
+        };
     }, [reload, utils]);
 
     /** Records an edited value for `key`, overriding the on-disk summary. */

@@ -254,7 +254,9 @@ export const HotkeyManagerSettings = memo(() => {
                                             <TextInput
                                                 id={`hotkey-${binding}`}
                                                 leftSection={<Icon icon="keyboard" />}
-                                                onBlur={() => setSelected(null)}
+                                                onBlur={() => {
+                                                    setSelected(null);
+                                                }}
                                                 onChange={() => {}}
                                                 onKeyDownCapture={(e) => {
                                                     if (selected !== (binding as BindingActions))
@@ -306,12 +308,12 @@ export const HotkeyManagerSettings = memo(() => {
                                                             binding as keyof typeof BINDINGS_MAP
                                                         ].hotkey === ''
                                                     }
-                                                    onChange={(e) =>
+                                                    onChange={(e) => {
                                                         handleSetGlobalHotkey(
                                                             binding as BindingActions,
                                                             e,
-                                                        )
-                                                    }
+                                                        );
+                                                    }}
                                                     size="md"
                                                     style={{
                                                         opacity: bindings[
@@ -330,9 +332,11 @@ export const HotkeyManagerSettings = memo(() => {
                                                     iconProps={{
                                                         color: 'error',
                                                     }}
-                                                    onClick={() =>
-                                                        handleClearHotkey(binding as BindingActions)
-                                                    }
+                                                    onClick={() => {
+                                                        handleClearHotkey(
+                                                            binding as BindingActions,
+                                                        );
+                                                    }}
                                                     variant="transparent"
                                                 />
                                             </Table.Td>

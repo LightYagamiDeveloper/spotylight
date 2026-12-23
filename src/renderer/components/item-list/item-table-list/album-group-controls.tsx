@@ -64,10 +64,11 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
             if (!album) return;
 
             if (album.userRating === rating) {
-                return setRating(album._serverId, [album.id], LibraryItem.ALBUM, 0);
+                setRating(album._serverId, [album.id], LibraryItem.ALBUM, 0);
+                return;
             }
 
-            return setRating(album._serverId, [album.id], LibraryItem.ALBUM, rating);
+            setRating(album._serverId, [album.id], LibraryItem.ALBUM, rating);
         },
         [album, setRating],
     );

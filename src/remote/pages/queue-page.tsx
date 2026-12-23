@@ -54,7 +54,9 @@ export const QueuePage = () => {
     );
 
     const handleJump = useCallback(
-        (uniqueId: string) => send({ event: 'queue-jump', uniqueId }),
+        (uniqueId: string) => {
+            send({ event: 'queue-jump', uniqueId });
+        },
         [send],
     );
 
@@ -164,9 +166,15 @@ export const QueuePage = () => {
                 </>
             )}
             <TrackActionSheet
-                onClose={() => setActiveTrack(null)}
+                onClose={() => {
+                    setActiveTrack(null);
+                }}
                 onRemoveFromQueue={
-                    activeTrack ? () => handleRemove(activeTrack.uniqueId) : undefined
+                    activeTrack
+                        ? () => {
+                              handleRemove(activeTrack.uniqueId);
+                          }
+                        : undefined
                 }
                 track={activeTrack}
             />

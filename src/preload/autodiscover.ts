@@ -12,7 +12,9 @@ const discover = (onReply: (server: DiscoveredServerItem) => void): Promise<void
     };
 
     return new Promise<void>((resolve) => {
-        local.addEventListener('close', () => resolve());
+        local.addEventListener('close', () => {
+            resolve();
+        });
     });
 };
 

@@ -27,7 +27,9 @@ export const Spoiler = ({
             maxHeight={maxHeight}
             {...props}
             hideLabel={hideLabel ?? <Icon icon="arrowUpS" size="lg" />}
-            onClick={() => setExpanded(!expanded)}
+            onClick={() => {
+                setExpanded(!expanded);
+            }}
             showLabel={showLabel ?? <Icon icon="arrowDownS" size="lg" />}
         >
             {children}

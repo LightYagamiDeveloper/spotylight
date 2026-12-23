@@ -95,7 +95,9 @@ export const AddFieldInput = ({
                     skipNextOnChangeResetRef.current = true;
                     const added = addField(value);
                     if (added) {
-                        queueMicrotask(() => setInput(''));
+                        queueMicrotask(() => {
+                            setInput('');
+                        });
                     }
                 }}
                 placeholder={t('page.itemDetail.addField', 'Add field…')}

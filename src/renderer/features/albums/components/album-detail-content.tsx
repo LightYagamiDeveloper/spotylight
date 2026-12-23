@@ -871,7 +871,9 @@ const AlbumDetailSongsTable = ({ songs }: AlbumDetailSongsTableProps) => {
                     classNames={{ input: styles.searchTextInput }}
                     flex={1}
                     leftSection={<Icon icon="search" />}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => {
+                        setSearchTerm(e.target.value);
+                    }}
                     placeholder={t('common.search')}
                     radius="xl"
                     ref={searchInputRef}
@@ -879,7 +881,9 @@ const AlbumDetailSongsTable = ({ songs }: AlbumDetailSongsTableProps) => {
                         searchTerm ? (
                             <ActionIcon
                                 icon="x"
-                                onClick={() => setSearchTerm('')}
+                                onClick={() => {
+                                    setSearchTerm('');
+                                }}
                                 size="sm"
                                 variant="transparent"
                             />
@@ -890,11 +894,15 @@ const AlbumDetailSongsTable = ({ songs }: AlbumDetailSongsTableProps) => {
                 <ListSortByDropdownControlled
                     filters={CLIENT_SIDE_SONG_FILTERS}
                     itemType={LibraryItem.SONG}
-                    setSortBy={(value) => setSortBy(value as SongListSort)}
+                    setSortBy={(value) => {
+                        setSortBy(value as SongListSort);
+                    }}
                     sortBy={sortBy}
                 />
                 <ListSortOrderToggleButtonControlled
-                    setSortOrder={(value) => setSortOrder(value as SortOrder)}
+                    setSortOrder={(value) => {
+                        setSortOrder(value as SortOrder);
+                    }}
                     sortOrder={sortOrder}
                 />
                 <ListConfigMenu

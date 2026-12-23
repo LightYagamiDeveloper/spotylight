@@ -1,7 +1,7 @@
 import { Stack as MantineStack, StackProps as MantineStackProps } from '@mantine/core';
 import { forwardRef, memo, useMemo } from 'react';
 
-export interface StackProps extends MantineStackProps {}
+export type StackProps = MantineStackProps;
 
 const _Stack = forwardRef<HTMLDivElement, StackProps>(
     ({ children, classNames, style, ...props }, ref) => {

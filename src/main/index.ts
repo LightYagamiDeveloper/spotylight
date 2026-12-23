@@ -112,7 +112,9 @@ class AppUpdater {
                         log.info('Updater check complete', { available: false });
                     }
                 })
-                .catch((err) => log.error('Check for updates failed', err));
+                .catch((err) => {
+                    log.error('Check for updates failed', err);
+                });
         } else {
             autoUpdater.checkForUpdatesAndNotify();
         }
@@ -607,7 +609,9 @@ const validateUrl = (url: string): boolean => {
 
 async function createWindow(first = true): Promise<void> {
     if (isDevelopment) {
-        await installExtensions().catch((error) => log.error(error));
+        await installExtensions().catch((error) => {
+            log.error(error);
+        });
     }
 
     const nativeFrame = store.get('window_window_bar_style', 'linux') === 'linux';
@@ -1187,9 +1191,9 @@ if (!singleInstance) {
             session.defaultSession.setPermissionCheckHandler((_wc, permission) =>
                 ALLOWED_PERMISSIONS.has(permission),
             );
-            session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) =>
-                callback(ALLOWED_PERMISSIONS.has(permission)),
-            );
+            session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
+                callback(ALLOWED_PERMISSIONS.has(permission));
+            });
 
             session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
                 callback({
@@ -1215,7 +1219,9 @@ if (!singleInstance) {
                 }
             });
         })
-        .catch((error) => log.error(error));
+        .catch((error) => {
+            log.error(error);
+        });
 }
 
 // Register 'open-item' handler globally, ensuring it is only registered once

@@ -18,8 +18,9 @@ import {
 } from '/@/renderer/store';
 import { LibraryItem, QueueSong } from '/@/shared/types/domain-types';
 import { PlayerStatus } from '/@/shared/types/types';
+import { parseHttpUrl } from '/@/shared/utils/parse-http-url';
 
-export interface DlnaPlayerEngineHandle extends AudioPlayer {}
+export type DlnaPlayerEngineHandle = AudioPlayer;
 
 export const pendingInitialSeek = { value: -1 };
 
@@ -194,8 +195,11 @@ function isOpusByMetadata(song: SongWithAudioMeta): boolean {
 // Obviously, doing this client-side isn't ideal, but this was the only thing that worked with my files.
 // I think that all of the providers detect OPUS on their side anyway, so at some point, I'll modify the APIs instead.
 async function probeIsOpusOgg(url: string): Promise<boolean> {
+    parseHttpUrl(url);
     const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 2000);
+    const tid = setTimeout(() => {
+        controller.abort();
+    }, 2000);
     try {
         const res = await fetch(url, {
             headers: { Range: 'bytes=0-35' },
@@ -246,8 +250,11 @@ async function resolveMimeType(
     const fromMetadata = getMimeType(url, contentType, suffix);
     if (fromMetadata !== 'audio/mpeg') return fromMetadata;
     try {
+        parseHttpUrl(url);
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 1000);
+        const timeoutId = setTimeout(() => {
+            controller.abort();
+        }, 1000);
         const res = await fetch(url, { method: 'HEAD', signal: controller.signal });
         clearTimeout(timeoutId);
         const ct = res.headers.get('content-type');
@@ -308,7 +315,9 @@ export const DlnaPlayerEngine = (props: DlnaPlayerEngineProps) => {
                 preservePitchRef.current = newPreservePitch;
             },
         );
-        return () => unsubscribe();
+        return () => {
+            unsubscribe();
+        };
     }, []);
     const sendCurrentTrackToDlna = useCallback(async () => {
         if (!dlnaPlayer) return;
@@ -711,7 +720,9 @@ export const DlnaPlayerEngine = (props: DlnaPlayerEngineProps) => {
                 skipNextSendRef.current = currentSpeed === 1;
 
                 onEnded();
-                setTimeout(() => sendNextTrackToDlna(), 200);
+                setTimeout(() => {
+                    sendNextTrackToDlna();
+                }, 200);
                 return;
             }
             sameUriLoopQueuedRef.current = false;
@@ -759,7 +770,9 @@ export const DlnaPlayerEngine = (props: DlnaPlayerEngineProps) => {
                     sendCurrentTrackToDlna();
                 }, 200);
             } else {
-                setTimeout(() => sendNextTrackToDlna(), 500);
+                setTimeout(() => {
+                    sendNextTrackToDlna();
+                }, 500);
             }
         };
         return dlnaPlayerListener.rendererDlnaTrackEnded(handleTrackEnded);

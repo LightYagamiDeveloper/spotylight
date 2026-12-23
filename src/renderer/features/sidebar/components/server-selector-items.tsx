@@ -244,7 +244,9 @@ export const ServerSelectorItems = () => {
                                 isSelected={isSelected}
                                 key={`musicFolder-${folder.id}`}
                                 leftSection={<Icon icon={isSelected ? 'check' : 'folder'} />}
-                                onClick={() => handleToggleMusicFolder(folder.id)}
+                                onClick={() => {
+                                    handleToggleMusicFolder(folder.id);
+                                }}
                             >
                                 {folder.name}
                             </DropdownMenu.Item>

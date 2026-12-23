@@ -25,8 +25,12 @@ export const TrackRow = ({
 }: RowComponentProps<TrackRowSharedProps>) => {
     const track = items[index];
     const longPress = useLongPress({
-        onClick: () => onPlay(track),
-        onLongPress: () => onLongPress(track),
+        onClick: () => {
+            onPlay(track);
+        },
+        onLongPress: () => {
+            onLongPress(track);
+        },
     });
 
     return (

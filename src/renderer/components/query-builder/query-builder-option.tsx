@@ -272,12 +272,13 @@ export const QueryBuilderOption = ({
             typeof e === 'string' || typeof e === 'number' || typeof e === 'undefined';
 
         if (isDirectValue) {
-            return onChangeValue({
+            onChangeValue({
                 groupIndex,
                 level,
                 uniqueId,
                 value: e,
             });
+            return;
         }
 
         // const isDate = e instanceof Date;
@@ -294,15 +295,16 @@ export const QueryBuilderOption = ({
         const isArray = Array.isArray(e);
 
         if (isArray) {
-            return onChangeValue({
+            onChangeValue({
                 groupIndex,
                 level,
                 uniqueId,
                 value: e,
             });
+            return;
         }
 
-        return onChangeValue({
+        onChangeValue({
             groupIndex,
             level,
             uniqueId,

@@ -44,9 +44,9 @@ export const ListSortOrderToggleButtonControlled = ({
     return (
         <OrderToggleButton
             disabled={disabled}
-            onToggle={() =>
-                setSortOrder(sortOrder === SortOrder.ASC ? SortOrder.DESC : SortOrder.ASC)
-            }
+            onToggle={() => {
+                setSortOrder(sortOrder === SortOrder.ASC ? SortOrder.DESC : SortOrder.ASC);
+            }}
             sortOrder={sortOrder as SortOrder}
         />
     );

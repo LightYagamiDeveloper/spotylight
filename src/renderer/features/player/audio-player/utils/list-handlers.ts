@@ -15,7 +15,8 @@ export const gaplessHandler = (args: {
 
     if (!isTransitioning) {
         if (currentTime > duration - 2) {
-            return setIsTransitioning(true);
+            setIsTransitioning(true);
+            return;
         }
 
         return null;

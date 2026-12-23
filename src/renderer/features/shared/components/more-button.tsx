@@ -1,6 +1,6 @@
 import { ActionIcon, ActionIconProps } from '/@/shared/components/action-icon/action-icon';
 
-interface MoreButtonProps extends ActionIconProps {}
+type MoreButtonProps = ActionIconProps;
 
 export const MoreButton = ({ ...props }: MoreButtonProps) => {
     return (

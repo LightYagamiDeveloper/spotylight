@@ -9,8 +9,9 @@ type ScrollState = {
 export const useScrollStore = create<ScrollState>((set, get) => ({
     getOffset: (key) => get().offsets[key],
     offsets: {},
-    setOffset: (key, offset) =>
+    setOffset: (key, offset) => {
         set((s) => ({
             offsets: { ...s.offsets, [key]: offset },
-        })),
+        }));
+    },
 }));

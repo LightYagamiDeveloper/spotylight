@@ -112,7 +112,9 @@ export const TableConfig = ({
                           component: (
                               <Group justify="flex-end" w="100%">
                                   <Button
-                                      onClick={() => setAlbumGroupOpen((prev) => !prev)}
+                                      onClick={() => {
+                                          setAlbumGroupOpen((prev) => !prev);
+                                      }}
                                       size="compact-md"
                                       variant={albumGroupOpen ? 'subtle' : 'filled'}
                                   >
@@ -163,13 +165,13 @@ export const TableConfig = ({
                                 {
                                     component: (
                                         <ListConfigBooleanControl
-                                            onChange={(value) =>
+                                            onChange={(value) => {
                                                 setSettings({
                                                     general: {
                                                         albumGroupShowFavoriteRating: value,
                                                     },
-                                                })
-                                            }
+                                                });
+                                            }}
                                             value={albumGroupShowFavoriteRating}
                                         />
                                     ),
@@ -183,13 +185,13 @@ export const TableConfig = ({
                                 {
                                     component: (
                                         <ListConfigBooleanControl
-                                            onChange={(value) =>
+                                            onChange={(value) => {
                                                 setSettings({
                                                     general: {
                                                         albumGroupVerticalLayout: value,
                                                     },
-                                                })
-                                            }
+                                                });
+                                            }}
                                             value={albumGroupVerticalLayout}
                                         />
                                     ),
@@ -219,9 +221,9 @@ export const TableConfig = ({
                                 value: ListPaginationType.PAGINATED,
                             },
                         ]}
-                        onChange={(value) =>
-                            setList(listKey, { pagination: value as ListPaginationType })
-                        }
+                        onChange={(value) => {
+                            setList(listKey, { pagination: value as ListPaginationType });
+                        }}
                         size="sm"
                         value={list.pagination}
                         w="100%"
@@ -248,7 +250,9 @@ export const TableConfig = ({
                         ]}
                         max={500}
                         min={25}
-                        onChangeEnd={(value) => setList(listKey, { itemsPerPage: value })}
+                        onChangeEnd={(value) => {
+                            setList(listKey, { itemsPerPage: value });
+                        }}
                         restrictToMarks
                         w="100%"
                     />
@@ -278,11 +282,11 @@ export const TableConfig = ({
                                 value: 'large',
                             },
                         ]}
-                        onChange={(value) =>
+                        onChange={(value) => {
                             setTableUpdate({
                                 size: value as 'compact' | 'default' | 'large',
-                            })
-                        }
+                            });
+                        }}
                         size="sm"
                         value={table?.size ?? 'default'}
                         w="100%"
@@ -294,7 +298,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ enableHeader: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ enableHeader: e });
+                        }}
                         value={table.enableHeader}
                     />
                 ),
@@ -304,7 +310,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ enableRowHoverHighlight: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ enableRowHoverHighlight: e });
+                        }}
                         value={table.enableRowHoverHighlight}
                     />
                 ),
@@ -314,7 +322,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ enableAlternateRowColors: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ enableAlternateRowColors: e });
+                        }}
                         value={table.enableAlternateRowColors}
                     />
                 ),
@@ -324,7 +334,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ enableHorizontalBorders: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ enableHorizontalBorders: e });
+                        }}
                         value={table.enableHorizontalBorders}
                     />
                 ),
@@ -334,7 +346,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ enableVerticalBorders: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ enableVerticalBorders: e });
+                        }}
                         value={table.enableVerticalBorders}
                     />
                 ),
@@ -344,7 +358,9 @@ export const TableConfig = ({
             {
                 component: (
                     <ListConfigBooleanControl
-                        onChange={(e) => setTableUpdate({ autoFitColumns: e })}
+                        onChange={(e) => {
+                            setTableUpdate({ autoFitColumns: e });
+                        }}
                         value={
                             tableKey === 'main' ? (table as DataTableProps).autoFitColumns : false
                         }
@@ -400,7 +416,9 @@ export const TableConfig = ({
                 <TableColumnConfig
                     data={tableColumnsData}
                     enablePinColumnButtons={enablePinColumnButtons}
-                    onChange={(columns) => setTableUpdate({ columns })}
+                    onChange={(columns) => {
+                        setTableUpdate({ columns });
+                    }}
                     value={table.columns}
                 />
             )}
@@ -602,7 +620,9 @@ const TableColumnConfig = ({
             <Group justify="space-between" mb="md">
                 <Text size="sm">{t('common.tableColumns')}</Text>
                 <TextInput
-                    onChange={(e) => setSearchColumns(e.currentTarget.value)}
+                    onChange={(e) => {
+                        setSearchColumns(e.currentTarget.value);
+                    }}
                     placeholder={t('common.search')}
                     size="xs"
                 />
@@ -776,7 +796,9 @@ const TableColumnItem = memo(
                         checked={item.isEnabled}
                         id={item.id}
                         label={label}
-                        onChange={(e) => handleChangeEnabled(item, e.currentTarget.checked)}
+                        onChange={(e) => {
+                            handleChangeEnabled(item, e.currentTarget.checked);
+                        }}
                         size="sm"
                     />
                 </Group>
@@ -785,7 +807,9 @@ const TableColumnItem = memo(
                         <ActionIcon
                             icon="arrowUp"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleMoveUp(item)}
+                            onClick={() => {
+                                handleMoveUp(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.moveUp'),
@@ -795,7 +819,9 @@ const TableColumnItem = memo(
                         <ActionIcon
                             icon="arrowDown"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleMoveDown(item)}
+                            onClick={() => {
+                                handleMoveDown(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.moveDown'),
@@ -808,7 +834,9 @@ const TableColumnItem = memo(
                             <ActionIcon
                                 icon="arrowLeftToLine"
                                 iconProps={{ size: 'md' }}
-                                onClick={() => handlePinToLeft(item)}
+                                onClick={() => {
+                                    handlePinToLeft(item);
+                                }}
                                 size="xs"
                                 tooltip={{
                                     label: t('table.config.general.pinToLeft'),
@@ -818,7 +846,9 @@ const TableColumnItem = memo(
                             <ActionIcon
                                 icon="arrowRightToLine"
                                 iconProps={{ size: 'md' }}
-                                onClick={() => handlePinToRight(item)}
+                                onClick={() => {
+                                    handlePinToRight(item);
+                                }}
                                 size="xs"
                                 tooltip={{
                                     label: t('table.config.general.pinToRight'),
@@ -831,7 +861,9 @@ const TableColumnItem = memo(
                         <ActionIcon
                             icon="alignLeft"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignLeft(item)}
+                            onClick={() => {
+                                handleAlignLeft(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignLeft'),
@@ -841,7 +873,9 @@ const TableColumnItem = memo(
                         <ActionIcon
                             icon="alignCenter"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignCenter(item)}
+                            onClick={() => {
+                                handleAlignCenter(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignCenter'),
@@ -851,7 +885,9 @@ const TableColumnItem = memo(
                         <ActionIcon
                             icon="alignRight"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignRight(item)}
+                            onClick={() => {
+                                handleAlignRight(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignRight'),
@@ -867,14 +903,18 @@ const TableColumnItem = memo(
                                 <Checkbox
                                     checked={item.autoSize}
                                     id={item.id}
-                                    onChange={(e) => handleAutoSize(item, e.currentTarget.checked)}
+                                    onChange={(e) => {
+                                        handleAutoSize(item, e.currentTarget.checked);
+                                    }}
                                     size="xs"
                                 />
                             </Tooltip>
                         }
                         max={2000}
                         min={0}
-                        onChange={(value) => handleRowWidth(item, value)}
+                        onChange={(value) => {
+                            handleRowWidth(item, value);
+                        }}
                         size="xs"
                         step={10}
                         stepHoldDelay={300}

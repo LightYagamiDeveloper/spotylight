@@ -223,7 +223,9 @@ export const PlaylistDetailSongListHeaderFilters = ({
                     <ActionIcon
                         icon={collapsed ? 'arrowDownS' : 'arrowUpS'}
                         iconProps={{ size: 'xl' }}
-                        onClick={() => setCollapsed((prev) => !prev)}
+                        onClick={() => {
+                            setCollapsed((prev) => !prev);
+                        }}
                         variant="subtle"
                     />
                 </Tooltip>

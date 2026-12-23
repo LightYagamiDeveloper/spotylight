@@ -201,8 +201,9 @@ export const useDefaultItemListControls = (args?: UseDefaultItemListControlsArgs
             },
 
             onColumnResized: onColumnResized
-                ? ({ columnId, width }: { columnId: TableColumn; width: number }) =>
-                      onColumnResized(columnId, width)
+                ? ({ columnId, width }: { columnId: TableColumn; width: number }) => {
+                      onColumnResized(columnId, width);
+                  }
                 : undefined,
 
             onDoubleClick: ({ internalState, item, itemType, meta }: DefaultItemControlProps) => {

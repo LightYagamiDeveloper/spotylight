@@ -99,7 +99,9 @@ export const Pagination = ({
                                 hideControls={false}
                                 max={props.total}
                                 min={1}
-                                onChange={(e) => setGoToPage(Number(e))}
+                                onChange={(e) => {
+                                    setGoToPage(Number(e));
+                                }}
                                 onKeyDown={handleGoToKeyDown}
                                 value={currentPageValue}
                                 width={120}

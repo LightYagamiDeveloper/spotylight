@@ -222,7 +222,14 @@ export const PlayerConfig = () => {
                     variant="subtle"
                 />
             </Popover.Target>
-            <Popover.Dropdown maw={720} miw={540} onClick={(e) => e.stopPropagation()} p="sm">
+            <Popover.Dropdown
+                maw={720}
+                miw={540}
+                onClick={(e) => {
+                    e.stopPropagation();
+                }}
+                p="sm"
+            >
                 <Stack gap="sm">
                     <Paper p="md" radius="md">
                         <ListConfigTable options={audioOptions} />
@@ -358,7 +365,9 @@ const TransitionTypeConfig = () => {
                 },
             ]}
             disabled={playbackSettings.type !== PlayerType.WEB || status === PlayerStatus.PLAYING}
-            onChange={(value) => setTransitionType(value as PlayerStyle)}
+            onChange={(value) => {
+                setTransitionType(value as PlayerStyle);
+            }}
             size="sm"
             value={transitionType}
             w="100%"
@@ -463,7 +472,9 @@ export const PlaybackSpeedSlider = () => {
             max={2}
             min={0.5}
             onChange={setSpeed}
-            onDoubleClick={() => setSpeed(1)}
+            onDoubleClick={() => {
+                setSpeed(1);
+            }}
             step={0.01}
             value={speed}
             w="320px"
@@ -496,7 +507,9 @@ export const PitchControls = () => {
                 aria-label="-1 semitone"
                 fullWidth
                 fw={400}
-                onClick={() => adjustMusicalSpeed(-1)}
+                onClick={() => {
+                    adjustMusicalSpeed(-1);
+                }}
                 size="compact-xs"
             >
                 -1st
@@ -506,7 +519,9 @@ export const PitchControls = () => {
                     aria-label="-10 cents"
                     fullWidth
                     fw={400}
-                    onClick={() => adjustMusicalSpeed(-0.1)}
+                    onClick={() => {
+                        adjustMusicalSpeed(-0.1);
+                    }}
                     size="compact-xs"
                 >
                     -10ct
@@ -522,7 +537,9 @@ export const PitchControls = () => {
                     aria-label="+10 cents"
                     fullWidth
                     fw={400}
-                    onClick={() => adjustMusicalSpeed(0.1)}
+                    onClick={() => {
+                        adjustMusicalSpeed(0.1);
+                    }}
                     size="compact-xs"
                 >
                     +10ct
@@ -532,7 +549,9 @@ export const PitchControls = () => {
                 aria-label="+1 semitone"
                 fullWidth
                 fw={400}
-                onClick={() => adjustMusicalSpeed(1)}
+                onClick={() => {
+                    adjustMusicalSpeed(1);
+                }}
                 size="compact-xs"
             >
                 +1st

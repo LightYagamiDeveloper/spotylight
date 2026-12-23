@@ -96,11 +96,11 @@ export const applyDeletePlaylistOptimisticUpdates = (
                                   pagesLoaded: Record<string, boolean>;
                               },
                     ) => {
-                        if (prev && prev.data) {
+                        if (prev?.data) {
                             return {
                                 ...prev,
                                 data: prev.data.filter((item: any) => {
-                                    if (!item || !item.id) {
+                                    if (!item?.id) {
                                         return true;
                                     }
 

@@ -1,7 +1,7 @@
 import { Group as MantineGroup, GroupProps as MantineGroupProps } from '@mantine/core';
 import { forwardRef, memo, useMemo } from 'react';
 
-export interface GroupProps extends MantineGroupProps {}
+export type GroupProps = MantineGroupProps;
 
 const _Group = forwardRef<HTMLDivElement, GroupProps>(
     ({ children, classNames, style, ...props }, ref) => {

@@ -180,11 +180,11 @@ export const ShuffleAllContextModal = () => {
                         value: 'albums',
                     },
                 ]}
-                onChange={(value) =>
+                onChange={(value) => {
                     setStore({
                         playbackKind: value as 'albums' | 'songs',
-                    })
-                }
+                    });
+                }}
                 size="sm"
                 value={playbackKind}
                 w="100%"
@@ -197,7 +197,9 @@ export const ShuffleAllContextModal = () => {
                 }
                 max={500}
                 min={1}
-                onChange={(e) => setStore({ limit: e ? Number(e) : 500 })}
+                onChange={(e) => {
+                    setStore({ limit: e ? Number(e) : 500 });
+                }}
                 required
                 value={limit}
             />
@@ -206,11 +208,15 @@ export const ShuffleAllContextModal = () => {
                     label={t('form.shuffleAll.input_minYear')}
                     max={2050}
                     min={1850}
-                    onChange={(e) => setStore({ minYear: e ? Number(e) : 0 })}
+                    onChange={(e) => {
+                        setStore({ minYear: e ? Number(e) : 0 });
+                    }}
                     rightSection={
                         <Checkbox
                             checked={enableMinYear}
-                            onChange={(e) => setStore({ enableMinYear: e.currentTarget.checked })}
+                            onChange={(e) => {
+                                setStore({ enableMinYear: e.currentTarget.checked });
+                            }}
                             style={{ marginRight: '0.5rem' }}
                         />
                     }
@@ -221,12 +227,16 @@ export const ShuffleAllContextModal = () => {
                     label={t('form.shuffleAll.input_maxYear')}
                     max={2050}
                     min={1850}
-                    onChange={(e) => setStore({ maxYear: e ? Number(e) : 0 })}
+                    onChange={(e) => {
+                        setStore({ maxYear: e ? Number(e) : 0 });
+                    }}
                     rightSection={
                         <Checkbox
                             checked={enableMaxYear}
                             disabled={playbackKind === 'albums'}
-                            onChange={(e) => setStore({ enableMaxYear: e.currentTarget.checked })}
+                            onChange={(e) => {
+                                setStore({ enableMaxYear: e.currentTarget.checked });
+                            }}
                             style={{ marginRight: '0.5rem' }}
                         />
                     }

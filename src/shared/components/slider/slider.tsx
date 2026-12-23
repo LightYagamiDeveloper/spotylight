@@ -5,7 +5,7 @@ import { forwardRef } from 'react';
 
 import styles from './slider.module.css';
 
-export interface SliderProps extends MantineSliderProps {}
+export type SliderProps = MantineSliderProps;
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     ({ classNames, style, ...props }, ref) => {

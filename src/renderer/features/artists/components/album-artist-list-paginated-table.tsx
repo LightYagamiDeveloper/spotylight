@@ -19,7 +19,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface AlbumArtistListPaginatedTableProps extends ItemListTableComponentProps<AlbumArtistListQuery> {}
+type AlbumArtistListPaginatedTableProps = ItemListTableComponentProps<AlbumArtistListQuery>;
 
 export const AlbumArtistListPaginatedTable = ({
     autoFitColumns = false,

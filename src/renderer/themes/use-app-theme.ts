@@ -106,7 +106,9 @@ export const useAppTheme = (overrideTheme?: AppTheme) => {
     useEffect(() => {
         const darkThemeMq = window.matchMedia('(prefers-color-scheme: dark)');
         darkThemeMq.addListener(mqListener);
-        return () => darkThemeMq.removeListener(mqListener);
+        return () => {
+            darkThemeMq.removeListener(mqListener);
+        };
     }, []);
 
     useEffect(() => {

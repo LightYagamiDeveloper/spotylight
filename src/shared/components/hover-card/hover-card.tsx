@@ -5,7 +5,7 @@ import {
 
 import styles from './hover-card.module.css';
 
-interface HoverCardProps extends MantineHoverCardProps {}
+type HoverCardProps = MantineHoverCardProps;
 
 export const HoverCard = ({ children, classNames, ...props }: HoverCardProps) => {
     return (

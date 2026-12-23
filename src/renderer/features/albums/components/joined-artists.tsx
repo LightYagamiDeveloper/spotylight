@@ -47,15 +47,17 @@ const JoinedArtistsComponent = ({
         // Avoid an infinite loop when `artist.name` is an empty string.
         if (!name) continue;
 
-        const regex = new RegExp(escapeRegex(name), 'gi');
-        let match: null | RegExpExecArray = null;
-        while ((match = regex.exec(artistName)) !== null) {
+        const lowerArtistName = artistName.toLowerCase();
+        const lowerName = name.toLowerCase();
+        let start = lowerArtistName.indexOf(lowerName);
+        while (start !== -1) {
             matches.push({
                 artist,
-                end: match.index + match[0].length,
-                name: match[0],
-                start: match.index,
+                end: start + name.length,
+                name: artistName.slice(start, start + name.length),
+                start,
             });
+            start = lowerArtistName.indexOf(lowerName, start + name.length);
         }
     }
 
@@ -217,7 +219,3 @@ const JoinedArtistsComponent = ({
 };
 
 export const JoinedArtists = memo(JoinedArtistsComponent);
-
-function escapeRegex(str: string): string {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}

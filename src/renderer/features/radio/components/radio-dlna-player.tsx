@@ -23,7 +23,9 @@ export function RadioDlnaPlayer() {
     }, []);
     useEffect(() => {
         if (!dlnaPlayerListener) return;
-        const handler = (_event: any, vol: number) => setVolume(vol);
+        const handler = (_event: any, vol: number) => {
+            setVolume(vol);
+        };
         return dlnaPlayerListener.rendererDlnaVolume(handler);
     }, [setVolume]);
     useEffect(() => {

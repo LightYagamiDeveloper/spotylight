@@ -51,7 +51,9 @@ export const ImageResolutionSettings = memo(() => {
                 control={
                     <>
                         <Button
-                            onClick={() => setOpen(!open)}
+                            onClick={() => {
+                                setOpen(!open);
+                            }}
                             size="compact-md"
                             variant={open ? 'subtle' : 'filled'}
                         >

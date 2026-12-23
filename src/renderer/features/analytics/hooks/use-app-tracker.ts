@@ -309,7 +309,9 @@ export const useAppTracker = () => {
 
         const interval = setInterval(checkAndTrack, 1000 * 60 * 60);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, [trackAppMutation, trackAppViewMutation]);
 };
 

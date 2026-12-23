@@ -57,7 +57,9 @@ const PlaylistSongListFiltersSidebar = () => {
                     {setIsSidebarOpen && (
                         <ActionIcon
                             icon="unpin"
-                            onClick={() => setIsSidebarOpen(false)}
+                            onClick={() => {
+                                setIsSidebarOpen(false);
+                            }}
                             size="compact-sm"
                             variant="subtle"
                         />

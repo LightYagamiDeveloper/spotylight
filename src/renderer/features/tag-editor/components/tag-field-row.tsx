@@ -168,7 +168,9 @@ export const TagFieldRow = ({
                         disabled={isRemoved}
                         maxRows={6}
                         minRows={2}
-                        onChange={(e) => onChange(e.currentTarget.value)}
+                        onChange={(e) => {
+                            onChange(e.currentTarget.value);
+                        }}
                         placeholder={mixedPlaceholder}
                         size="sm"
                         value={Array.isArray(value) ? value.join('\n\n') : value}
@@ -176,7 +178,9 @@ export const TagFieldRow = ({
                 ) : meta.type === 'number' ? (
                     <NumberInput
                         disabled={isRemoved}
-                        onChange={(v) => onChange(v === undefined ? '' : String(v))}
+                        onChange={(v) => {
+                            onChange(v === undefined ? '' : String(v));
+                        }}
                         placeholder={mixedPlaceholder}
                         size="sm"
                         value={
@@ -190,7 +194,9 @@ export const TagFieldRow = ({
                         checked={!isMixed && value === '1'}
                         disabled={isRemoved}
                         indeterminate={isMixed}
-                        onChange={(e) => onChange(e.currentTarget.checked ? '1' : '0')}
+                        onChange={(e) => {
+                            onChange(e.currentTarget.checked ? '1' : '0');
+                        }}
                         size="sm"
                     />
                 ) : useStringAutocomplete ? (
@@ -205,7 +211,9 @@ export const TagFieldRow = ({
                 ) : (
                     <TextInput
                         disabled={isRemoved}
-                        onChange={(e) => onChange(e.currentTarget.value)}
+                        onChange={(e) => {
+                            onChange(e.currentTarget.value);
+                        }}
                         placeholder={mixedPlaceholder}
                         size="sm"
                         value={stringValue}

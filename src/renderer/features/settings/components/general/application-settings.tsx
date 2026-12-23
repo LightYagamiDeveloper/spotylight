@@ -415,14 +415,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.homeFeature')}
                     defaultChecked={settings.homeFeature}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 homeFeature: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.homeFeature', {
@@ -437,14 +437,14 @@ export const ApplicationSettings = memo(() => {
                     aria-label={t('setting.homeFeatureStyle')}
                     data={HOME_FEATURE_STYLE_OPTIONS}
                     defaultValue={settings.homeFeatureStyle}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 homeFeatureStyle: e as HomeFeatureStyle,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.homeFeatureStyle', {
@@ -458,14 +458,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.albumBackground')}
                     defaultChecked={settings.albumBackground}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 albumBackground: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.albumBackground', {
@@ -504,14 +504,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.artistBackground')}
                     defaultChecked={settings.artistBackground}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 artistBackground: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.artistBackground', {
@@ -550,14 +550,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label="Toggle using native aspect ratio"
                     defaultChecked={settings.nativeAspectRatio}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 nativeAspectRatio: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.imageAspectRatio', {
@@ -593,14 +593,14 @@ export const ApplicationSettings = memo(() => {
                     aria-label={t('setting.sidePlayQueueLayout')}
                     data={SIDE_QUEUE_LAYOUT_OPTIONS}
                     defaultValue={settings.sideQueueLayout}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 sideQueueLayout: e as SideQueueLayout,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.sidePlayQueueLayout', {
@@ -654,14 +654,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.blurExplicitImages')}
                     defaultChecked={settings.blurExplicitImages}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 blurExplicitImages: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.blurExplicitImages', {
@@ -697,14 +697,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.enableGridMultiSelect')}
                     defaultChecked={settings.enableGridMultiSelect}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 enableGridMultiSelect: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.enableGridMultiSelect', {
@@ -718,14 +718,14 @@ export const ApplicationSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.playerbarOpenDrawer')}
                     defaultChecked={settings.playerbarOpenDrawer}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 playerbarOpenDrawer: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.playerbarOpenDrawer', {

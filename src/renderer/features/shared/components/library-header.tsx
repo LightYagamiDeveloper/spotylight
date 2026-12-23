@@ -114,7 +114,9 @@ export const LibraryHeader = forwardRef(
             openModal({
                 children: (
                     <Center
-                        onClick={() => closeAllModals()}
+                        onClick={() => {
+                            closeAllModals();
+                        }}
                         style={{
                             cursor: 'pointer',
                             height: 'calc(100vh - 72px - 10px - 12px - 12px)', // 72px header, 10px outer modal border, 12px padding bottom image, 12px scrollbar bottom
@@ -191,8 +193,12 @@ export const LibraryHeader = forwardRef(
                         {imageOverlay && (
                             <div
                                 className={styles.imageOverlay}
-                                onClick={(e) => e.stopPropagation()}
-                                onKeyDown={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                }}
+                                onKeyDown={(e) => {
+                                    e.stopPropagation();
+                                }}
                                 role="presentation"
                             >
                                 {imageOverlay}
@@ -219,8 +225,12 @@ export const LibraryHeader = forwardRef(
                         {imageOverlay && (
                             <div
                                 className={styles.imageOverlay}
-                                onClick={(e) => e.stopPropagation()}
-                                onKeyDown={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                }}
+                                onKeyDown={(e) => {
+                                    e.stopPropagation();
+                                }}
                                 role="presentation"
                             >
                                 {imageOverlay}

@@ -62,7 +62,9 @@ export function useConfirmedSend() {
                         // choosing not to proceed, so this resolves quietly
                         // rather than rejecting into an "Action failed"
                         // toast.
-                        cancel: () => resolve(),
+                        cancel: () => {
+                            resolve();
+                        },
                         // Returned to the confirm sheet too (see
                         // QueueReplaceConfirmRequest) so it can show its own
                         // loading state - `.then` below is just an extra

@@ -9,7 +9,7 @@ import { Link } from 'react-router';
 
 import styles from './pill.module.css';
 
-interface PillProps extends MantinePillProps {}
+type PillProps = MantinePillProps;
 
 export const Pill = ({ children, classNames, radius = 'md', size = 'md', ...props }: PillProps) => {
     return (
@@ -36,7 +36,7 @@ export const Pill = ({ children, classNames, radius = 'md', size = 'md', ...prop
     );
 };
 
-interface PillGroupProps extends MantinePillGroupProps {}
+type PillGroupProps = MantinePillGroupProps;
 
 const PillGroup = ({ children, classNames, gap = 'sm', ...props }: PillGroupProps) => {
     return (

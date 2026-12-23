@@ -37,7 +37,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Follow lyrics"
                     defaultChecked={settings.follow}
-                    onChange={(e) => updateSetting({ follow: e.currentTarget.checked })}
+                    onChange={(e) => {
+                        updateSetting({ follow: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.followLyric', {
@@ -50,7 +52,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Prefer local lyrics"
                     defaultChecked={settings.preferLocalLyrics}
-                    onChange={(e) => updateSetting({ preferLocalLyrics: e.currentTarget.checked })}
+                    onChange={(e) => {
+                        updateSetting({ preferLocalLyrics: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.preferLocalLyrics', {
@@ -64,7 +68,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Enable fetching lyrics"
                     defaultChecked={settings.fetch}
-                    onChange={(e) => updateSetting({ fetch: e.currentTarget.checked })}
+                    onChange={(e) => {
+                        updateSetting({ fetch: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.lyricFetch', {
@@ -98,7 +104,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Enable furigana generation"
                     defaultChecked={settings.enableFurigana}
-                    onChange={(e) => updateSetting({ enableFurigana: e.currentTarget.checked })}
+                    onChange={(e) => {
+                        updateSetting({ enableFurigana: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.enableFurigana', {
@@ -111,7 +119,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Enable romaji generation"
                     defaultChecked={settings.enableRomaji}
-                    onChange={(e) => updateSetting({ enableRomaji: e.currentTarget.checked })}
+                    onChange={(e) => {
+                        updateSetting({ enableRomaji: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.enableRomaji', {
@@ -208,9 +218,9 @@ export const LyricSettings = memo(() => {
                 <Switch
                     aria-label="Enable auto translation"
                     defaultChecked={settings.enableAutoTranslation}
-                    onChange={(e) =>
-                        updateSetting({ enableAutoTranslation: e.currentTarget.checked })
-                    }
+                    onChange={(e) => {
+                        updateSetting({ enableAutoTranslation: e.currentTarget.checked });
+                    }}
                 />
             ),
             description: t('setting.enableAutoTranslation', {

@@ -70,15 +70,15 @@ export const ScrobbleSettings = memo(() => {
                         },
                     ]}
                     defaultValue={settings.scrobble.minimumMode}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             playback: {
                                 scrobble: {
                                     minimumMode: e as ScrobbleMinimumMode,
                                 },
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.scrobbleMinimumMode', {

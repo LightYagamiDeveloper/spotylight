@@ -443,7 +443,9 @@ export const AddToPlaylistContextModal = ({
                 <Stack>
                     <TextInput
                         data-autofocus
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                        }}
                         placeholder={t('form.addToPlaylist.searchOrCreate')}
                         value={search}
                     />
@@ -453,10 +455,18 @@ export const AddToPlaylistContextModal = ({
                                 {filteredItems.map((item, index) => (
                                     <Table.Tr
                                         key={item.value}
-                                        onBlur={() => setFocusedRowIndex(null)}
-                                        onClick={() => handleSelectItem(item)}
-                                        onFocus={() => setFocusedRowIndex(index)}
-                                        onKeyDown={(e) => handleKeyDown(e, index, item)}
+                                        onBlur={() => {
+                                            setFocusedRowIndex(null);
+                                        }}
+                                        onClick={() => {
+                                            handleSelectItem(item);
+                                        }}
+                                        onFocus={() => {
+                                            setFocusedRowIndex(index);
+                                        }}
+                                        onKeyDown={(e) => {
+                                            handleKeyDown(e, index, item);
+                                        }}
                                         ref={setRowRef(index)}
                                         role="button"
                                         style={{
@@ -481,7 +491,9 @@ export const AddToPlaylistContextModal = ({
                                                     );
                                                     event.preventDefault();
                                                 }}
-                                                onClick={(e) => e.stopPropagation()}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                }}
                                                 tabIndex={-1}
                                             />
                                         </Table.Td>
@@ -509,7 +521,9 @@ export const AddToPlaylistContextModal = ({
                         {form.values.selectedPlaylistIds.map((item) => (
                             <Pill
                                 key={item}
-                                onRemove={() => handleRemoveSelectedPlaylist(item)}
+                                onRemove={() => {
+                                    handleRemoveSelectedPlaylist(item);
+                                }}
                                 withRemoveButton
                             >
                                 {playlistMap.get(item)}
@@ -518,7 +532,9 @@ export const AddToPlaylistContextModal = ({
                         {form.values.newPlaylists.map((item, idx) => (
                             <Pill
                                 key={idx}
-                                onRemove={() => handleRemoveNewPlaylist(idx)}
+                                onRemove={() => {
+                                    handleRemoveNewPlaylist(idx);
+                                }}
                                 withRemoveButton
                             >
                                 <Flex align="center" gap="lg" wrap="nowrap">
@@ -537,7 +553,9 @@ export const AddToPlaylistContextModal = ({
                     <Group justify="flex-end">
                         <ModalButton
                             disabled={isLoading || addToPlaylistMutation.isPending}
-                            onClick={() => closeModal(id)}
+                            onClick={() => {
+                                closeModal(id);
+                            }}
                             uppercase
                             variant="subtle"
                         >

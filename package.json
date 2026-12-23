@@ -205,7 +205,7 @@
     },
     "packageManager": "pnpm@11.5.2",
     "engines": {
-        "node": ">=24"
+        "node": ">=26"
     },
     "productName": "SpotyLight"
 }

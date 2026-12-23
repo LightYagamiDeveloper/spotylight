@@ -112,7 +112,9 @@ export const shutdownServer = (closeCode = 4000) => {
     }
 
     if (wsServer) {
-        wsServer.clients.forEach((client) => client.close(closeCode));
+        wsServer.clients.forEach((client) => {
+            client.close(closeCode);
+        });
         wsServer.close();
         wsServer = undefined;
     }
@@ -468,11 +470,15 @@ const enableServer = (config: RemoteConfig): Promise<void> => {
 
             server.listen(config.port, () => {
                 log.info('Remote server listening', { port: config.port });
-                settle(() => resolve());
+                settle(() => {
+                    resolve();
+                });
             });
             server.on('error', (error) => {
                 log.error('Remote server listen failed', { error, port: config.port });
-                settle(() => reject(error));
+                settle(() => {
+                    reject(error);
+                });
             });
             wsServer = new WebSocketServer<typeof StatefulWebSocket>({ server });
 
@@ -799,7 +805,9 @@ const enableServer = (config: RemoteConfig): Promise<void> => {
             });
 
             setTimeout(() => {
-                settle(() => reject(new Error('Server did not come up')));
+                settle(() => {
+                    reject(new Error('Server did not come up'));
+                });
             }, UP_TIMEOUT_MS);
         } catch (error) {
             reject(error);
@@ -830,7 +838,9 @@ ipcMain.handle('remote-port', async (_event, port: number) => {
 
 ipcMain.on('remote-password', (_event, password: string) => {
     settings.password = password;
-    wsServer?.clients.forEach((client) => client.close(4002));
+    wsServer?.clients.forEach((client) => {
+        client.close(4002);
+    });
 });
 
 ipcMain.handle(
@@ -857,7 +867,9 @@ ipcMain.handle(
 
 ipcMain.on('remote-username', (_event, username: string) => {
     settings.username = username;
-    wsServer?.clients.forEach((client) => client.close(4002));
+    wsServer?.clients.forEach((client) => {
+        client.close(4002);
+    });
 });
 
 ipcMain.on('update-favorite', (_event, favorite: boolean, serverId: string, ids: string[]) => {

@@ -237,7 +237,9 @@ export function VirtualMultiSelect<T>({
                             <ActionIcon
                                 icon="x"
                                 iconProps={{ size: 'md' }}
-                                onClick={() => setSearch('')}
+                                onClick={() => {
+                                    setSearch('');
+                                }}
                                 size="xs"
                                 variant="subtle"
                             />
@@ -304,7 +306,9 @@ export function VirtualMultiSelect<T>({
                             })}
                             gap="sm"
                             key={option.value}
-                            onClick={() => handleDeselect(option.value)}
+                            onClick={() => {
+                                handleDeselect(option.value);
+                            }}
                             wrap="nowrap"
                         >
                             {!disabled && (

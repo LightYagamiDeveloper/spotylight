@@ -50,7 +50,13 @@ ipcMain.on('autodiscover-ping', (ev) => {
     if (ev.ports.length === 0) throw new Error('Expected a port to stream autodiscovery results');
     const port = ev.ports[0];
 
-    discoverAll((result) => port.postMessage(result))
-        .then(() => port.close())
-        .catch((err) => log.error(err));
+    discoverAll((result) => {
+        port.postMessage(result);
+    })
+        .then(() => {
+            port.close();
+        })
+        .catch((err) => {
+            log.error(err);
+        });
 });

@@ -22,13 +22,13 @@ export const PlaylistActionSheet = ({ onClose, playlist }: PlaylistActionSheetPr
             {playlist && (
                 <PlaySubmenuItems
                     disabled={pendingKey !== null}
-                    onSelect={(playType) =>
+                    onSelect={(playType) => {
                         run(
                             playType,
                             confirmedSend({ event: 'play-playlist', id: playlist.id, playType }),
                             onClose,
-                        )
-                    }
+                        );
+                    }}
                     pendingPlayType={pendingKey as null | Play}
                 />
             )}

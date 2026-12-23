@@ -36,23 +36,33 @@ const updateSong = (song: QueueSong | undefined, imageUrl?: null | string) => {
 };
 
 const requestSeek = (cb: (data: { offset: number }) => void) => {
-    ipcRenderer.on('request-seek', (_, data) => cb(data));
+    ipcRenderer.on('request-seek', (_, data) => {
+        cb(data);
+    });
 };
 
 const requestPosition = (cb: (data: { position: number }) => void) => {
-    ipcRenderer.on('request-position', (_, data) => cb(data));
+    ipcRenderer.on('request-position', (_, data) => {
+        cb(data);
+    });
 };
 
 const requestToggleRepeat = (cb: (data: { repeat: PlayerRepeat }) => void) => {
-    ipcRenderer.on('mpris-request-toggle-repeat', (_, data) => cb(data));
+    ipcRenderer.on('mpris-request-toggle-repeat', (_, data) => {
+        cb(data);
+    });
 };
 
 const requestToggleShuffle = (cb: (data: { shuffle: boolean }) => void) => {
-    ipcRenderer.on('mpris-request-toggle-shuffle', (_, data) => cb(data));
+    ipcRenderer.on('mpris-request-toggle-shuffle', (_, data) => {
+        cb(data);
+    });
 };
 
 const requestVolume = (cb: (data: { volume: number }) => void) => {
-    ipcRenderer.on('request-volume', (_, data) => cb(data));
+    ipcRenderer.on('request-volume', (_, data) => {
+        cb(data);
+    });
 };
 
 export const mpris = {

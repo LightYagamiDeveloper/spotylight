@@ -37,7 +37,9 @@ export const TrackActionSheet = ({ onClose, onRemoveFromQueue, track }: TrackAct
         onClose();
         // Reset after the close animation finishes so a reopen doesn't flash
         // the previously drilled-into view.
-        window.setTimeout(() => setView('root'), 200);
+        window.setTimeout(() => {
+            setView('root');
+        }, 200);
     };
 
     return (
@@ -46,21 +48,27 @@ export const TrackActionSheet = ({ onClose, onRemoveFromQueue, track }: TrackAct
                 <>
                     <ActionSheet.Item
                         leftIcon="mediaPlay"
-                        onClick={() => setView('play')}
+                        onClick={() => {
+                            setView('play');
+                        }}
                         rightIcon="arrowRightS"
                     >
                         Play
                     </ActionSheet.Item>
                     <ActionSheet.Item
                         leftIcon="radio"
-                        onClick={() => setView('trackRadio')}
+                        onClick={() => {
+                            setView('trackRadio');
+                        }}
                         rightIcon="arrowRightS"
                     >
                         Track Radio
                     </ActionSheet.Item>
                     <ActionSheet.Item
                         leftIcon="playlist"
-                        onClick={() => setView('addToPlaylist')}
+                        onClick={() => {
+                            setView('addToPlaylist');
+                        }}
                         rightIcon="arrowRightS"
                     >
                         Add to Playlist
@@ -83,26 +91,36 @@ export const TrackActionSheet = ({ onClose, onRemoveFromQueue, track }: TrackAct
             )}
             {track && view === 'play' && (
                 <>
-                    <ActionSheet.Header onBack={() => setView('root')} title={track.name} />
+                    <ActionSheet.Header
+                        onBack={() => {
+                            setView('root');
+                        }}
+                        title={track.name}
+                    />
                     <PlaySubmenuItems
                         disabled={pendingKey !== null}
-                        onSelect={(playType) =>
+                        onSelect={(playType) => {
                             run(
                                 playType,
                                 confirmedSend({ event: 'play-track', id: track.id, playType }),
                                 handleClose,
-                            )
-                        }
+                            );
+                        }}
                         pendingPlayType={pendingKey as null | Play}
                     />
                 </>
             )}
             {track && view === 'trackRadio' && (
                 <>
-                    <ActionSheet.Header onBack={() => setView('root')} title="Track Radio" />
+                    <ActionSheet.Header
+                        onBack={() => {
+                            setView('root');
+                        }}
+                        title="Track Radio"
+                    />
                     <TrackRadioSubmenuItems
                         disabled={pendingKey !== null}
-                        onSelect={(playType) =>
+                        onSelect={(playType) => {
                             run(
                                 playType,
                                 confirmedSend({
@@ -111,18 +129,23 @@ export const TrackActionSheet = ({ onClose, onRemoveFromQueue, track }: TrackAct
                                     playType,
                                 }),
                                 handleClose,
-                            )
-                        }
+                            );
+                        }}
                         pendingPlayType={pendingKey as null | Play}
                     />
                 </>
             )}
             {track && view === 'addToPlaylist' && (
                 <>
-                    <ActionSheet.Header onBack={() => setView('root')} title="Add to Playlist" />
+                    <ActionSheet.Header
+                        onBack={() => {
+                            setView('root');
+                        }}
+                        title="Add to Playlist"
+                    />
                     <AddToPlaylistSheet
                         disabled={pendingKey !== null}
-                        onSelect={(playlistId) =>
+                        onSelect={(playlistId) => {
                             run(
                                 playlistId,
                                 sendAcked({
@@ -131,8 +154,8 @@ export const TrackActionSheet = ({ onClose, onRemoveFromQueue, track }: TrackAct
                                     songId: track.id,
                                 }),
                                 handleClose,
-                            )
-                        }
+                            );
+                        }}
                         pendingPlaylistId={pendingKey}
                     />
                 </>

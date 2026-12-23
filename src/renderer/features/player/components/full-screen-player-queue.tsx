@@ -82,19 +82,25 @@ const Controls = () => {
                 active: activeTab === 'queue',
                 icon: 'queue',
                 label: t('page.fullscreenPlayer.upNext'),
-                onClick: () => toggleTab('queue'),
+                onClick: () => {
+                    toggleTab('queue');
+                },
             },
             {
                 active: activeTab === 'related',
                 icon: 'related',
                 label: t('page.fullscreenPlayer.related'),
-                onClick: () => toggleTab('related'),
+                onClick: () => {
+                    toggleTab('related');
+                },
             },
             {
                 active: activeTab === 'lyrics',
                 icon: 'microphone',
                 label: t('page.fullscreenPlayer.lyrics'),
-                onClick: () => toggleTab('lyrics'),
+                onClick: () => {
+                    toggleTab('lyrics');
+                },
             },
         ];
 
@@ -103,7 +109,9 @@ const Controls = () => {
                 active: activeTab === 'visualizer',
                 icon: 'audioLines',
                 label: t('page.fullscreenPlayer.visualizer'),
-                onClick: () => toggleTab('visualizer'),
+                onClick: () => {
+                    toggleTab('visualizer');
+                },
             });
         }
 

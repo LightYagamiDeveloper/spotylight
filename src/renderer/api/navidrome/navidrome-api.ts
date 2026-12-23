@@ -381,7 +381,7 @@ axiosClient.interceptors.response.use(
                     .then(async (password: null | string) => {
                         authSuccess = false;
 
-                        if (password === null) {
+                        if (typeof password !== 'string') {
                             throw error;
                         }
 

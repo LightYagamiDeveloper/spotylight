@@ -42,7 +42,9 @@ export const MiniPlayerBar = () => {
                 // Safe here for the same reason as remote-container.tsx's
                 // player thumbnail: this always shows the current song/radio,
                 // which is exactly what the server's 'proxy' relay answers.
-                onError={() => send({ event: 'proxy' })}
+                onError={() => {
+                    send({ event: 'proxy' });
+                }}
                 size={44}
                 src={artworkSrc}
             />

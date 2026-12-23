@@ -99,10 +99,18 @@ export const useRadioStore = createWithEqualityFn<RadioStore>((set) => ({
                 };
             });
         },
-        setCurrentStreamUrl: (currentStreamUrl) => set({ currentStreamUrl }),
-        setIsPlaying: (isPlaying) => set({ isPlaying }),
-        setMetadata: (metadata) => set({ metadata }),
-        setStationName: (stationName) => set({ stationName }),
+        setCurrentStreamUrl: (currentStreamUrl) => {
+            set({ currentStreamUrl });
+        },
+        setIsPlaying: (isPlaying) => {
+            set({ isPlaying });
+        },
+        setMetadata: (metadata) => {
+            set({ metadata });
+        },
+        setStationName: (stationName) => {
+            set({ stationName });
+        },
         stop: () => {
             const playbackType = useSettingsStore.getState().playback.type;
 

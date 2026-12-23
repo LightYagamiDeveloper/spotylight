@@ -345,7 +345,9 @@ export const NavidromeSongFilters = ({
                 label={t('common.year')}
                 max={5000}
                 min={0}
-                onChange={(e) => debouncedHandleYearFilter(e)}
+                onChange={(e) => {
+                    debouncedHandleYearFilter(e);
+                }}
                 value={query.minYear ?? undefined}
             />
             <TagFilters query={query} setCustom={setCustom} type={LibraryItem.SONG} />

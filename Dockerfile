@@ -33,6 +33,10 @@ ENV SERVER_LOCK=false SERVER_NAME="" SERVER_TYPE="" SERVER_URL="" REMOTE_URL=""
 ENV LEGACY_AUTHENTICATION="" ANALYTICS_DISABLED="" PUBLIC_PATH="/" CSP_EXTRA_SRC=""
 
 EXPOSE 9180
+
+# Run as the unprivileged nginx user provided by the base image
+USER nginx
+
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD wget -q -O /dev/null http://127.0.0.1:9180/healthz || exit 1
 CMD ["nginx", "-g", "daemon off;"]

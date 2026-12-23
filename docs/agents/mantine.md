@@ -20,7 +20,7 @@ Reach for live Mantine docs **only** if you are:
 Then:
 
 1. Confirm **Mantine v9** in `package.json`.
-2. Prefer **Mantine MCP** if configured (`search_docs`, `get_item_doc`, `get_item_props`); else https://mantine.dev/llms.txt → the linked per-page `.md` for that item only.
+2. Prefer **Mantine MCP** if configured (`search_docs`, `get_item_doc`, `get_item_props`); else <https://mantine.dev/llms.txt> → the linked per-page `.md` for that item only.
 3. Do not vendor `llms-full.txt`.
 
 ## Skill branches (new wrappers only)

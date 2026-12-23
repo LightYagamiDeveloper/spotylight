@@ -335,7 +335,9 @@ export const useGlobalExpandedState = () => {
     const globalExpanded = useGlobalExpanded();
     const setGlobalExpanded = useSetGlobalExpanded();
 
-    const clearGlobalExpanded = () => setGlobalExpanded(null);
+    const clearGlobalExpanded = () => {
+        setGlobalExpanded(null);
+    };
 
     return { clearGlobalExpanded, globalExpanded, setGlobalExpanded };
 };

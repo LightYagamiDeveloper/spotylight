@@ -512,8 +512,12 @@ export const MobileFullscreenPlayer = () => {
                     zIndex: isPlayerState ? 2 : 1,
                 }}
                 className={styles.playerState}
-                onMouseEnter={() => setIsPageHovered(true)}
-                onMouseLeave={() => setIsPageHovered(false)}
+                onMouseEnter={() => {
+                    setIsPageHovered(true);
+                }}
+                onMouseLeave={() => {
+                    setIsPageHovered(false);
+                }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
             >
                 <MobileFullscreenPlayerHeader />

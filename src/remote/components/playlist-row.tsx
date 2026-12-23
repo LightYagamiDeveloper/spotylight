@@ -26,8 +26,12 @@ export const PlaylistRow = ({
 }: RowComponentProps<PlaylistRowSharedProps>) => {
     const playlist = items[index];
     const longPress = useLongPress({
-        onClick: () => onPlay(playlist),
-        onLongPress: () => onLongPress(playlist),
+        onClick: () => {
+            onPlay(playlist);
+        },
+        onLongPress: () => {
+            onLongPress(playlist);
+        },
     });
 
     return (

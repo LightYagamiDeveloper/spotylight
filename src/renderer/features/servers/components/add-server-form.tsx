@@ -198,9 +198,10 @@ export const AddServerForm = ({ onCancel }: AddServerFormProps) => {
         const authFunction = api.controller.authenticate;
 
         if (!authFunction) {
-            return toast.error({
+            toast.error({
                 message: t('error.invalidServer'),
             });
+            return;
         }
 
         try {
@@ -216,9 +217,10 @@ export const AddServerForm = ({ onCancel }: AddServerFormProps) => {
             );
 
             if (!data) {
-                return toast.error({
+                toast.error({
                     message: t('error.authenticationFailed'),
                 });
+                return;
             }
 
             const serverItem: ServerListItemWithCredential = {
@@ -276,10 +278,11 @@ export const AddServerForm = ({ onCancel }: AddServerFormProps) => {
             }
         } catch (err: any) {
             setIsLoading(false);
-            return toast.error({ message: err?.message });
+            toast.error({ message: err?.message });
+            return;
         }
 
-        return setIsLoading(false);
+        setIsLoading(false);
     });
 
     return (
@@ -290,7 +293,9 @@ export const AddServerForm = ({ onCancel }: AddServerFormProps) => {
                         <Group>
                             <img height="32" src={SERVER_TYPES[server.type].icon} width="32" />
                             <div
-                                onClick={() => fillServerDetails(server)}
+                                onClick={() => {
+                                    fillServerDetails(server);
+                                }}
                                 style={{ cursor: 'pointer' }}
                             >
                                 <Text fw={700}>{server.name}</Text>

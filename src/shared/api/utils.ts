@@ -44,7 +44,7 @@ export const resultSubsonicBaseResponse = <ItemType extends z.ZodRawShape>(
 };
 
 export const hasFeature = (server: null | ServerListItem, feature: ServerFeature): boolean => {
-    if (!server || !server.features) {
+    if (!server?.features) {
         return false;
     }
 
@@ -56,7 +56,7 @@ export const hasFeatureWithVersion = (
     feature: ServerFeature,
     version: number,
 ): boolean => {
-    if (!server || !server.features) {
+    if (!server?.features) {
         return false;
     }
 

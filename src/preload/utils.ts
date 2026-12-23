@@ -82,7 +82,9 @@ const exportDiagnostics = async (payload?: {
 const customCssUpdatedListener = (
     cb: (data: { content?: string; exists?: boolean; path?: string }) => void,
 ) => {
-    const listener = (_event: unknown, data: { content?: string; exists?: boolean }) => cb(data);
+    const listener = (_event: unknown, data: { content?: string; exists?: boolean }) => {
+        cb(data);
+    };
     ipcRenderer.on('custom-css-updated', listener);
 
     return () => {
@@ -91,13 +93,17 @@ const customCssUpdatedListener = (
 };
 
 const playerErrorListener = (cb: (data: { code: number }) => void) => {
-    ipcRenderer.on('player-error-listener', (_, data) => cb(data));
+    ipcRenderer.on('player-error-listener', (_, data) => {
+        cb(data);
+    });
 };
 
 const mainMessageListener = (
     cb: (data: { message: string; type: 'error' | 'info' | 'success' | 'warning' }) => void,
 ) => {
-    ipcRenderer.on('toast-from-main', (_, data) => cb(data));
+    ipcRenderer.on('toast-from-main', (_, data) => {
+        cb(data);
+    });
 };
 
 const download = (url: string) => {
@@ -139,19 +145,27 @@ const setInputFocused = (focused: boolean) => {
 };
 
 const rendererOpenSettings = (cb: () => void) => {
-    ipcRenderer.on('renderer-open-settings', () => cb());
+    ipcRenderer.on('renderer-open-settings', () => {
+        cb();
+    });
 };
 
 const rendererOpenCommandPalette = (cb: () => void) => {
-    ipcRenderer.on('renderer-open-command-palette', () => cb());
+    ipcRenderer.on('renderer-open-command-palette', () => {
+        cb();
+    });
 };
 
 const rendererOpenManageServers = (cb: () => void) => {
-    ipcRenderer.on('renderer-open-manage-servers', () => cb());
+    ipcRenderer.on('renderer-open-manage-servers', () => {
+        cb();
+    });
 };
 
 const rendererOpenCreatePlaylist = (cb: () => void) => {
-    ipcRenderer.on('renderer-open-create-playlist', () => cb());
+    ipcRenderer.on('renderer-open-create-playlist', () => {
+        cb();
+    });
 };
 
 const rendererTogglePrivateMode = (cb: () => void) => {
@@ -159,15 +173,21 @@ const rendererTogglePrivateMode = (cb: () => void) => {
 };
 
 const rendererToggleSidebar = (cb: () => void) => {
-    ipcRenderer.on('renderer-toggle-sidebar', () => cb());
+    ipcRenderer.on('renderer-toggle-sidebar', () => {
+        cb();
+    });
 };
 
 const rendererOpenReleaseNotes = (cb: () => void) => {
-    ipcRenderer.on('renderer-open-release-notes', () => cb());
+    ipcRenderer.on('renderer-open-release-notes', () => {
+        cb();
+    });
 };
 
 const rendererUpdateAvailable = (cb: (version: string) => void) => {
-    ipcRenderer.on('update-available', (_, version) => cb(version));
+    ipcRenderer.on('update-available', (_, version) => {
+        cb(version);
+    });
 };
 
 export const utils = {

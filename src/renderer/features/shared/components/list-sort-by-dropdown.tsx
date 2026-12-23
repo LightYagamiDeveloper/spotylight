@@ -65,7 +65,9 @@ export const ListSortByDropdown = ({
                     <DropdownMenu.Item
                         isSelected={f.value === sortBy}
                         key={`filter-${f.name}`}
-                        onClick={() => handleSortByChange(f.value)}
+                        onClick={() => {
+                            handleSortByChange(f.value);
+                        }}
                         value={f.value}
                     >
                         {f.name}
@@ -119,7 +121,9 @@ export const ListSortByDropdownControlled = ({
                     <DropdownMenu.Item
                         isSelected={f.value === sortBy}
                         key={`filter-${f.name}`}
-                        onClick={() => handleSortByChange(f.value)}
+                        onClick={() => {
+                            handleSortByChange(f.value);
+                        }}
                         value={f.value}
                     >
                         {f.name}

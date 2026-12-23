@@ -104,7 +104,9 @@ export const StylesSettings = memo(() => {
                                     </Button>
                                 )}
                                 <Button
-                                    onClick={() => setOpen(!open)}
+                                    onClick={() => {
+                                        setOpen(!open);
+                                    }}
                                     size="compact-md"
                                     variant="filled"
                                 >
@@ -123,9 +125,9 @@ export const StylesSettings = memo(() => {
                                 autosize
                                 defaultValue={css}
                                 minRows={8}
-                                onBlur={(e) =>
-                                    setCss(sanitizeCss(`<style>${e.currentTarget.value}`))
-                                }
+                                onBlur={(e) => {
+                                    setCss(sanitizeCss(`<style>${e.currentTarget.value}`));
+                                }}
                             />
                             <Text>{t('common.preview')}: </Text>
                             <Code block>{css}</Code>

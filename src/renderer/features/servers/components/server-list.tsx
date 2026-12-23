@@ -30,7 +30,11 @@ export const ServerList = () => {
         openContextModal({
             innerProps: {
                 modalBody: (vars: ContextModalVars) => (
-                    <AddServerForm onCancel={() => vars.context.closeModal(vars.id)} />
+                    <AddServerForm
+                        onCancel={() => {
+                            vars.context.closeModal(vars.id);
+                        }}
+                    />
                 ),
             },
             modal: 'base',

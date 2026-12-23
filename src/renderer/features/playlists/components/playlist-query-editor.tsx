@@ -317,7 +317,9 @@ export const PlaylistQueryEditor = forwardRef<PlaylistQueryEditorRef, PlaylistQu
                                 <JsonInput
                                     autosize
                                     minRows={8}
-                                    onChange={(value) => setJsonText(value)}
+                                    onChange={(value) => {
+                                        setJsonText(value);
+                                    }}
                                     placeholder='{ "all": [], "limit": 100, "sort": "+dateAdded" }'
                                     size="lg"
                                     spellCheck={false}

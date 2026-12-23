@@ -21,7 +21,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlay"
                 loading={pendingPlayType === Play.NOW}
-                onClick={() => onSelect(Play.NOW)}
+                onClick={() => {
+                    onSelect(Play.NOW);
+                }}
             >
                 Play
             </ActionSheet.Item>
@@ -29,7 +31,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayNext"
                 loading={pendingPlayType === Play.NEXT}
-                onClick={() => onSelect(Play.NEXT)}
+                onClick={() => {
+                    onSelect(Play.NEXT);
+                }}
             >
                 Next
             </ActionSheet.Item>
@@ -37,7 +41,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayLast"
                 loading={pendingPlayType === Play.LAST}
-                onClick={() => onSelect(Play.LAST)}
+                onClick={() => {
+                    onSelect(Play.LAST);
+                }}
             >
                 Last
             </ActionSheet.Item>
@@ -46,7 +52,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaShuffle"
                 loading={pendingPlayType === Play.SHUFFLE}
-                onClick={() => onSelect(Play.SHUFFLE)}
+                onClick={() => {
+                    onSelect(Play.SHUFFLE);
+                }}
             >
                 Play (shuffled)
             </ActionSheet.Item>
@@ -54,7 +62,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayNext"
                 loading={pendingPlayType === Play.NEXT_SHUFFLE}
-                onClick={() => onSelect(Play.NEXT_SHUFFLE)}
+                onClick={() => {
+                    onSelect(Play.NEXT_SHUFFLE);
+                }}
             >
                 Next (shuffled)
             </ActionSheet.Item>
@@ -62,7 +72,9 @@ export const PlaySubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayLast"
                 loading={pendingPlayType === Play.LAST_SHUFFLE}
-                onClick={() => onSelect(Play.LAST_SHUFFLE)}
+                onClick={() => {
+                    onSelect(Play.LAST_SHUFFLE);
+                }}
             >
                 Last (shuffled)
             </ActionSheet.Item>

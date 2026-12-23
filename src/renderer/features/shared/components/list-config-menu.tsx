@@ -68,7 +68,12 @@ export const ListConfigBooleanControl = ({
 }) => {
     return (
         <Group justify="flex-end" w="100%">
-            <Switch checked={value} onChange={(e) => onChange(e.currentTarget.checked)} />
+            <Switch
+                checked={value}
+                onChange={(e) => {
+                    onChange(e.currentTarget.checked);
+                }}
+            />
         </Group>
     );
 };
@@ -149,7 +154,9 @@ export const ListConfigTable = ({
                 td: styles.td,
                 th: styles.th,
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+                e.stopPropagation();
+            }}
             variant="vertical"
             withColumnBorders={false}
             withRowBorders={false}

@@ -114,7 +114,9 @@ const StopButton = ({ disabled }: { disabled?: boolean }) => {
         <PlayerButton
             disabled={disabled}
             icon={<Icon fill="default" icon="mediaStop" size={buttonSize - 2} />}
-            onClick={() => mediaStop()}
+            onClick={() => {
+                mediaStop();
+            }}
             tooltip={{
                 label: t('player.stop'),
                 openDelay: 0,
@@ -165,7 +167,9 @@ const PreviousButton = ({ disabled }: { disabled?: boolean }) => {
         <PlayerButton
             disabled={disabled}
             icon={<Icon fill="default" icon="mediaPrevious" size={buttonSize} />}
-            onClick={(e) => mediaPrevious(e.altKey)}
+            onClick={(e) => {
+                mediaPrevious(e.altKey);
+            }}
             tooltip={{
                 label: (
                     <Stack gap="xs" justify="center">
@@ -250,7 +254,9 @@ const NextButton = ({ disabled }: { disabled?: boolean }) => {
         <PlayerButton
             disabled={disabled}
             icon={<Icon fill="default" icon="mediaNext" size={buttonSize} />}
-            onClick={(e) => mediaNext(e.altKey)}
+            onClick={(e) => {
+                mediaNext(e.altKey);
+            }}
             tooltip={{
                 label: (
                     <Stack gap="xs" justify="center">

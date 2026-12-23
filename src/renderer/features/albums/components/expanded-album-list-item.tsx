@@ -79,7 +79,9 @@ const CloseExpandedButton = () => {
             iconProps={{
                 size: 'xl',
             }}
-            onClick={() => setGlobalExpanded(null)}
+            onClick={() => {
+                setGlobalExpanded(null);
+            }}
             radius="50%"
             size="sm"
             variant="default"

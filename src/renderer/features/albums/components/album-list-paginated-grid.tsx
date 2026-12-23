@@ -19,7 +19,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface AlbumListPaginatedGridProps extends ItemListGridComponentProps<AlbumListQuery> {}
+type AlbumListPaginatedGridProps = ItemListGridComponentProps<AlbumListQuery>;
 
 export const AlbumListPaginatedGrid = ({
     gap = 'md',

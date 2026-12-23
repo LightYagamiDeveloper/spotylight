@@ -17,7 +17,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface GenreListInfiniteTableProps extends ItemListTableComponentProps<GenreListQuery> {}
+type GenreListInfiniteTableProps = ItemListTableComponentProps<GenreListQuery>;
 
 export const GenreListInfiniteTable = ({
     autoFitColumns = false,

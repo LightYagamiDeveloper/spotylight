@@ -81,12 +81,12 @@ export const GridConfig = ({
                                 value: ListPaginationType.PAGINATED,
                             },
                         ]}
-                        onChange={(value) =>
+                        onChange={(value) => {
                             setList(listKey, {
                                 ...list,
                                 pagination: value as ListPaginationType,
-                            })
-                        }
+                            });
+                        }}
                         size="sm"
                         value={list.pagination}
                         w="100%"
@@ -113,7 +113,9 @@ export const GridConfig = ({
                         ]}
                         max={500}
                         min={25}
-                        onChangeEnd={(value) => setList(listKey, { ...list, itemsPerPage: value })}
+                        onChangeEnd={(value) => {
+                            setList(listKey, { ...list, itemsPerPage: value });
+                        }}
                         restrictToMarks
                         w="100%"
                     />
@@ -137,18 +139,21 @@ export const GridConfig = ({
                                 if (grid.itemGap === 'xl') return;
 
                                 if (grid.itemGap === 'lg') {
-                                    return setList(listKey, { grid: { itemGap: 'xl' } });
+                                    setList(listKey, { grid: { itemGap: 'xl' } });
+                                    return;
                                 }
 
                                 if (grid.itemGap === 'md') {
-                                    return setList(listKey, { grid: { itemGap: 'lg' } });
+                                    setList(listKey, { grid: { itemGap: 'lg' } });
+                                    return;
                                 }
 
                                 if (grid.itemGap === 'sm') {
-                                    return setList(listKey, { grid: { itemGap: 'md' } });
+                                    setList(listKey, { grid: { itemGap: 'md' } });
+                                    return;
                                 }
 
-                                return setList(listKey, { grid: { itemGap: 'sm' } });
+                                setList(listKey, { grid: { itemGap: 'sm' } });
                             }}
                             size="xs"
                         />
@@ -160,18 +165,21 @@ export const GridConfig = ({
                                 if (grid.itemGap === 'xs') return;
 
                                 if (grid.itemGap === 'sm') {
-                                    return setList(listKey, { grid: { itemGap: 'xs' } });
+                                    setList(listKey, { grid: { itemGap: 'xs' } });
+                                    return;
                                 }
 
                                 if (grid.itemGap === 'md') {
-                                    return setList(listKey, { grid: { itemGap: 'sm' } });
+                                    setList(listKey, { grid: { itemGap: 'sm' } });
+                                    return;
                                 }
 
                                 if (grid.itemGap === 'lg') {
-                                    return setList(listKey, { grid: { itemGap: 'md' } });
+                                    setList(listKey, { grid: { itemGap: 'md' } });
+                                    return;
                                 }
 
-                                return setList(listKey, { grid: { itemGap: 'lg' } });
+                                setList(listKey, { grid: { itemGap: 'lg' } });
                             }}
                             size="xs"
                         />
@@ -191,7 +199,9 @@ export const GridConfig = ({
                         defaultValue={grid.itemsPerRow}
                         max={20}
                         min={2}
-                        onChangeEnd={(value) => setList(listKey, { grid: { itemsPerRow: value } })}
+                        onChangeEnd={(value) => {
+                            setList(listKey, { grid: { itemsPerRow: value } });
+                        }}
                         w="100%"
                     />
                 ),
@@ -205,11 +215,11 @@ export const GridConfig = ({
                         <Checkbox
                             checked={grid.itemsPerRowEnabled}
                             label={t('common.enable')}
-                            onChange={(e) =>
+                            onChange={(e) => {
                                 setList(listKey, {
                                     grid: { itemsPerRowEnabled: e.target.checked },
-                                })
-                            }
+                                });
+                            }}
                             pr="md"
                             size="xs"
                         />
@@ -233,11 +243,11 @@ export const GridConfig = ({
                                 value: 'large',
                             },
                         ]}
-                        onChange={(value) =>
+                        onChange={(value) => {
                             setList(listKey, {
                                 grid: { size: value as 'compact' | 'default' | 'large' },
-                            })
-                        }
+                            });
+                        }}
                         size="sm"
                         value={grid.size || 'default'}
                         w="100%"
@@ -275,7 +285,9 @@ export const GridConfig = ({
             {section === 'columns' && (
                 <GridRowConfig
                     data={gridRowsData}
-                    onChange={(rows) => setList(listKey, { grid: { rows } })}
+                    onChange={(rows) => {
+                        setList(listKey, { grid: { rows } });
+                    }}
                     value={grid.rows}
                 />
             )}
@@ -410,7 +422,9 @@ const GridRowConfig = ({
             <Group justify="space-between" mb="md">
                 <Text size="sm">{t('common.gridRows')}</Text>
                 <TextInput
-                    onChange={(e) => setSearchRows(e.currentTarget.value)}
+                    onChange={(e) => {
+                        setSearchRows(e.currentTarget.value);
+                    }}
                     placeholder={t('common.search')}
                     size="xs"
                 />
@@ -567,7 +581,9 @@ const GridRowItem = memo(
                         checked={item.isEnabled}
                         id={item.id}
                         label={label}
-                        onChange={(e) => handleChangeEnabled(item, e.currentTarget.checked)}
+                        onChange={(e) => {
+                            handleChangeEnabled(item, e.currentTarget.checked);
+                        }}
                         size="sm"
                     />
                 </Group>
@@ -576,7 +592,9 @@ const GridRowItem = memo(
                         <ActionIcon
                             icon="arrowUp"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleMoveUp(item)}
+                            onClick={() => {
+                                handleMoveUp(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.moveUp'),
@@ -586,7 +604,9 @@ const GridRowItem = memo(
                         <ActionIcon
                             icon="arrowDown"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleMoveDown(item)}
+                            onClick={() => {
+                                handleMoveDown(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.moveDown'),
@@ -598,7 +618,9 @@ const GridRowItem = memo(
                         <ActionIcon
                             icon="alignLeft"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignLeft(item)}
+                            onClick={() => {
+                                handleAlignLeft(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignLeft'),
@@ -608,7 +630,9 @@ const GridRowItem = memo(
                         <ActionIcon
                             icon="alignCenter"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignCenter(item)}
+                            onClick={() => {
+                                handleAlignCenter(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignCenter'),
@@ -618,7 +642,9 @@ const GridRowItem = memo(
                         <ActionIcon
                             icon="alignRight"
                             iconProps={{ size: 'md' }}
-                            onClick={() => handleAlignRight(item)}
+                            onClick={() => {
+                                handleAlignRight(item);
+                            }}
                             size="xs"
                             tooltip={{
                                 label: t('table.config.general.alignRight'),

@@ -7,7 +7,17 @@ const SANITIZE_OPTIONS: Config = {
     ALLOWED_URI_REGEXP: /^(?:https?:)?\/\/.+/i,
 };
 
-const regex = /(url\(["'](?!data:))/gim;
+const containsUnsafeUrl = (value: string): boolean => {
+    const pattern = /url\(["']/gi;
+    let match: null | RegExpExecArray = null;
+    while ((match = pattern.exec(value)) !== null) {
+        const target = value.slice(match.index + match[0].length);
+        if (!target.toLowerCase().startsWith('data:')) {
+            return true;
+        }
+    }
+    return false;
+};
 
 const addStyles = (output: string[], styles: CSSStyleDeclaration) => {
     for (let prop = styles.length - 1; prop >= 0; prop -= 1) {
@@ -17,7 +27,7 @@ const addStyles = (output: string[], styles: CSSStyleDeclaration) => {
             const priority = styles.getPropertyPriority(key as string);
             const priorityString = priority === 'important' ? ` !important` : '';
             if (typeof value === 'string') {
-                if (!value.match(regex)) {
+                if (!containsUnsafeUrl(value)) {
                     output.push(`${key}:${value}${priorityString};`);
                 }
             } else if (typeof value === 'number') {

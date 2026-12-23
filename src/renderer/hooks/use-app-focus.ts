@@ -6,8 +6,12 @@ export const useAppFocus = () => {
     const [focus, setFocus] = useState(document.hasFocus());
 
     useEffect(() => {
-        const onFocus = () => setFocus(true);
-        const onBlur = () => setFocus(false);
+        const onFocus = () => {
+            setFocus(true);
+        };
+        const onBlur = () => {
+            setFocus(false);
+        };
 
         window.addEventListener('focus', onFocus);
         window.addEventListener('blur', onBlur);

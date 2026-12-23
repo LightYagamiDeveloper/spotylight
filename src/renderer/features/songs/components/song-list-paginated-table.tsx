@@ -16,7 +16,7 @@ import { usePlayerSong } from '/@/renderer/store';
 import { LibraryItem, SongListQuery, SongListSort, SortOrder } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface SongListPaginatedTableProps extends ItemListTableComponentProps<SongListQuery> {}
+type SongListPaginatedTableProps = ItemListTableComponentProps<SongListQuery>;
 
 export const SongListPaginatedTable = ({
     autoFitColumns = false,

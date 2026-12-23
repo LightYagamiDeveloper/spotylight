@@ -49,7 +49,9 @@ export const MediaSessionSettings = memo(() => {
                     aria-label="Toggle media Session"
                     checked={mediaSession}
                     disabled={isLinux || !isDesktop || playbackType !== PlayerType.WEB}
-                    onChange={(e) => handleMediaSessionChange(e.currentTarget.checked)}
+                    onChange={(e) => {
+                        handleMediaSessionChange(e.currentTarget.checked);
+                    }}
                 />
             ),
             description: t('setting.mediaSession', {

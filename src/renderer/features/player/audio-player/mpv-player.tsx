@@ -169,7 +169,9 @@ export function MpvPlayer() {
             }
         }, 500);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, [hasCurrentSong, status, setTimestamp]);
 
     useEffect(() => {

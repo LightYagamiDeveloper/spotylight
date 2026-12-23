@@ -22,7 +22,11 @@ export const RadioRow = ({
 
     return (
         <div {...ariaAttributes} style={style}>
-            <ListRow onClick={() => onPlay(station)}>
+            <ListRow
+                onClick={() => {
+                    onPlay(station);
+                }}
+            >
                 <Thumbnail
                     fallbackIcon={<Icon icon="emptyImage" size={18} />}
                     src={station.imageUrl}

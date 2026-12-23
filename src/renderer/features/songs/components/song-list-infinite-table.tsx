@@ -14,7 +14,7 @@ import { usePlayerSong } from '/@/renderer/store';
 import { LibraryItem, SongListQuery, SongListSort, SortOrder } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface SongListInfiniteTableProps extends ItemListTableComponentProps<SongListQuery> {}
+type SongListInfiniteTableProps = ItemListTableComponentProps<SongListQuery>;
 
 export const SongListInfiniteTable = ({
     autoFitColumns = false,

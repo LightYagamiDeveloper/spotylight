@@ -19,7 +19,9 @@ const DragHandle = ({
             iconProps={{
                 size: 'md',
             }}
-            onPointerDown={(event) => dragControls.start(event)}
+            onPointerDown={(event) => {
+                dragControls.start(event);
+            }}
             size="xs"
             style={{ cursor: 'grab', ...styles }}
             variant="transparent"
@@ -51,7 +53,9 @@ export const DraggableItem = ({
         <Group py="md" style={{ boxShadow: '0 1px 3px rgba(0,0,0,.1)' }} wrap="nowrap">
             <Checkbox
                 checked={!item.disabled}
-                onChange={(e) => handleChangeDisabled(item.id, e.target.checked)}
+                onChange={(e) => {
+                    handleChangeDisabled(item.id, e.target.checked);
+                }}
                 size="xs"
             />
             <DragHandle

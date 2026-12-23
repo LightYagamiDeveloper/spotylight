@@ -29,10 +29,18 @@ export const GoToCommands = ({ handleClose, setPages, setQuery }: GoToCommandsPr
     return (
         <>
             <Command.Group>
-                <Command.Item onSelect={() => goTo(AppRoute.HOME)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.HOME);
+                    }}
+                >
                     {t('page.sidebar.home')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.SEARCH)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.SEARCH);
+                    }}
+                >
                     {t('page.sidebar.search')}
                 </Command.Item>
                 <Command.Item
@@ -44,22 +52,46 @@ export const GoToCommands = ({ handleClose, setPages, setQuery }: GoToCommandsPr
                 </Command.Item>
             </Command.Group>
             <Command.Group heading="Library">
-                <Command.Item onSelect={() => goTo(AppRoute.LIBRARY_ALBUMS)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.LIBRARY_ALBUMS);
+                    }}
+                >
                     {t('page.sidebar.albums')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.LIBRARY_SONGS)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.LIBRARY_SONGS);
+                    }}
+                >
                     {t('page.sidebar.tracks')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.LIBRARY_ALBUM_ARTISTS)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.LIBRARY_ALBUM_ARTISTS);
+                    }}
+                >
                     {t('page.sidebar.albumArtists')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.LIBRARY_GENRES)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.LIBRARY_GENRES);
+                    }}
+                >
                     {t('page.sidebar.genres')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.LIBRARY_FOLDERS)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.LIBRARY_FOLDERS);
+                    }}
+                >
                     {t('page.sidebar.folders')}
                 </Command.Item>
-                <Command.Item onSelect={() => goTo(AppRoute.PLAYLISTS)}>
+                <Command.Item
+                    onSelect={() => {
+                        goTo(AppRoute.PLAYLISTS);
+                    }}
+                >
                     {t('page.sidebar.playlists')}
                 </Command.Item>
             </Command.Group>

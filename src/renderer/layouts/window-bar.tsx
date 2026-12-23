@@ -85,8 +85,12 @@ const MacOsControls = ({ controls, title }: WindowBarControlsProps) => {
                     className={clsx(styles.macosButton, styles.minButton)}
                     id="min-button"
                     onClick={handleMinimize}
-                    onMouseLeave={() => setHoverMin(false)}
-                    onMouseOver={() => setHoverMin(true)}
+                    onMouseLeave={() => {
+                        setHoverMin(false);
+                    }}
+                    onMouseOver={() => {
+                        setHoverMin(true);
+                    }}
                 >
                     <img
                         alt=""
@@ -99,8 +103,12 @@ const MacOsControls = ({ controls, title }: WindowBarControlsProps) => {
                     className={clsx(styles.macosButton, styles.maxButton)}
                     id="max-button"
                     onClick={handleMaximize}
-                    onMouseLeave={() => setHoverMax(false)}
-                    onMouseOver={() => setHoverMax(true)}
+                    onMouseLeave={() => {
+                        setHoverMax(false);
+                    }}
+                    onMouseOver={() => {
+                        setHoverMax(true);
+                    }}
                 >
                     <img
                         alt=""
@@ -113,8 +121,12 @@ const MacOsControls = ({ controls, title }: WindowBarControlsProps) => {
                     className={clsx(styles.macosButton)}
                     id="close-button"
                     onClick={handleClose}
-                    onMouseLeave={() => setHoverClose(false)}
-                    onMouseOver={() => setHoverClose(true)}
+                    onMouseLeave={() => {
+                        setHoverClose(false);
+                    }}
+                    onMouseOver={() => {
+                        setHoverClose(true);
+                    }}
                 >
                     <img
                         alt=""

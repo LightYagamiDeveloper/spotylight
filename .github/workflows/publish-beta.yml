@@ -28,8 +28,9 @@ jobs:
               shell: pwsh
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  INPUT_VERSION: ${{ github.event.inputs.version }}
               run: |
-                  $inputVersion = "${{ github.event.inputs.version }}"
+                  $inputVersion = "$env:INPUT_VERSION"
                   Write-Host "Input version: $inputVersion"
 
                   if ($inputVersion -eq "" -or $inputVersion -eq "null") {
@@ -127,8 +128,10 @@ jobs:
 
             - name: Set version from prepare job
               shell: pwsh
+              env:
+                  VERSION_WITH_BETA: ${{ needs.prepare.outputs.version }}
               run: |
-                  $versionWithBeta = "${{ needs.prepare.outputs.version }}"
+                  $versionWithBeta = "$env:VERSION_WITH_BETA"
                   Write-Host "Setting version from prepare job: $versionWithBeta"
 
                   # Update package.json with the version from prepare job

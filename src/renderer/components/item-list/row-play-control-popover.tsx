@@ -139,7 +139,9 @@ export const RowPlayControlPopover = ({
                 ? createPortal(
                       <div
                           className={styles.popover}
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                              e.stopPropagation();
+                          }}
                           onMouseEnter={cancelClose}
                           onMouseLeave={scheduleClose}
                           ref={popoverRef}

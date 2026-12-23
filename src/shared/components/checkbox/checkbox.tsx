@@ -3,7 +3,7 @@ import { forwardRef } from 'react';
 
 import styles from './checkbox.module.css';
 
-interface CheckboxProps extends MantineCheckboxProps {}
+type CheckboxProps = MantineCheckboxProps;
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     ({ classNames, ...props }: CheckboxProps, ref) => {

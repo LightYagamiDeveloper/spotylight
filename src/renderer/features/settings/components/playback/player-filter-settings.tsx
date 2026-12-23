@@ -214,7 +214,9 @@ const FilterValueInput = ({
                         { label: 'false', value: 'false' },
                     ]}
                     disabled={disabled}
-                    onChange={(e) => onChange(e === 'true')}
+                    onChange={(e) => {
+                        onChange(e === 'true');
+                    }}
                     value={value?.toString() || 'false'}
                     width="30%"
                 />
@@ -228,7 +230,9 @@ const FilterValueInput = ({
                         defaultLevel="year"
                         disabled={disabled}
                         maxWidth={170}
-                        onChange={(date) => onChange(date || '')}
+                        onChange={(date) => {
+                            onChange(date || '');
+                        }}
                         size="sm"
                         value={dateValue}
                         valueFormat="YYYY-MM-DD"
@@ -239,7 +243,9 @@ const FilterValueInput = ({
             return (
                 <TextInput
                     disabled={disabled}
-                    onChange={(e) => onChange(e.currentTarget.value)}
+                    onChange={(e) => {
+                        onChange(e.currentTarget.value);
+                    }}
                     size="sm"
                     value={(value as string) || ''}
                     width="30%"
@@ -249,7 +255,9 @@ const FilterValueInput = ({
             return (
                 <NumberInput
                     disabled={disabled}
-                    onChange={(e) => onChange(Number(e) || 0)}
+                    onChange={(e) => {
+                        onChange(Number(e) || 0);
+                    }}
                     size="sm"
                     value={value !== undefined && value !== null ? Number(value) : undefined}
                     width="30%"
@@ -260,7 +268,9 @@ const FilterValueInput = ({
             return (
                 <TextInput
                     disabled={disabled}
-                    onChange={(e) => onChange(e.currentTarget.value)}
+                    onChange={(e) => {
+                        onChange(e.currentTarget.value);
+                    }}
                     size="sm"
                     value={(value as string) || ''}
                     width="30%"
@@ -369,31 +379,34 @@ export const PlayerFilterSettings = memo(() => {
                                     <Group gap="sm" key={filter.id}>
                                         <Checkbox
                                             checked={filter.isEnabled ?? true}
-                                            onChange={(e) =>
+                                            onChange={(e) => {
                                                 handleToggleEnabled(
                                                     filter.id,
                                                     e.currentTarget.checked,
-                                                )
-                                            }
+                                                );
+                                            }}
                                         />
                                         <Select
                                             data={fieldOptions}
                                             disabled={!filter.isEnabled}
-                                            onChange={(e) =>
-                                                handleFieldChange(filter.id, e as PlayerFilterField)
-                                            }
+                                            onChange={(e) => {
+                                                handleFieldChange(
+                                                    filter.id,
+                                                    e as PlayerFilterField,
+                                                );
+                                            }}
                                             value={filter.field}
                                             width="25%"
                                         />
                                         <Select
                                             data={operators}
                                             disabled={!filter.isEnabled}
-                                            onChange={(e) =>
+                                            onChange={(e) => {
                                                 handleOperatorChange(
                                                     filter.id,
                                                     e as PlayerFilterOperator,
-                                                )
-                                            }
+                                                );
+                                            }}
                                             value={filter.operator}
                                             width="25%"
                                         />
@@ -401,15 +414,17 @@ export const PlayerFilterSettings = memo(() => {
                                             disabled={!filter.isEnabled}
                                             field={filter.field}
                                             filterFields={filterFields}
-                                            onChange={(value) =>
-                                                handleValueChange(filter.id, value)
-                                            }
+                                            onChange={(value) => {
+                                                handleValueChange(filter.id, value);
+                                            }}
                                             operator={filter.operator}
                                             value={filter.value}
                                         />
                                         <ActionIcon
                                             icon="remove"
-                                            onClick={() => handleRemoveFilter(filter.id)}
+                                            onClick={() => {
+                                                handleRemoveFilter(filter.id);
+                                            }}
                                             size="sm"
                                             variant="subtle"
                                         />

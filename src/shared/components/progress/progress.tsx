@@ -5,7 +5,7 @@ import { forwardRef } from 'react';
 
 import styles from './progress.module.css';
 
-export interface ProgressProps extends MantineProgressProps {}
+export type ProgressProps = MantineProgressProps;
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
     ({ classNames, style, ...props }, ref) => {

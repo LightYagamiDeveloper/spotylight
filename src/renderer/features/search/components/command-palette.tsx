@@ -62,7 +62,9 @@ function CommandPaletteSearch({
             <TextInput
                 data-autofocus
                 leftSection={<Icon icon="search" />}
-                onChange={(e) => setQuery(e.currentTarget.value)}
+                onChange={(e) => {
+                    setQuery(e.currentTarget.value);
+                }}
                 ref={searchInputRef}
                 rightSection={
                     query && (
@@ -88,12 +90,12 @@ function CommandPaletteSearch({
                         expanded={searchSectionsExpanded[SEARCH_SECTION_IDS.albums] ?? true}
                         isHome={isHome}
                         onSelectResult={onSelectResult}
-                        onToggle={() =>
+                        onToggle={() => {
                             setSearchSectionExpanded(
                                 SEARCH_SECTION_IDS.albums,
                                 !(searchSectionsExpanded[SEARCH_SECTION_IDS.albums] ?? true),
-                            )
-                        }
+                            );
+                        }}
                         query={query}
                     />
                     <SearchAlbumArtistsSection
@@ -101,12 +103,12 @@ function CommandPaletteSearch({
                         expanded={searchSectionsExpanded[SEARCH_SECTION_IDS.artists] ?? true}
                         isHome={isHome}
                         onSelectResult={onSelectResult}
-                        onToggle={() =>
+                        onToggle={() => {
                             setSearchSectionExpanded(
                                 SEARCH_SECTION_IDS.artists,
                                 !(searchSectionsExpanded[SEARCH_SECTION_IDS.artists] ?? true),
-                            )
-                        }
+                            );
+                        }}
                         query={query}
                     />
                     <SearchSongsSection
@@ -114,12 +116,12 @@ function CommandPaletteSearch({
                         expanded={searchSectionsExpanded[SEARCH_SECTION_IDS.tracks] ?? true}
                         isHome={isHome}
                         onSelectResult={onSelectResult}
-                        onToggle={() =>
+                        onToggle={() => {
                             setSearchSectionExpanded(
                                 SEARCH_SECTION_IDS.tracks,
                                 !(searchSectionsExpanded[SEARCH_SECTION_IDS.tracks] ?? true),
-                            )
-                        }
+                            );
+                        }}
                         query={query}
                     />
                 </Stack>
@@ -255,7 +257,9 @@ export const CommandPalette = ({ modalProps }: CommandPaletteProps) => {
                     {pages.map((page, index) => (
                         <Button
                             key={page}
-                            onClick={() => setPages((prev) => prev.slice(0, index + 1))}
+                            onClick={() => {
+                                setPages((prev) => prev.slice(0, index + 1));
+                            }}
                             size="compact-xs"
                             variant="subtle"
                         >

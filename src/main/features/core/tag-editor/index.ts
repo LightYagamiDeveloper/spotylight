@@ -30,7 +30,9 @@ ipcMain.handle(
         try {
             const result = await readFilesMetadataBatch(
                 filePaths,
-                (processed, total) => sendBatchProgress(event, processed, total),
+                (processed, total) => {
+                    sendBatchProgress(event, processed, total);
+                },
                 signal,
             );
 
@@ -89,7 +91,9 @@ ipcMain.handle(
                 edits,
                 removed,
                 artworkOp,
-                (processed, total) => sendBatchProgress(event, processed, total),
+                (processed, total) => {
+                    sendBatchProgress(event, processed, total);
+                },
             );
 
             if (!result.success) {

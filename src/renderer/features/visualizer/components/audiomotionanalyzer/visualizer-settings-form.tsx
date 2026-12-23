@@ -413,7 +413,9 @@ const VisualizerToggle = (props: {
     return (
         <Button
             disabled={disabled}
-            onClick={() => onChange(!value)}
+            onClick={() => {
+                onChange(!value);
+            }}
             variant={value ? 'filled' : 'default'}
         >
             {label}
@@ -864,7 +866,9 @@ const PresetSettings = () => {
                         <TextInput
                             autoFocus
                             label={t('visualizer.presetName')}
-                            onChange={(e) => setNewPresetName(e.currentTarget.value)}
+                            onChange={(e) => {
+                                setNewPresetName(e.currentTarget.value);
+                            }}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
                                     handleSavePreset();
@@ -877,7 +881,12 @@ const PresetSettings = () => {
                             value={newPresetName}
                         />
                         <Group style={{ alignSelf: 'flex-end' }}>
-                            <Button onClick={() => setIsSaving(false)} variant="subtle">
+                            <Button
+                                onClick={() => {
+                                    setIsSaving(false);
+                                }}
+                                variant="subtle"
+                            >
                                 {t('common.cancel')}
                             </Button>
                             <Button
@@ -894,7 +903,9 @@ const PresetSettings = () => {
                         <TextInput
                             autoFocus
                             label={t('visualizer.presetName')}
-                            onChange={(e) => setNewPresetName(e.currentTarget.value)}
+                            onChange={(e) => {
+                                setNewPresetName(e.currentTarget.value);
+                            }}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
                                     handleUpdatePreset();
@@ -907,7 +918,12 @@ const PresetSettings = () => {
                             value={newPresetName}
                         />
                         <Group style={{ alignSelf: 'flex-end' }}>
-                            <Button onClick={() => setIsRenaming(false)} variant="subtle">
+                            <Button
+                                onClick={() => {
+                                    setIsRenaming(false);
+                                }}
+                                variant="subtle"
+                            >
                                 {t('common.cancel')}
                             </Button>
                             <Button
@@ -926,7 +942,9 @@ const PresetSettings = () => {
                             label={t('visualizer.pasteConfiguration')}
                             maxRows={10}
                             minRows={5}
-                            onChange={(e) => setPasteValue(e.currentTarget.value)}
+                            onChange={(e) => {
+                                setPasteValue(e.currentTarget.value);
+                            }}
                             placeholder={t('visualizer.pasteConfigurationPlaceholder')}
                             spellCheck={false}
                             value={pasteValue}
@@ -935,7 +953,12 @@ const PresetSettings = () => {
                             <Button onClick={handlePasteFromClipboard} variant="subtle">
                                 {t('visualizer.pasteFromClipboard')}
                             </Button>
-                            <Button onClick={() => setIsPasting(false)} variant="subtle">
+                            <Button
+                                onClick={() => {
+                                    setIsPasting(false);
+                                }}
+                                variant="subtle"
+                            >
                                 {t('common.cancel')}
                             </Button>
                             <Button
@@ -949,7 +972,12 @@ const PresetSettings = () => {
                     </Stack>
                 ) : (
                     <Group>
-                        <Button onClick={() => setIsSaving(true)} variant="default">
+                        <Button
+                            onClick={() => {
+                                setIsSaving(true);
+                            }}
+                            variant="default"
+                        >
                             {t('visualizer.saveAsPreset')}
                         </Button>
                         {selectedPreset && (
@@ -976,7 +1004,12 @@ const PresetSettings = () => {
                         <Button onClick={handleCopyConfiguration} variant="default">
                             {t('visualizer.copyConfiguration')}
                         </Button>
-                        <Button onClick={() => setIsPasting(true)} variant="default">
+                        <Button
+                            onClick={() => {
+                                setIsPasting(true);
+                            }}
+                            variant="default"
+                        >
                             {t('visualizer.pasteConfiguration')}
                         </Button>
                     </Group>
@@ -1038,7 +1071,9 @@ const GeneralSettings = () => {
                         data={modeOptions}
                         defaultValue={visualizer.audiomotionanalyzer.mode.toString()}
                         label={t('visualizer.mode')}
-                        onChange={(e) => updateProperty('mode', Number(e))}
+                        onChange={(e) => {
+                            updateProperty('mode', Number(e));
+                        }}
                     />
                 </Group>
                 <div
@@ -1057,7 +1092,9 @@ const GeneralSettings = () => {
                                 defaultValue={visualizer.audiomotionanalyzer.barSpace.toString()}
                                 disabled={isMode18Disabled}
                                 label={t('visualizer.barSpace')}
-                                onChange={(e) => updateProperty('barSpace', Number(e))}
+                                onChange={(e) => {
+                                    updateProperty('barSpace', Number(e));
+                                }}
                             />
                         </Group>
                     </Fieldset>
@@ -1069,7 +1106,9 @@ const GeneralSettings = () => {
                                 label={t('visualizer.lineWidth')}
                                 max={4}
                                 min={0}
-                                onChangeEnd={(e) => updateProperty('lineWidth', e)}
+                                onChangeEnd={(e) => {
+                                    updateProperty('lineWidth', e);
+                                }}
                                 step={0.1}
                             />
                             <VisualizerSlider
@@ -1078,7 +1117,9 @@ const GeneralSettings = () => {
                                 label={t('visualizer.fillAlpha')}
                                 max={1}
                                 min={0}
-                                onChangeEnd={(e) => updateProperty('fillAlpha', e)}
+                                onChangeEnd={(e) => {
+                                    updateProperty('fillAlpha', e);
+                                }}
                                 step={0.1}
                             />
                         </Group>
@@ -1090,7 +1131,7 @@ const GeneralSettings = () => {
                         data={translatedChannelLayoutOptions}
                         defaultValue={visualizer.audiomotionanalyzer.channelLayout}
                         label={t('visualizer.channelLayout')}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             updateProperty(
                                 'channelLayout',
                                 e as
@@ -1098,22 +1139,26 @@ const GeneralSettings = () => {
                                     | 'dual-horizontal'
                                     | 'dual-vertical'
                                     | 'single',
-                            )
-                        }
+                            );
+                        }}
                     />
                     <VisualizerSlider
                         defaultValue={visualizer.audiomotionanalyzer.maxFPS}
                         label={t('visualizer.maxFPS')}
                         max={144}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('maxFPS', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('maxFPS', e);
+                        }}
                     />
                     <VisualizerSlider
                         defaultValue={visualizer.audiomotionanalyzer.opacity}
                         label={t('visualizer.opacity')}
                         max={1}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('opacity', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('opacity', e);
+                        }}
                         step={0.01}
                     />
                 </Group>
@@ -1134,6 +1179,18 @@ type StoredColorStop = {
     levelEnabled?: boolean;
     pos?: number;
     positionEnabled?: boolean;
+};
+
+const stripNumericSuffix = (name: string): string => {
+    if (!name.endsWith(')')) return name;
+
+    const suffixStart = name.lastIndexOf(' (');
+    if (suffixStart === -1) return name;
+
+    const suffix = name.slice(suffixStart + 2, -1);
+    const isNumeric = suffix.length > 0 && [...suffix].every((char) => char >= '0' && char <= '9');
+
+    return isNumeric ? name.slice(0, suffixStart) : name;
 };
 
 const CustomGradientsManager = () => {
@@ -1358,9 +1415,7 @@ const CustomGradientsManager = () => {
             let gradientName = parsed.name || generateDefaultName();
             const existingNames = customGradients.map((g) => g.name);
             if (existingNames.includes(gradientName)) {
-                const pattern = /^(.+?)(\s+\((\d+)\))?$/;
-                const match = gradientName.match(pattern);
-                const baseName = match ? match[1] : gradientName;
+                const baseName = stripNumericSuffix(gradientName);
                 let counter = 1;
                 while (existingNames.includes(`${baseName} (${counter})`)) {
                     counter++;
@@ -1426,14 +1481,18 @@ const CustomGradientsManager = () => {
                                         {t('visualizer.copyConfiguration')}
                                     </Button>
                                     <Button
-                                        onClick={() => handleEditGradient(index)}
+                                        onClick={() => {
+                                            handleEditGradient(index);
+                                        }}
                                         size="xs"
                                         variant="default"
                                     >
                                         {t('common.edit')}
                                     </Button>
                                     <Button
-                                        onClick={() => handleDeleteGradient(index)}
+                                        onClick={() => {
+                                            handleDeleteGradient(index);
+                                        }}
                                         size="xs"
                                         variant="state-error"
                                     >
@@ -1450,7 +1509,13 @@ const CustomGradientsManager = () => {
                         <Button onClick={handleStartAdding} size="sm" variant="outline">
                             {t('visualizer.addCustomGradient')}
                         </Button>
-                        <Button onClick={() => setIsPasting(true)} size="sm" variant="outline">
+                        <Button
+                            onClick={() => {
+                                setIsPasting(true);
+                            }}
+                            size="sm"
+                            variant="outline"
+                        >
                             {t('visualizer.pasteGradient')}
                         </Button>
                     </Group>
@@ -1461,13 +1526,20 @@ const CustomGradientsManager = () => {
                             label={t('visualizer.pasteGradient')}
                             maxRows={10}
                             minRows={5}
-                            onChange={(e) => setPasteValue(e.currentTarget.value)}
+                            onChange={(e) => {
+                                setPasteValue(e.currentTarget.value);
+                            }}
                             placeholder={t('visualizer.pasteGradientPlaceholder')}
                             spellCheck={false}
                             value={pasteValue}
                         />
                         <Group>
-                            <Button onClick={() => setIsPasting(false)} variant="subtle">
+                            <Button
+                                onClick={() => {
+                                    setIsPasting(false);
+                                }}
+                                variant="subtle"
+                            >
                                 {t('common.cancel')}
                             </Button>
                             <Button
@@ -1484,9 +1556,9 @@ const CustomGradientsManager = () => {
                         <Divider />
                         <Stack gap="sm">
                             <TextInput
-                                onChange={(e) =>
-                                    setNewGradient({ ...newGradient, name: e.currentTarget.value })
-                                }
+                                onChange={(e) => {
+                                    setNewGradient({ ...newGradient, name: e.currentTarget.value });
+                                }}
                                 placeholder={t('visualizer.gradientNamePlaceholder')}
                                 size="sm"
                                 value={newGradient.name}
@@ -1496,12 +1568,12 @@ const CustomGradientsManager = () => {
                                     { label: t('visualizer.vertical'), value: 'v' },
                                     { label: t('visualizer.horizontal'), value: 'h' },
                                 ]}
-                                onChange={(value) =>
+                                onChange={(value) => {
                                     setNewGradient({
                                         ...newGradient,
                                         dir: value,
-                                    })
-                                }
+                                    });
+                                }}
                                 size="sm"
                                 value={newGradient.dir || 'v'}
                             />
@@ -1521,9 +1593,9 @@ const CustomGradientsManager = () => {
                                         <Group grow key={index}>
                                             <ColorInput
                                                 format="hex"
-                                                onChangeEnd={(color) =>
-                                                    handleColorStopChange(index, color)
-                                                }
+                                                onChangeEnd={(color) => {
+                                                    handleColorStopChange(index, color);
+                                                }}
                                                 size="sm"
                                                 value={stop.color}
                                             />
@@ -1537,12 +1609,12 @@ const CustomGradientsManager = () => {
                                                     >
                                                         <Checkbox
                                                             checked={stop.positionEnabled || false}
-                                                            onChange={(e) =>
+                                                            onChange={(e) => {
                                                                 handleTogglePos(
                                                                     index,
                                                                     e.currentTarget.checked,
-                                                                )
-                                                            }
+                                                                );
+                                                            }}
                                                             size="xs"
                                                         />
                                                         <Text fw={500} size="sm">
@@ -1552,9 +1624,9 @@ const CustomGradientsManager = () => {
                                                 }
                                                 max={1}
                                                 min={0}
-                                                onChangeEnd={(e) =>
-                                                    handleColorStopPosChange(index, e)
-                                                }
+                                                onChangeEnd={(e) => {
+                                                    handleColorStopPosChange(index, e);
+                                                }}
                                                 step={0.1}
                                             />
                                             <VisualizerSlider
@@ -1567,12 +1639,12 @@ const CustomGradientsManager = () => {
                                                     >
                                                         <Checkbox
                                                             checked={stop.levelEnabled || false}
-                                                            onChange={(e) =>
+                                                            onChange={(e) => {
                                                                 handleToggleLevel(
                                                                     index,
                                                                     e.currentTarget.checked,
-                                                                )
-                                                            }
+                                                                );
+                                                            }}
                                                             size="xs"
                                                         />
                                                         <Text fw={500} size="sm">
@@ -1582,14 +1654,16 @@ const CustomGradientsManager = () => {
                                                 }
                                                 max={1}
                                                 min={0}
-                                                onChangeEnd={(e) =>
-                                                    handleColorStopLevelChange(index, e)
-                                                }
+                                                onChangeEnd={(e) => {
+                                                    handleColorStopLevelChange(index, e);
+                                                }}
                                                 step={0.1}
                                             />
                                             {newGradient.colorStops.length > 1 && (
                                                 <Button
-                                                    onClick={() => handleRemoveColorStop(index)}
+                                                    onClick={() => {
+                                                        handleRemoveColorStop(index);
+                                                    }}
                                                     size="xs"
                                                     variant="subtle"
                                                 >
@@ -1656,24 +1730,24 @@ const ColorSettings = () => {
                         data={colorModeOptions}
                         defaultValue={visualizer.audiomotionanalyzer.colorMode}
                         label={t('visualizer.colorMode')}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             updateProperty(
                                 'colorMode',
                                 (e || 'gradient') as 'bar-index' | 'bar-level' | 'gradient',
-                            )
-                        }
+                            );
+                        }}
                     />
                     <VisualizerSelect
                         data={allGradientOptions}
                         defaultValue={visualizer.audiomotionanalyzer.gradient}
                         disabled={isGradientDisabled}
                         label={t('visualizer.gradient')}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             updateProperty(
                                 'gradient',
                                 (e || 'classic') as typeof visualizer.audiomotionanalyzer.gradient,
-                            )
-                        }
+                            );
+                        }}
                     />
                 </Group>
                 <Group grow>
@@ -1682,26 +1756,26 @@ const ColorSettings = () => {
                         defaultValue={visualizer.audiomotionanalyzer.gradientLeft}
                         disabled={isGradientLeftDisabled}
                         label={t('visualizer.gradientLeft')}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             updateProperty(
                                 'gradientLeft',
                                 (e ||
                                     'classic') as typeof visualizer.audiomotionanalyzer.gradientLeft,
-                            )
-                        }
+                            );
+                        }}
                     />
                     <VisualizerSelect
                         data={allGradientOptions}
                         defaultValue={visualizer.audiomotionanalyzer.gradientRight}
                         disabled={isGradientRightDisabled}
                         label={t('visualizer.gradientRight')}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             updateProperty(
                                 'gradientRight',
                                 (e ||
                                     'classic') as typeof visualizer.audiomotionanalyzer.gradientRight,
-                            )
-                        }
+                            );
+                        }}
                     />
                 </Group>
                 <CustomGradientsManager />
@@ -1724,14 +1798,18 @@ const FFTSettings = () => {
                     }))}
                     defaultValue={visualizer.audiomotionanalyzer.fftSize.toString()}
                     label={t('visualizer.fftSize')}
-                    onChange={(e) => updateProperty('fftSize', Number(e))}
+                    onChange={(e) => {
+                        updateProperty('fftSize', Number(e));
+                    }}
                 />
                 <VisualizerSlider
                     defaultValue={visualizer.audiomotionanalyzer.smoothing}
                     label={t('visualizer.smoothing')}
                     max={1}
                     min={0}
-                    onChangeEnd={(e) => updateProperty('smoothing', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('smoothing', e);
+                    }}
                     step={0.1}
                 />
             </Group>
@@ -1762,7 +1840,9 @@ const FrequencySettings = () => {
                     }))}
                     defaultValue={visualizer.audiomotionanalyzer.minFreq.toString()}
                     label={t('visualizer.minimumFrequency')}
-                    onChange={(e) => updateProperty('minFreq', Number(e))}
+                    onChange={(e) => {
+                        updateProperty('minFreq', Number(e));
+                    }}
                 />
                 <VisualizerSelect
                     data={maxFreqOptions.map((option) => ({
@@ -1771,18 +1851,20 @@ const FrequencySettings = () => {
                     }))}
                     defaultValue={visualizer.audiomotionanalyzer.maxFreq.toString()}
                     label={t('visualizer.maximumFrequency')}
-                    onChange={(e) => updateProperty('maxFreq', Number(e))}
+                    onChange={(e) => {
+                        updateProperty('maxFreq', Number(e));
+                    }}
                 />
                 <VisualizerSelect
                     data={translatedFrequencyScaleOptions}
                     defaultValue={visualizer.audiomotionanalyzer.frequencyScale}
                     label={t('visualizer.frequencyScale')}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         updateProperty(
                             'frequencyScale',
                             (e || 'log') as 'bark' | 'linear' | 'log' | 'mel',
-                        )
-                    }
+                        );
+                    }}
                 />
             </Group>
         </Fieldset>
@@ -1815,16 +1897,18 @@ const SensitivitySettings = () => {
                     data={translatedWeightingFilterOptions}
                     defaultValue={visualizer.audiomotionanalyzer.weightingFilter}
                     label={t('visualizer.weightingFilter')}
-                    onChange={(e) =>
-                        updateProperty('weightingFilter', e as 'A' | 'B' | 'C' | 'D' | 'Z')
-                    }
+                    onChange={(e) => {
+                        updateProperty('weightingFilter', e as 'A' | 'B' | 'C' | 'D' | 'Z');
+                    }}
                 />
                 <VisualizerSlider
                     defaultValue={visualizer.audiomotionanalyzer.minDecibels}
                     label={t('visualizer.minimumDecibels')}
                     max={-60}
                     min={-120}
-                    onChangeEnd={(e) => updateProperty('minDecibels', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('minDecibels', e);
+                    }}
                     step={1}
                 />
                 <VisualizerSlider
@@ -1832,7 +1916,9 @@ const SensitivitySettings = () => {
                     label={t('visualizer.maximumDecibels')}
                     max={0}
                     min={-40}
-                    onChangeEnd={(e) => updateProperty('maxDecibels', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('maxDecibels', e);
+                    }}
                     step={1}
                 />
             </Group>
@@ -1851,7 +1937,9 @@ const LinearAmplitudeSettings = () => {
             <Group grow>
                 <VisualizerToggle
                     label={t('visualizer.linearAmplitude')}
-                    onChange={(value) => updateProperty('linearAmplitude', value)}
+                    onChange={(value) => {
+                        updateProperty('linearAmplitude', value);
+                    }}
                     value={visualizer.audiomotionanalyzer.linearAmplitude}
                 />
                 <VisualizerSlider
@@ -1860,7 +1948,9 @@ const LinearAmplitudeSettings = () => {
                     label={t('visualizer.linearBoost')}
                     max={4}
                     min={1}
-                    onChangeEnd={(e) => updateProperty('linearBoost', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('linearBoost', e);
+                    }}
                     step={0.1}
                 />
             </Group>
@@ -1903,12 +1993,12 @@ const PeakBehaviorSettings = () => {
                             disabled={isToggleDisabled(toggle)}
                             key={toggle.value}
                             label={toggle.label}
-                            onChange={(value) =>
+                            onChange={(value) => {
                                 updateProperty(
                                     toggle.value as keyof typeof visualizer.audiomotionanalyzer,
                                     value,
-                                )
-                            }
+                                );
+                            }}
                             value={visualizer.audiomotionanalyzer[toggle.value]}
                         />
                     ))}
@@ -1920,7 +2010,9 @@ const PeakBehaviorSettings = () => {
                         label={t('visualizer.gravity')}
                         max={20}
                         min={0.1}
-                        onChangeEnd={(e) => updateProperty('gravity', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('gravity', e);
+                        }}
                     />
                     <VisualizerSlider
                         defaultValue={visualizer.audiomotionanalyzer.peakFadeTime}
@@ -1928,7 +2020,9 @@ const PeakBehaviorSettings = () => {
                         label={t('visualizer.peakFadeTime')}
                         max={2000}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('peakFadeTime', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('peakFadeTime', e);
+                        }}
                         step={1}
                     />
                     <VisualizerSlider
@@ -1937,7 +2031,9 @@ const PeakBehaviorSettings = () => {
                         label={t('visualizer.peakHoldTime')}
                         max={1000}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('peakHoldTime', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('peakHoldTime', e);
+                        }}
                         step={1}
                     />
                 </Group>
@@ -1959,13 +2055,17 @@ const RadialSpectrumSettings = () => {
             <Group grow>
                 <VisualizerToggle
                     label={t('visualizer.radial')}
-                    onChange={(value) => updateProperty('radial', value)}
+                    onChange={(value) => {
+                        updateProperty('radial', value);
+                    }}
                     value={visualizer.audiomotionanalyzer.radial}
                 />
                 <VisualizerToggle
                     disabled={isRadialInvertDisabled}
                     label={t('visualizer.radialInvert')}
-                    onChange={(value) => updateProperty('radialInvert', value)}
+                    onChange={(value) => {
+                        updateProperty('radialInvert', value);
+                    }}
                     value={visualizer.audiomotionanalyzer.radialInvert}
                 />
                 <VisualizerSlider
@@ -1974,7 +2074,9 @@ const RadialSpectrumSettings = () => {
                     label={t('visualizer.radius')}
                     max={1}
                     min={0}
-                    onChangeEnd={(e) => updateProperty('radius', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('radius', e);
+                    }}
                     step={0.05}
                 />
                 <VisualizerSlider
@@ -1983,7 +2085,9 @@ const RadialSpectrumSettings = () => {
                     label={t('visualizer.spinSpeed')}
                     max={5}
                     min={-5}
-                    onChangeEnd={(e) => updateProperty('spinSpeed', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('spinSpeed', e);
+                    }}
                     step={0.1}
                 />
             </Group>
@@ -2000,7 +2104,9 @@ const ReflexMirrorSettings = () => {
             <Group grow>
                 <VisualizerToggle
                     label={t('visualizer.reflexFit')}
-                    onChange={(value) => updateProperty('reflexFit', value)}
+                    onChange={(value) => {
+                        updateProperty('reflexFit', value);
+                    }}
                     value={visualizer.audiomotionanalyzer.reflexFit}
                 />
                 <VisualizerSlider
@@ -2008,7 +2114,9 @@ const ReflexMirrorSettings = () => {
                     label={t('visualizer.reflexRatio')}
                     max={1}
                     min={0}
-                    onChangeEnd={(e) => updateProperty('reflexRatio', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('reflexRatio', e);
+                    }}
                     step={0.1}
                 />
                 <VisualizerSlider
@@ -2016,7 +2124,9 @@ const ReflexMirrorSettings = () => {
                     label={t('visualizer.reflexAlpha')}
                     max={1}
                     min={0}
-                    onChangeEnd={(e) => updateProperty('reflexAlpha', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('reflexAlpha', e);
+                    }}
                     step={0.05}
                 />
                 <VisualizerSlider
@@ -2024,7 +2134,9 @@ const ReflexMirrorSettings = () => {
                     label={t('visualizer.reflexBrightness')}
                     max={2}
                     min={0}
-                    onChangeEnd={(e) => updateProperty('reflexBright', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('reflexBright', e);
+                    }}
                     step={0.1}
                 />
                 <VisualizerSlider
@@ -2032,7 +2144,9 @@ const ReflexMirrorSettings = () => {
                     label={t('visualizer.mirror')}
                     max={1}
                     min={-1}
-                    onChangeEnd={(e) => updateProperty('mirror', e)}
+                    onChangeEnd={(e) => {
+                        updateProperty('mirror', e);
+                    }}
                     step={1}
                 />
             </Group>
@@ -2084,12 +2198,12 @@ const ToggleSettings = () => {
                         disabled={isToggleDisabled(toggle)}
                         key={toggle.value}
                         label={toggle.label}
-                        onChange={(value) =>
+                        onChange={(value) => {
                             updateProperty(
                                 toggle.value as keyof typeof visualizer.audiomotionanalyzer,
                                 value,
-                            )
-                        }
+                            );
+                        }}
                         value={
                             visualizer.audiomotionanalyzer[
                                 toggle.value as keyof typeof visualizer.audiomotionanalyzer
@@ -2127,7 +2241,9 @@ const ButterchurnGeneralSettings = () => {
                         label={t('visualizer.blendTime')}
                         max={10}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('blendTime', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('blendTime', e);
+                        }}
                         step={0.1}
                     />
                     <VisualizerSlider
@@ -2135,7 +2251,9 @@ const ButterchurnGeneralSettings = () => {
                         label={t('visualizer.maxFPS')}
                         max={144}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('maxFPS', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('maxFPS', e);
+                        }}
                         step={1}
                     />
                     <VisualizerSlider
@@ -2143,7 +2261,9 @@ const ButterchurnGeneralSettings = () => {
                         label={t('visualizer.opacity')}
                         max={1}
                         min={0}
-                        onChangeEnd={(e) => updateProperty('opacity', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('opacity', e);
+                        }}
                         step={0.01}
                     />
                 </Group>
@@ -2164,19 +2284,25 @@ const ButterChurnCycleSettings = () => {
                 <Group grow>
                     <VisualizerToggle
                         label={t('visualizer.cyclePresets')}
-                        onChange={(checked) => updateProperty('cyclePresets', checked)}
+                        onChange={(checked) => {
+                            updateProperty('cyclePresets', checked);
+                        }}
                         value={visualizer.butterchurn.cyclePresets}
                     />
                     <VisualizerToggle
                         disabled={!visualizer.butterchurn.cyclePresets}
                         label={t('visualizer.includeAllPresets')}
-                        onChange={(checked) => updateProperty('includeAllPresets', checked)}
+                        onChange={(checked) => {
+                            updateProperty('includeAllPresets', checked);
+                        }}
                         value={visualizer.butterchurn.includeAllPresets}
                     />
                     <VisualizerToggle
                         disabled={!visualizer.butterchurn.cyclePresets}
                         label={t('visualizer.randomizeNextPreset')}
-                        onChange={(checked) => updateProperty('randomizeNextPreset', checked)}
+                        onChange={(checked) => {
+                            updateProperty('randomizeNextPreset', checked);
+                        }}
                         value={visualizer.butterchurn.randomizeNextPreset}
                     />
                 </Group>
@@ -2187,7 +2313,9 @@ const ButterChurnCycleSettings = () => {
                         visualizer.butterchurn.includeAllPresets
                     }
                     label={t('visualizer.selectedPresets')}
-                    onChange={(values) => updateProperty('selectedPresets', values)}
+                    onChange={(values) => {
+                        updateProperty('selectedPresets', values);
+                    }}
                     searchable
                     value={visualizer.butterchurn.selectedPresets}
                 />
@@ -2195,7 +2323,9 @@ const ButterChurnCycleSettings = () => {
                     data={presetOptions}
                     disabled={!visualizer.butterchurn.cyclePresets}
                     label={t('visualizer.ignoredPresets')}
-                    onChange={(values) => updateProperty('ignoredPresets', values)}
+                    onChange={(values) => {
+                        updateProperty('ignoredPresets', values);
+                    }}
                     searchable
                     value={visualizer.butterchurn.ignoredPresets}
                 />
@@ -2207,7 +2337,9 @@ const ButterChurnCycleSettings = () => {
                         label={t('visualizer.cycleTime')}
                         max={300}
                         min={1}
-                        onChangeEnd={(e) => updateProperty('cycleTime', e)}
+                        onChangeEnd={(e) => {
+                            updateProperty('cycleTime', e);
+                        }}
                         step={1}
                     />
                 </Group>

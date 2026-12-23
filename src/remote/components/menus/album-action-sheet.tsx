@@ -22,13 +22,13 @@ export const AlbumActionSheet = ({ album, onClose }: AlbumActionSheetProps) => {
             {album && (
                 <PlaySubmenuItems
                     disabled={pendingKey !== null}
-                    onSelect={(playType) =>
+                    onSelect={(playType) => {
                         run(
                             playType,
                             confirmedSend({ event: 'play-album', id: album.id, playType }),
                             onClose,
-                        )
-                    }
+                        );
+                    }}
                     pendingPlayType={pendingKey as null | Play}
                 />
             )}

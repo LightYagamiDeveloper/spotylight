@@ -38,7 +38,9 @@ export const PlaylistsPage = () => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ flexShrink: 0, padding: 'var(--theme-spacing-md)' }}>
                 <TextInput
-                    onChange={(e) => setSearchTerm(e.currentTarget.value)}
+                    onChange={(e) => {
+                        setSearchTerm(e.currentTarget.value);
+                    }}
                     placeholder="Search playlists…"
                     value={searchTerm}
                 />
@@ -64,7 +66,9 @@ export const PlaylistsPage = () => {
                 />
             </div>
             <PlaylistActionSheet
-                onClose={() => setActivePlaylist(null)}
+                onClose={() => {
+                    setActivePlaylist(null);
+                }}
                 playlist={activePlaylist}
             />
         </div>

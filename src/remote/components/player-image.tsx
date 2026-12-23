@@ -26,7 +26,9 @@ export const PlayerImage = ({ className, src }: PlayerImageProps) => {
     return (
         <img
             className={clsx(styles.container, className)}
-            onError={() => send({ event: 'proxy' })}
+            onError={() => {
+                send({ event: 'proxy' });
+            }}
             src={src?.replaceAll(/&(size|width|height)=\d+/g, '')}
         />
     );

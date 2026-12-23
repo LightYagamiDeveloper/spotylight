@@ -210,7 +210,14 @@ export const CreatePlaylistForm = ({ onCancel, songs }: CreatePlaylistFormProps)
 
                 <Group justify="flex-end">
                     {isSmartPlaylist && step === 2 && (
-                        <ModalButton onClick={() => setStep(1)} px="2xl" uppercase variant="subtle">
+                        <ModalButton
+                            onClick={() => {
+                                setStep(1);
+                            }}
+                            px="2xl"
+                            uppercase
+                            variant="subtle"
+                        >
                             Back
                         </ModalButton>
                     )}
@@ -238,7 +245,13 @@ export const openCreatePlaylistModal = (
     e?.stopPropagation();
 
     openModal({
-        children: <CreatePlaylistForm onCancel={() => closeAllModals()} />,
+        children: (
+            <CreatePlaylistForm
+                onCancel={() => {
+                    closeAllModals();
+                }}
+            />
+        ),
         size: server?.type === ServerType?.NAVIDROME ? 'xl' : 'sm',
         title: t('form.createPlaylist.title'),
     });
@@ -252,7 +265,14 @@ export const openCreatePrefilledPlaylistModal = (
     e?.stopPropagation();
 
     openModal({
-        children: <CreatePlaylistForm onCancel={() => closeAllModals()} songs={songs} />,
+        children: (
+            <CreatePlaylistForm
+                onCancel={() => {
+                    closeAllModals();
+                }}
+                songs={songs}
+            />
+        ),
         size: server?.type === ServerType?.NAVIDROME ? 'xl' : 'sm',
         title: t('form.createPrefilledPlaylist.title'),
     });

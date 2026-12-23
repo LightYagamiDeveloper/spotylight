@@ -189,7 +189,9 @@ function createPlayerEvents(callbacks: PlayerEventsCallbacks): PlayerEvents {
 
     return {
         cleanup: () => {
-            unsubscribers.forEach((unsubscribe) => unsubscribe());
+            unsubscribers.forEach((unsubscribe) => {
+                unsubscribe();
+            });
             if (callbacks.onMediaNext) {
                 eventEmitter.off('MEDIA_NEXT', callbacks.onMediaNext);
             }

@@ -336,7 +336,13 @@ export const ShareItemContextModal = ({
                 />
 
                 <Group justify="flex-end">
-                    <ModalButton onClick={() => closeModal(id)}>{t('common.cancel')}</ModalButton>
+                    <ModalButton
+                        onClick={() => {
+                            closeModal(id);
+                        }}
+                    >
+                        {t('common.cancel')}
+                    </ModalButton>
                     <ModalButton type="submit" variant="filled">
                         {t('common.share')}
                     </ModalButton>

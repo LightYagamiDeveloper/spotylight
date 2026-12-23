@@ -25,8 +25,12 @@ export const AlbumRow = ({
 }: RowComponentProps<AlbumRowSharedProps>) => {
     const album = items[index];
     const longPress = useLongPress({
-        onClick: () => onPlay(album),
-        onLongPress: () => onLongPress(album),
+        onClick: () => {
+            onPlay(album);
+        },
+        onLongPress: () => {
+            onLongPress(album);
+        },
     });
 
     return (

@@ -348,8 +348,12 @@ const TrackRow = memo(
                 })}
                 onClick={handleClick}
                 onContextMenu={handleContextMenu}
-                onMouseEnter={() => setIsRowHovered(true)}
-                onMouseLeave={() => setIsRowHovered(false)}
+                onMouseEnter={() => {
+                    setIsRowHovered(true);
+                }}
+                onMouseLeave={() => {
+                    setIsRowHovered(false);
+                }}
                 ref={dragRef ?? undefined}
                 role="row"
             >
@@ -542,8 +546,12 @@ const MetadataSection = memo(
         return (
             <div
                 className={styles.metadata}
-                onMouseEnter={() => setIsMetadataHovered(true)}
-                onMouseLeave={() => setIsMetadataHovered(false)}
+                onMouseEnter={() => {
+                    setIsMetadataHovered(true);
+                }}
+                onMouseLeave={() => {
+                    setIsMetadataHovered(false);
+                }}
             >
                 <div
                     className={clsx(styles.imageWrapperOuter, {
@@ -555,8 +563,12 @@ const MetadataSection = memo(
                         className={styles.imageWrapper}
                         draggable={false}
                         onDragStart={handleLinkDragStart}
-                        onMouseEnter={() => setIsImageHovered(true)}
-                        onMouseLeave={() => setIsImageHovered(false)}
+                        onMouseEnter={() => {
+                            setIsImageHovered(true);
+                        }}
+                        onMouseLeave={() => {
+                            setIsImageHovered(false);
+                        }}
                         state={{ item }}
                         to={generatePath(AppRoute.LIBRARY_ALBUMS_DETAIL, {
                             albumId: item.id,
@@ -949,8 +961,12 @@ const DetailListHeaderCell = memo(
                         );
                         return data;
                     },
-                    onDragStart: () => setIsDragging(true),
-                    onDrop: () => setIsDragging(false),
+                    onDragStart: () => {
+                        setIsDragging(true);
+                    },
+                    onDrop: () => {
+                        setIsDragging(false);
+                    },
                     onGenerateDragPreview: (data) => {
                         disableNativeDragPreview({ nativeSetDragImage: data.nativeSetDragImage });
                     },
@@ -987,7 +1003,9 @@ const DetailListHeaderCell = memo(
                         const closestEdgeOfTarget = extractClosestEdge(args.self.data);
                         setIsDraggedOver(closestEdgeOfTarget);
                     },
-                    onDragLeave: () => setIsDraggedOver(null),
+                    onDragLeave: () => {
+                        setIsDraggedOver(null);
+                    },
                     onDrop: (args) => {
                         const closestEdgeOfTarget = extractClosestEdge(args.self.data);
                         const from = args.source.data.id as string[];
@@ -1475,7 +1493,7 @@ export const ItemDetailList = ({
     useEffect(() => {
         const { current: container } = containerRef;
 
-        if (!container || !container.firstElementChild) {
+        if (!container?.firstElementChild) {
             return;
         }
 

@@ -896,7 +896,9 @@ export const PlaylistFolderTree = ({
                             isOpen={isOpen}
                             leafCount={group.items.length}
                             name={group.name}
-                            onClick={() => onToggleFolder(group.name)}
+                            onClick={() => {
+                                onToggleFolder(group.name);
+                            }}
                             variant="header"
                         />
                         <PlaylistFolderCollapse className={styles.children} open={isOpen}>
@@ -958,7 +960,9 @@ export const PlaylistFolderTreeView = ({
                     isOpen={isOpen}
                     leafCount={node.leafCount}
                     name={node.name}
-                    onClick={() => onToggleFolder(node.path)}
+                    onClick={() => {
+                        onToggleFolder(node.path);
+                    }}
                     variant="header"
                 />
                 <PlaylistFolderCollapse className={styles.treeChildren} open={isOpen}>
@@ -987,8 +991,12 @@ export interface PlaylistNavigationState {
 
 export const usePlaylistNavigationState = (): PlaylistNavigationState => {
     const [pathStack, setPathStack] = useState<string[]>([]);
-    const enter = useCallback((name: string) => setPathStack((prev) => [...prev, name]), []);
-    const goUp = useCallback(() => setPathStack((prev) => prev.slice(0, -1)), []);
+    const enter = useCallback((name: string) => {
+        setPathStack((prev) => [...prev, name]);
+    }, []);
+    const goUp = useCallback(() => {
+        setPathStack((prev) => prev.slice(0, -1));
+    }, []);
     return {
         currentName: pathStack[pathStack.length - 1],
         enter,
@@ -1045,7 +1053,9 @@ export const PlaylistFolderNavigationView = ({
                     key={`navfolder:${folder.path}`}
                     leafCount={folder.leafCount}
                     name={folder.name}
-                    onClick={() => onEnter(folder.name)}
+                    onClick={() => {
+                        onEnter(folder.name);
+                    }}
                     variant="nav"
                 />
             ))}

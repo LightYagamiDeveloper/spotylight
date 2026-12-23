@@ -60,7 +60,9 @@ export const ServerListItem = ({ server }: ServerListItemProps) => {
             <ServerSection title={null}>
                 {edit ? (
                     <EditServerForm
-                        onCancel={() => editHandlers.toggle()}
+                        onCancel={() => {
+                            editHandlers.toggle();
+                        }}
                         password={savedPassword}
                         server={server}
                     />
@@ -81,7 +83,9 @@ export const ServerListItem = ({ server }: ServerListItemProps) => {
                         <Group grow>
                             <Button
                                 leftSection={<Icon icon="edit" />}
-                                onClick={() => handleEdit()}
+                                onClick={() => {
+                                    handleEdit();
+                                }}
                                 tooltip={{
                                     label: t('page.manageServers.editServerDetailsTooltip'),
                                 }}

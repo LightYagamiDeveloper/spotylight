@@ -81,7 +81,9 @@ const HeaderPlayButton = ({
             <DefaultPlayButton
                 className={className}
                 loading={isPlayerFetching}
-                onClick={() => setIsOpen((prev) => !prev)}
+                onClick={() => {
+                    setIsOpen((prev) => !prev);
+                }}
                 ref={buttonRef}
                 variant={variant}
                 {...props}
@@ -90,7 +92,9 @@ const HeaderPlayButton = ({
                 {isOpen && (
                     <PlayButtonGroupPopover
                         loading={isPlayerFetching}
-                        onClose={() => setIsOpen(false)}
+                        onClose={() => {
+                            setIsOpen(false);
+                        }}
                         onPlay={handlePlay}
                         position="bottom"
                         triggerRef={buttonRef}

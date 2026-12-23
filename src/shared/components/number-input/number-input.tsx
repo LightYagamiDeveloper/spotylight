@@ -44,7 +44,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                 hideControls
                 onChange={
                     onChange
-                        ? (e) => onChange(typeof e === 'number' ? e : defaultValue || e)
+                        ? (e) => {
+                              onChange(typeof e === 'number' ? e : defaultValue || e);
+                          }
                         : undefined
                 }
                 ref={ref}

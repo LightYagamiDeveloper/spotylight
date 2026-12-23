@@ -302,8 +302,12 @@ export const PlaylistRowButton = memo(
                     e.preventDefault();
                     onContextMenu(e, item);
                 }}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
+                onMouseEnter={() => {
+                    setIsHovered(true);
+                }}
+                onMouseLeave={() => {
+                    setIsHovered(false);
+                }}
                 ref={ref}
                 to={url}
                 variants={playlistRowDimVariants}
@@ -330,13 +334,15 @@ export const PlaylistRowButton = memo(
                                     <PlayTooltip type={playButtonBehavior}>
                                         <PlayButton
                                             fill
-                                            onClick={() => handlePlay(to, playButtonBehavior)}
-                                            onLongPress={() =>
+                                            onClick={() => {
+                                                handlePlay(to, playButtonBehavior);
+                                            }}
+                                            onLongPress={() => {
                                                 handlePlay(
                                                     to,
                                                     LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior],
-                                                )
-                                            }
+                                                );
+                                            }}
                                         />
                                     </PlayTooltip>
                                 </div>
@@ -357,7 +363,9 @@ export const PlaylistRowButton = memo(
                         {isHovered && (
                             <ItemRowPlayControls
                                 className={clsx(styles.controls, styles.controlsCompact)}
-                                onPlay={(playType) => handlePlay(to, playType)}
+                                onPlay={(playType) => {
+                                    handlePlay(to, playType);
+                                }}
                             />
                         )}
                     </>
@@ -424,7 +432,9 @@ export const PlaylistRowButton = memo(
                         {isHovered && (
                             <ItemRowPlayControls
                                 className={styles.controls}
-                                onPlay={(playType) => handlePlay(to, playType)}
+                                onPlay={(playType) => {
+                                    handlePlay(to, playType);
+                                }}
                             />
                         )}
                     </>
@@ -670,7 +680,9 @@ export const SidebarPlaylistList = () => {
                             iconProps={{
                                 size: 'lg',
                             }}
-                            onClick={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                            }}
                             size="xs"
                             to={AppRoute.PLAYLISTS}
                             tooltip={{
@@ -787,7 +799,9 @@ export const CollapsedSidebarPlaylistList = () => {
                     <ActionIcon
                         icon={isOpen ? 'arrowUpS' : 'arrowDownS'}
                         iconProps={{ size: 'lg' }}
-                        onClick={() => setIsOpen((open) => !open)}
+                        onClick={() => {
+                            setIsOpen((open) => !open);
+                        }}
                         size="xs"
                         tooltip={{ label: t(isOpen ? 'common.collapse' : 'common.expand') }}
                         variant="subtle"
@@ -798,7 +812,9 @@ export const CollapsedSidebarPlaylistList = () => {
                     <ActionIcon
                         icon="add"
                         iconProps={{ size: 'lg' }}
-                        onClick={(e) => openCreatePlaylistModal(server, e)}
+                        onClick={(e) => {
+                            openCreatePlaylistModal(server, e);
+                        }}
                         size="xs"
                         tooltip={{ label: t('action.createPlaylist') }}
                         variant="subtle"

@@ -26,16 +26,16 @@ export const AlbumArtistDetailFavoriteSongsListHeaderFilters = () => {
                 <ListSortByDropdownControlled
                     filters={CLIENT_SIDE_SONG_FILTERS}
                     itemType={LibraryItem.SONG}
-                    setSortBy={(value) =>
-                        setAlbumArtistDetailFavoriteSongsSort(value as SongListSort, sortOrder)
-                    }
+                    setSortBy={(value) => {
+                        setAlbumArtistDetailFavoriteSongsSort(value as SongListSort, sortOrder);
+                    }}
                     sortBy={sortBy}
                 />
                 <Divider orientation="vertical" />
                 <ListSortOrderToggleButtonControlled
-                    setSortOrder={(value) =>
-                        setAlbumArtistDetailFavoriteSongsSort(sortBy, value as SortOrder)
-                    }
+                    setSortOrder={(value) => {
+                        setAlbumArtistDetailFavoriteSongsSort(sortBy, value as SortOrder);
+                    }}
                     sortOrder={sortOrder}
                 />
                 <Divider orientation="vertical" />

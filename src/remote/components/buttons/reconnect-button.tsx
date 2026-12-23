@@ -13,7 +13,9 @@ export const ReconnectButton = () => {
 
     return (
         <ActionIcon
-            onClick={() => reconnect()}
+            onClick={() => {
+                reconnect();
+            }}
             tooltip={{
                 label: authFailed
                     ? 'Authentication failed. Reconnect.'

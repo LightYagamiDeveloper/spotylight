@@ -20,7 +20,9 @@ export const ListSearchInput = () => {
         <SearchInput
             defaultValue={searchTerm}
             key={navigationId ?? 'list-search-input'}
-            onChange={(e) => setSearchTerm(e.target.value || null)}
+            onChange={(e) => {
+                setSearchTerm(e.target.value || null);
+            }}
         />
     );
 };

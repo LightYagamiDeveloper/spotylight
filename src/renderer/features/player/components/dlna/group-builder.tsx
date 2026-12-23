@@ -98,7 +98,9 @@ export const GroupBuilder = ({
                 <Button
                     disabled={!canConfirm}
                     flex={1}
-                    onClick={() => coordinator && onConfirm(checked, coordinator)}
+                    onClick={() => {
+                        coordinator && onConfirm(checked, coordinator);
+                    }}
                     size="xs"
                     variant="filled"
                 >
@@ -139,7 +141,9 @@ const GroupDeviceItem = ({
                     )}
                 </Group>
             }
-            onChange={() => onToggle(device)}
+            onChange={() => {
+                onToggle(device);
+            }}
         />
     );
 };

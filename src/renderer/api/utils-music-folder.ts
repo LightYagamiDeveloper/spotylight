@@ -4,12 +4,7 @@ export const mergeMusicFolderId = <T extends { musicFolderId?: string | string[]
     query: T,
     server: null | ServerListItemWithCredential,
 ): T => {
-    if (
-        !server ||
-        !server.musicFolderId ||
-        server.musicFolderId.length === 0 ||
-        query.musicFolderId
-    ) {
+    if (!server?.musicFolderId || server.musicFolderId.length === 0 || query.musicFolderId) {
         return query;
     }
 

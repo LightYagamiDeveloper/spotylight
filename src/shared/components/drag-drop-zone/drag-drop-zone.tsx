@@ -70,7 +70,9 @@ const DragDropZoneText = ({ icon, onItemSelected, validateItem }: DragDropZoneTe
             }
 
             file.text()
-                .then((value) => processItem(value.toString()))
+                .then((value) => {
+                    processItem(value.toString());
+                })
                 .catch((err) => {
                     const error = err as Error;
                     setError(

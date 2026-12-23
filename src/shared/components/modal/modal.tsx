@@ -129,7 +129,7 @@ export const ConfirmModal = ({
     );
 };
 
-export interface ModalsProviderProps extends MantineModalsProviderProps {}
+export type ModalsProviderProps = MantineModalsProviderProps;
 
 export const ModalsProvider = ({ children, ...rest }: ModalsProviderProps) => {
     return (

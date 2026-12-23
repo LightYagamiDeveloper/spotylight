@@ -221,7 +221,7 @@ const normalizeSong = (
         participants: null,
         path: path || '',
         peak: null,
-        playCount: (item.UserData && item.UserData.PlayCount) || 0,
+        playCount: item.UserData?.PlayCount || 0,
         playlistItemId: item.PlaylistItemId,
         releaseDate,
         releaseYear,
@@ -236,7 +236,7 @@ const normalizeSong = (
         trackNumber: item.IndexNumber,
         trackSubtitle: null,
         updatedAt: item.DateCreated,
-        userFavorite: (item.UserData && item.UserData.IsFavorite) || false,
+        userFavorite: item.UserData?.IsFavorite || false,
         userRating: null,
         year: releaseYear,
     };

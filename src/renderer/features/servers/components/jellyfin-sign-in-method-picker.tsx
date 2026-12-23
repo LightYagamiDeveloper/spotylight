@@ -42,7 +42,9 @@ export const JellyfinSignInMethodPicker = ({
                         value: 'quickConnect',
                     },
                 ]}
-                onChange={(v) => onChange(v as JellyfinSignInMethod)}
+                onChange={(v) => {
+                    onChange(v as JellyfinSignInMethod);
+                }}
                 p="md"
                 value={value}
                 withItemsBorders={false}

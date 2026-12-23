@@ -28,7 +28,9 @@ export function CommandItemSelectable({ children, ...itemProps }: CommandItemSel
             attributes: true,
         });
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+        };
     }, []);
 
     return (

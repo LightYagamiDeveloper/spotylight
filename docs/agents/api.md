@@ -41,9 +41,9 @@ Fetch **only** when an endpoint, field, or auth detail is missing or contradicto
 
 | Backend | Schema |
 |---------|--------|
-| OpenSubsonic (Subsonic / Navidrome-compatible) | https://opensubsonic.netlify.app/docs/openapi/openapi.json |
-| Navidrome native API | https://github.com/navidrome/navidrome/tree/master/server/nativeapi |
-| Jellyfin | https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json |
+| OpenSubsonic (Subsonic / Navidrome-compatible) | <https://opensubsonic.netlify.app/docs/openapi/openapi.json> |
+| Navidrome native API | <https://github.com/navidrome/navidrome/tree/master/server/nativeapi> |
+| Jellyfin | <https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json> |
 
 When you must open one: pull **only the path/operation/schema (or Go handler file) you need**, not the whole spec or folder into context. Then encode the result in our types/normalize/controller — do not leave features depending on the remote source.
 
