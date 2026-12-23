@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-SpotyLight is a fork of Feishin. Fixes are developed on the `spotylight`
+SpotyLight is a fork of Feishin. Fixes are developed on the default `main`
 branch of this repository.
 
 | Version | Supported |
 | --- | --- |
-| `spotylight` branch | :white_check_mark: |
+| `main` branch | :white_check_mark: |
 | Earlier snapshots | :x: |
 | Upstream Feishin | :x: (report here first) |
 
