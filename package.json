@@ -78,9 +78,9 @@
         "xml2js": "0.5.0"
     },
     "dependencies": {
-        "@atlaskit/pragmatic-drag-and-drop": "1.7.7",
-        "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "^2.1.5",
-        "@atlaskit/pragmatic-drag-and-drop-hitbox": "^1.2.0",
+        "@atlaskit/pragmatic-drag-and-drop": "4.0.2",
+        "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "^3.2.3",
+        "@atlaskit/pragmatic-drag-and-drop-hitbox": "^3.0.1",
         "@electron-toolkit/preload": "^3.0.2",
         "@electron-toolkit/utils": "^4.0.0",
         "@mantine/colors-generator": "^9.9.1",
