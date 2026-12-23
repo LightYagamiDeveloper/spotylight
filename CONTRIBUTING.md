@@ -1,6 +1,6 @@
 # Contribuire a SpotyLight
 
-Grazie per l'interesse. SpotyLight è un derivato di [Feishin](https://github.com/jeffvli/feishin): prima di proporre una modifica, verifica che non riguardi un comportamento già gestito a monte e apri una issue in questo repository per discuterne.
+Grazie per l'interesse. Prima di proporre una modifica apri una issue in questo repository per discuterne.
 
 ## Segnalazioni
 

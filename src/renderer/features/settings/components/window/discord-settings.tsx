@@ -135,7 +135,7 @@ export const DiscordSettings = memo(() => {
                     aria-label={t('setting.discordDisplayType')}
                     clearable={false}
                     data={[
-                        { label: 'SpotyLight', value: DiscordDisplayType.FEISHIN },
+                        { label: 'SpotyLight', value: DiscordDisplayType.APP },
                         {
                             label: t('setting.discordDisplayType', {
                                 context: 'songname',

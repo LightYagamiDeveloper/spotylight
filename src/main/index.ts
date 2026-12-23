@@ -44,22 +44,15 @@ import {
 } from '/@/main/utils/window-bounds';
 import { PlayerRepeat, PlayerStatus, PlayerType, TitleTheme } from '/@/shared/types/types';
 
-const ALPHA_UPDATER_CONFIG: {
-    bucket: string;
-    channel: string;
-    endpoint: string;
-    provider: 's3';
-} = {
-    bucket: '',
-    channel: 'alpha',
-    endpoint: 'https://feishin-nightly-bucket.jeffvli.org',
-    provider: 's3',
-};
-
 const GITHUB_UPDATER_CONFIG = {
     owner: 'LightYagami28',
     provider: 'github' as const,
     repo: 'spotylight',
+};
+
+const ALPHA_UPDATER_CONFIG = {
+    ...GITHUB_UPDATER_CONFIG,
+    channel: 'alpha',
 };
 
 type UpdaterInstance = AppImageUpdater | MacUpdater | NsisUpdater | typeof autoUpdater;
@@ -342,7 +335,7 @@ function createGithubUpdaterInstance(
 }
 
 protocol.registerSchemesAsPrivileged([
-    { privileges: { bypassCSP: true, corsEnabled: true }, scheme: 'feishin' },
+    { privileges: { bypassCSP: true, corsEnabled: true }, scheme: 'spotylight' },
 ]);
 
 process.on('uncaughtException', (error: any) => {
@@ -840,7 +833,7 @@ async function createWindow(first = true): Promise<void> {
     });
 
     if (isWindows()) {
-        app.setAppUserModelId('org.jeffvli.feishin');
+        app.setAppUserModelId('dev.lightyagami.spotylight');
     }
 
     menuBuilder = new MenuBuilder(mainWindow, showMainWindow);
@@ -915,7 +908,7 @@ const shouldDisableMediaFeatures =
     isLinux() || !enableMediaSession || playbackType !== PlayerType.WEB;
 
 const chromiumDisabledFeatures: string[] = [];
-// Fractional scaling on Wayland: https://github.com/jeffvli/feishin/issues/1271#issuecomment-4063326712
+// Fractional scaling on Wayland
 if (isLinux()) {
     chromiumDisabledFeatures.push('WaylandFractionalScaleV1');
 }
@@ -1137,7 +1130,7 @@ if (!singleInstance) {
                 version: packageJson.version,
             });
 
-            protocol.handle('feishin', async () => {
+            protocol.handle('spotylight', async () => {
                 const filePath = store.get('local_font_path');
                 if (typeof filePath !== 'string') {
                     getMainWindow()?.webContents.send('custom-font-error', filePath);
@@ -1184,7 +1177,7 @@ if (!singleInstance) {
 
             // Chromium 43 enforces Local Network Access: a request from the file:// renderer
             // to a private address needs this permission, which is denied without a handler,
-            // so a server on a LAN address cannot be reached at all (jeffvli/feishin#2430).
+            // so a server on a LAN address cannot be reached at all.
             const ALLOWED_PERMISSIONS = new Set([
                 'local-fonts',
                 'local-network',
@@ -1203,7 +1196,7 @@ if (!singleInstance) {
                     responseHeaders: {
                         ...details.responseHeaders,
                         'Content-Security-Policy': [
-                            "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://umami.jeffvli.org; style-src 'self' 'unsafe-inline'; media-src 'self' http: https: data: blob:; img-src 'self' http: https: data: blob:; connect-src 'self' http: https: ws: wss:; default-src 'self';",
+                            "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' http: https: data: blob:; img-src 'self' http: https: data: blob:; connect-src 'self' http: https: ws: wss:; default-src 'self';",
                         ],
                     },
                 });

@@ -11,5 +11,5 @@ license: GPL-3.0-or-later
 repository-code: "https://github.com/LightYagami28/spotylight"
 date-released: "2026-11-23"
 abstract: >-
-  Self-hosted music client for Navidrome and Subsonic servers, forked from
-  Feishin by jeffvli and distributed under the GNU General Public License v3.
+  Self-hosted music client for Navidrome, Jellyfin and Subsonic servers,
+  distributed under the GNU General Public License v3.

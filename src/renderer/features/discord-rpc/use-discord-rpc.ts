@@ -123,8 +123,8 @@ export const useDiscordRpc = () => {
                 const artist = radioMetadata?.artist || stationName || '';
 
                 const statusDisplayMap = {
+                    [DiscordDisplayType.APP]: DiscordStatusDisplayType.NAME,
                     [DiscordDisplayType.ARTIST_NAME]: DiscordStatusDisplayType.STATE,
-                    [DiscordDisplayType.FEISHIN]: DiscordStatusDisplayType.NAME,
                     [DiscordDisplayType.SONG_NAME]: DiscordStatusDisplayType.DETAILS,
                 };
 
@@ -191,8 +191,8 @@ export const useDiscordRpc = () => {
             const artists = song?.artists.map((artist) => artist.name).join(', ');
 
             const statusDisplayMap = {
+                [DiscordDisplayType.APP]: DiscordStatusDisplayType.NAME,
                 [DiscordDisplayType.ARTIST_NAME]: DiscordStatusDisplayType.STATE,
-                [DiscordDisplayType.FEISHIN]: DiscordStatusDisplayType.NAME,
                 [DiscordDisplayType.SONG_NAME]: DiscordStatusDisplayType.DETAILS,
             };
 

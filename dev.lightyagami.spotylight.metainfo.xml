@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop-application">
+  <id>dev.lightyagami.spotylight</id>
+  <name>SpotyLight</name>
+  <summary>Jellyfin, Navidrome, and OpenSubsonic Compatible Music Player</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <content_rating type="oars-1.1"/>
+  <description>
+    <p>A modern, cross-platform music player for Jellyfin, Navidrome, and OpenSubsonic servers.</p>
+    <p>Features</p>
+    <ul>
+      <li>MPV player backend</li>
+      <li>Web player backend</li>
+      <li>Jellyfin server support</li>
+      <li>Navidrome server support</li>
+      <li>OpenSubsonic server support</li>
+      <li>Modern UI</li>
+      <li>Scrobble playback to your server</li>
+      <li>Smart playlist editor (Navidrome)</li>
+      <li>Synchronized and unsynchronized lyrics support</li>
+    </ul>
+  </description>
+  <developer id="dev.lightyagami">
+    <name>LightYagami</name>
+  </developer>
+  <launchable type="desktop-id">dev.lightyagami.spotylight.desktop</launchable>
+  <url type="homepage">https://github.com/LightYagami28/spotylight</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+    <category>Music</category>
+  </categories>
+  <releases>
+    <release date="2026-12-23" type="stable" version="1.17.0"></release>
+  </releases>
+</component>

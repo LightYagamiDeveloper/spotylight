@@ -1,0 +1,81 @@
+#!/bin/sh
+
+set -eu
+
+if [ "$#" -lt 1 ]; then
+    echo "Usage: $0 <installation-directory> <option>"
+    echo "Options:"
+    echo "  wayland-native   Enable native Wayland support"
+    echo "  remove           Remove SpotyLight AppImage and desktop entries"
+    exit 1
+fi
+
+dir="$(readlink -f "${1}")"
+arg="${2:-""}"
+
+if [ "$arg" != "wayland-native" ] && [ "$arg" != "remove" ] && [ "$arg" != "" ]; then
+    echo "Invalid option: $arg"
+    echo "Valid options are: wayland-native, remove"
+    exit 1
+fi
+
+case "$(uname -m)" in
+    x86_64) arch="x64" ;;
+    aarch64) arch="arm64" ;;
+    *)
+        echo "CPU architecture not recognised (not x86_64 or aarch64). Aborting."
+        exit 1
+        ;;
+esac
+
+if [ ! -d "${dir}" ]; then
+    echo "${dir} is not a directory or does not exist. Please provide an existing directory."
+    exit 1
+fi
+
+localShare="${XDG_DATA_HOME:-$HOME/.local/share}"
+localShareIcons="${localShare}/icons/hicolor"
+appDir="${localShare}/applications"
+appId="dev.lightyagami.spotylight"
+repo="https://raw.githubusercontent.com/LightYagami28/spotylight/refs/heads/main"
+appImage="${dir}/SpotyLight-linux-${arch}.AppImage"
+
+if [ "${arg}" = "remove" ]; then
+    rm -v \
+        "${localShareIcons}/512x512/apps/${appId}.png" \
+        "${localShareIcons}/256x256/apps/${appId}.png" \
+        "${localShareIcons}/128x128/apps/${appId}.png" \
+        "${localShareIcons}/64x64/apps/${appId}.png" \
+        "${localShareIcons}/32x32/apps/${appId}.png" \
+        "${appDir}/${appId}.desktop" \
+        "${appImage}"
+    exit 0
+fi
+
+curl --fail -L --create-dirs --write-out '%{filename_effective}\n' \
+    -o "${appImage}" "https://github.com/LightYagami28/spotylight/releases/latest/download/SpotyLight-linux-${arch}.AppImage" \
+    -o "${localShareIcons}/512x512/apps/${appId}.png" "${repo}/assets/icons/512x512.png" \
+    -o "${localShareIcons}/256x256/apps/${appId}.png" "${repo}/assets/icons/256x256.png" \
+    -o "${localShareIcons}/128x128/apps/${appId}.png" "${repo}/assets/icons/128x128.png" \
+    -o "${localShareIcons}/64x64/apps/${appId}.png" "${repo}/assets/icons/64x64.png" \
+    -o "${localShareIcons}/32x32/apps/${appId}.png" "${repo}/assets/icons/32x32.png"
+chmod -v u+x "${appImage}"
+
+waylandFlags=""
+if [ "${arg}" = "wayland-native" ]; then
+    waylandFlags="--enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform-hint=auto"
+fi
+
+# this is for Debian-based kernels and ALT respectively
+# https://unix.stackexchange.com/a/303214/145722
+sandboxFlag=""
+if [ "$(sysctl kernel.unprivileged_userns_clone 2>/dev/null)" = "0" ] \
+    || [ "$(sysctl kernel.userns_restrict 2>/dev/null)" = "1" ]; then
+    sandboxFlag="--no-sandbox"
+fi
+
+mkdir -pv "${appDir}"
+
+export SPOTYLIGHT_DESKTOP_EXECUTABLE="${appImage}"
+export SPOTYLIGHT_DESKTOP_ARGS="${sandboxFlag} ${waylandFlags}"
+curl --fail "${repo}/spotylight.desktop.tmpl" | envsubst > "${appDir}/${appId}.desktop"

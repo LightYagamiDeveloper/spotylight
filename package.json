@@ -1,9 +1,11 @@
 {
     "name": "spotylight",
     "version": "1.17.0",
-    "description": "Client musicale self-hosted per Navidrome, installabile come app.",
+    "description": "SpotyLight - client musicale per server self-hosted Navidrome, Jellyfin e OpenSubsonic.",
     "keywords": [
+        "music",
         "subsonic",
+        "opensubsonic",
         "navidrome",
         "jellyfin",
         "react",

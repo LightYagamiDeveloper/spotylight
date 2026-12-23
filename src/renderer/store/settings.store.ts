@@ -183,7 +183,7 @@ const BindingActionsSchema = z.enum([
     'listShowPlayingSong',
 ]);
 
-const DiscordDisplayTypeSchema = z.enum(['artist', 'feishin', 'song']);
+const DiscordDisplayTypeSchema = z.enum(['artist', 'app', 'song']);
 
 const DiscordLinkTypeSchema = z.enum(['last_fm', 'musicbrainz', 'musicbrainz_last_fm', 'none']);
 
@@ -958,8 +958,8 @@ export enum BindingActions {
 }
 
 export enum DiscordDisplayType {
+    APP = 'app',
     ARTIST_NAME = 'artist',
-    FEISHIN = 'feishin',
     SONG_NAME = 'song',
 }
 
@@ -1316,8 +1316,8 @@ const initialState: SettingsState = {
         enabled: false,
     },
     discord: {
-        clientId: '1165957668758900787',
-        displayType: DiscordDisplayType.FEISHIN,
+        clientId: '',
+        displayType: DiscordDisplayType.APP,
         enabled: false,
         linkType: DiscordLinkType.NONE,
         showAsListening: false,
@@ -2142,7 +2142,7 @@ const initialState: SettingsState = {
         enabled: false,
         password: randomString(8),
         port: 4333,
-        username: 'feishin',
+        username: 'spotylight',
     },
     tab: 'general',
     tagEditor: {
@@ -2933,10 +2933,16 @@ export const useSettingsStore = createWithEqualityFn<SettingsSlice>()(
                     });
                 }
 
+                if (version < 35) {
+                    if ((state.discord.displayType as string) === 'feishin') {
+                        state.discord.displayType = DiscordDisplayType.APP;
+                    }
+                }
+
                 return persistedState;
             },
             name: 'store_settings',
-            version: 34,
+            version: 35,
         },
     ),
 );
