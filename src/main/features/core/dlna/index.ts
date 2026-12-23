@@ -584,9 +584,13 @@ function fetchXml(url: string): Promise<string> {
         const req = http.get(url, (res) => {
             let data = '';
             res.on('data', (chunk) => (data += chunk));
-            res.on('end', () => resolve(data));
+            res.on('end', () => {
+                resolve(data);
+            });
         });
-        req.on('error', () => resolve(''));
+        req.on('error', () => {
+            resolve('');
+        });
         req.setTimeout(3000, () => {
             req.destroy();
             resolve('');
@@ -1464,7 +1468,9 @@ async function stopEventSubscription(device: DlnaDevice): Promise<void> {
                     resolve();
                 },
             );
-            req.on('error', () => resolve());
+            req.on('error', () => {
+                resolve();
+            });
             req.setTimeout(3000, () => {
                 req.destroy();
                 resolve();
@@ -1518,7 +1524,9 @@ async function stopTopologySubscription(device: DlnaDevice): Promise<void> {
                     resolve();
                 },
             );
-            req.on('error', () => resolve());
+            req.on('error', () => {
+                resolve();
+            });
             req.setTimeout(3000, () => {
                 req.destroy();
                 resolve();
@@ -1541,7 +1549,9 @@ async function streamGrowingFile(filePath: string, res: http.ServerResponse): Pr
                 await new Promise<void>((resolve) => {
                     const stream = createReadStream(filePath, { end: size - 1, start: offset });
                     stream.on('end', resolve);
-                    stream.on('error', () => resolve());
+                    stream.on('error', () => {
+                        resolve();
+                    });
                     stream.pipe(res, { end: false });
                 });
                 offset = size;
@@ -1868,7 +1878,9 @@ ipcMain.on(
                     } catch {
                         // seek may fail on some devices; proceed to play anyway
                     }
-                    await play(device).catch((err) => dlnaLog('Play (skip-reload) failed', err));
+                    await play(device).catch((err) => {
+                        dlnaLog('Play (skip-reload) failed', err);
+                    });
                 }
                 return;
             }
@@ -1900,7 +1912,9 @@ ipcMain.on(
             if (data.metadata.autoPlay !== false) {
                 await waitForNextUriIdle();
                 lastPlayCommandAt = Date.now();
-                await play(device).catch((err) => dlnaLog('Initial play failed', err));
+                await play(device).catch((err) => {
+                    dlnaLog('Initial play failed', err);
+                });
                 dlnaLog(`Playing: ${data.metadata.title}`);
                 if (shouldMuteTrick) {
                     await waitForTransportState(device, ['PLAYING'], 4000);

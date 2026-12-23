@@ -24,7 +24,9 @@ export const AnalyticsSettings = memo(() => {
                 <Switch
                     aria-label={t('setting.analyticsEnable')}
                     defaultChecked={localStorage.getItem('umami.disabled') !== '1'}
-                    onChange={(e) => handleSetSendAnalytics(e.currentTarget.checked)}
+                    onChange={(e) => {
+                        handleSetSendAnalytics(e.currentTarget.checked);
+                    }}
                 />
             ),
             description: t('setting.analyticsEnable_description'),

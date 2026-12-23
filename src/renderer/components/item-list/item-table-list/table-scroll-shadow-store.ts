@@ -26,7 +26,9 @@ export function createTableScrollShadowStore() {
                 return;
             }
             snapshot = next;
-            listeners.forEach((l) => l());
+            listeners.forEach((l) => {
+                l();
+            });
         },
         subscribe: (listener: () => void) => {
             listeners.add(listener);

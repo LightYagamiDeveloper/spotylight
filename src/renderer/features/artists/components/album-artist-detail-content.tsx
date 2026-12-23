@@ -404,16 +404,28 @@ const AlbumArtistMetadataTopSongsContent = ({
     );
 
     const handlePlayNext = usePlayButtonClick({
-        onClick: () => handlePlay(Play.NEXT),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NEXT]),
+        onClick: () => {
+            handlePlay(Play.NEXT);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NEXT]);
+        },
     });
     const handlePlayNow = usePlayButtonClick({
-        onClick: () => handlePlay(Play.NOW),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NOW]),
+        onClick: () => {
+            handlePlay(Play.NOW);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NOW]);
+        },
     });
     const handlePlayLast = usePlayButtonClick({
-        onClick: () => handlePlay(Play.LAST),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.LAST]),
+        onClick: () => {
+            handlePlay(Play.LAST);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.LAST]);
+        },
     });
 
     const isChecking = communityTopSongsQuery.isLoading || personalTopSongsQuery.isLoading;
@@ -505,14 +517,18 @@ const AlbumArtistMetadataTopSongsContent = ({
                                 <TextInput
                                     flex={1}
                                     leftSection={<Icon icon="search" />}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onChange={(e) => {
+                                        setSearchTerm(e.target.value);
+                                    }}
                                     placeholder={t('common.search')}
                                     radius="xl"
                                     rightSection={
                                         searchTerm ? (
                                             <ActionIcon
                                                 icon="x"
-                                                onClick={() => setSearchTerm('')}
+                                                onClick={() => {
+                                                    setSearchTerm('');
+                                                }}
                                                 size="sm"
                                                 variant="transparent"
                                             />
@@ -537,9 +553,9 @@ const AlbumArtistMetadataTopSongsContent = ({
                                             value: 'personal',
                                         },
                                     ]}
-                                    onChange={(value) =>
-                                        setTopSongsQueryType(value as 'community' | 'personal')
-                                    }
+                                    onChange={(value) => {
+                                        setTopSongsQueryType(value as 'community' | 'personal');
+                                    }}
                                     size="xs"
                                     value={topSongsQueryType}
                                 />
@@ -751,16 +767,28 @@ const AlbumArtistMetadataFavoriteSongs = ({
     );
 
     const handlePlayNext = usePlayButtonClick({
-        onClick: () => handlePlay(Play.NEXT),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NEXT]),
+        onClick: () => {
+            handlePlay(Play.NEXT);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NEXT]);
+        },
     });
     const handlePlayNow = usePlayButtonClick({
-        onClick: () => handlePlay(Play.NOW),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NOW]),
+        onClick: () => {
+            handlePlay(Play.NOW);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.NOW]);
+        },
     });
     const handlePlayLast = usePlayButtonClick({
-        onClick: () => handlePlay(Play.LAST),
-        onLongPress: () => handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.LAST]),
+        onClick: () => {
+            handlePlay(Play.LAST);
+        },
+        onLongPress: () => {
+            handlePlay(LONG_PRESS_PLAY_BEHAVIOR[Play.LAST]);
+        },
     });
 
     const isChecking =
@@ -854,14 +882,18 @@ const AlbumArtistMetadataFavoriteSongs = ({
                                 <TextInput
                                     flex={1}
                                     leftSection={<Icon icon="search" />}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onChange={(e) => {
+                                        setSearchTerm(e.target.value);
+                                    }}
                                     placeholder={t('common.search')}
                                     radius="xl"
                                     rightSection={
                                         searchTerm ? (
                                             <ActionIcon
                                                 icon="x"
-                                                onClick={() => setSearchTerm('')}
+                                                onClick={() => {
+                                                    setSearchTerm('');
+                                                }}
                                                 size="sm"
                                                 variant="transparent"
                                             />
@@ -887,11 +919,11 @@ const AlbumArtistMetadataFavoriteSongs = ({
                                                 value: 'rating',
                                             },
                                         ]}
-                                        onChange={(value) =>
+                                        onChange={(value) => {
                                             setFavoriteSongsQueryType(
                                                 value as 'favorite' | 'rating',
-                                            )
-                                        }
+                                            );
+                                        }}
                                         size="xs"
                                         value={favoriteSongsQueryType}
                                     />
@@ -899,21 +931,21 @@ const AlbumArtistMetadataFavoriteSongs = ({
                                 <ListSortByDropdownControlled
                                     filters={CLIENT_SIDE_SONG_FILTERS}
                                     itemType={LibraryItem.SONG}
-                                    setSortBy={(value) =>
+                                    setSortBy={(value) => {
                                         setAlbumArtistDetailFavoriteSongsSort(
                                             value as SongListSort,
                                             sortOrder,
-                                        )
-                                    }
+                                        );
+                                    }}
                                     sortBy={sortBy}
                                 />
                                 <ListSortOrderToggleButtonControlled
-                                    setSortOrder={(value) =>
+                                    setSortOrder={(value) => {
                                         setAlbumArtistDetailFavoriteSongsSort(
                                             sortBy,
                                             value as SortOrder,
-                                        )
-                                    }
+                                        );
+                                    }}
                                     sortOrder={sortOrder}
                                 />
                                 <ListConfigMenu
@@ -1529,7 +1561,12 @@ const AlbumSection = memo(function AlbumSection({
             </div>
             {hasMoreAlbums && !showAll && (
                 <Group justify="center" w="100%">
-                    <Button onClick={() => setShowAll(true)} variant="subtle">
+                    <Button
+                        onClick={() => {
+                            setShowAll(true);
+                        }}
+                        variant="subtle"
+                    >
                         {t('action.viewMore')}
                     </Button>
                 </Group>
@@ -1618,7 +1655,9 @@ const ArtistAlbums = ({ albumsQuery, order }: ArtistAlbumsProps) => {
                     <TextInput
                         flex={1}
                         leftSection={<Icon icon="search" />}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                        }}
                         placeholder={t('common.search')}
                         radius="xl"
                         ref={searchInputRef}
@@ -1626,7 +1665,9 @@ const ArtistAlbums = ({ albumsQuery, order }: ArtistAlbumsProps) => {
                             searchTerm ? (
                                 <ActionIcon
                                     icon="x"
-                                    onClick={() => setSearchTerm('')}
+                                    onClick={() => {
+                                        setSearchTerm('');
+                                    }}
                                     size="sm"
                                     variant="transparent"
                                 />
@@ -1643,15 +1684,15 @@ const ArtistAlbums = ({ albumsQuery, order }: ArtistAlbumsProps) => {
                     <ListSortByDropdownControlled
                         filters={CLIENT_SIDE_ALBUM_FILTERS}
                         itemType={LibraryItem.ALBUM}
-                        setSortBy={(value) =>
-                            setAlbumArtistDetailSort(value as AlbumListSort, sortOrder)
-                        }
+                        setSortBy={(value) => {
+                            setAlbumArtistDetailSort(value as AlbumListSort, sortOrder);
+                        }}
                         sortBy={sortBy}
                     />
                     <ListSortOrderToggleButtonControlled
-                        setSortOrder={(value) =>
-                            setAlbumArtistDetailSort(sortBy, value as SortOrder)
-                        }
+                        setSortOrder={(value) => {
+                            setAlbumArtistDetailSort(sortBy, value as SortOrder);
+                        }}
                         sortOrder={sortOrder}
                     />
                     <GroupingTypeSelector />
@@ -1681,13 +1722,17 @@ function GroupingTypeSelector() {
             <DropdownMenu.Dropdown>
                 <DropdownMenu.Item
                     isSelected={groupingType === 'all'}
-                    onClick={() => setAlbumArtistDetailGroupingType('all')}
+                    onClick={() => {
+                        setAlbumArtistDetailGroupingType('all');
+                    }}
                 >
                     {t('page.albumArtistDetail.groupingTypeAll')}
                 </DropdownMenu.Item>
                 <DropdownMenu.Item
                     isSelected={groupingType === 'primary'}
-                    onClick={() => setAlbumArtistDetailGroupingType('primary')}
+                    onClick={() => {
+                        setAlbumArtistDetailGroupingType('primary');
+                    }}
                 >
                     {t('page.albumArtistDetail.groupingTypePrimary')}
                 </DropdownMenu.Item>

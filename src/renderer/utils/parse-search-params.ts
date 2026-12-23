@@ -9,7 +9,9 @@ export const parseSearchParams = (searchParams: Record<any, any>) => {
         if (!Array.isArray(value)) {
             params.append(key, value.toString());
         } else {
-            value.forEach((value) => params.append(key, value.toString()));
+            value.forEach((value) => {
+                params.append(key, value.toString());
+            });
         }
     });
 

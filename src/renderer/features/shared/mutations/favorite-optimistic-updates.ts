@@ -205,7 +205,7 @@ export const applyFavoriteOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userFavorite?: boolean }>,
                                     itemIdSet,
@@ -357,7 +357,7 @@ export const applyFavoriteOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userFavorite?: boolean }>,
                                     itemIdSet,
@@ -449,7 +449,7 @@ export const applyFavoriteOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userFavorite?: boolean }>,
                                     itemIdSet,
@@ -480,7 +480,7 @@ export const applyFavoriteOptimisticUpdates = (
                         previousData: data,
                         queryKey,
                         updater: (prev: AlbumDetailResponse | undefined) => {
-                            if (!prev || !prev.songs) return prev;
+                            if (!prev?.songs) return prev;
                             const updatedSongs = updateItemInArray(prev.songs, itemIdSet, (item) =>
                                 createFavoriteUpdater<Song>(item),
                             );

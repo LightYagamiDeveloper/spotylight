@@ -71,7 +71,9 @@ export const FolderListHeaderFilters = () => {
                 fullLabel: folder.name,
                 id: `folder-${folder.id}`,
                 label: truncateMiddle(folder.name, MAX_BREADCRUMB_TEXT_LENGTH),
-                onClick: () => navigateToPathIndex(index),
+                onClick: () => {
+                    navigateToPathIndex(index);
+                },
             });
         });
 

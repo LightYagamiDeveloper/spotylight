@@ -85,7 +85,7 @@ const createPlayHandler =
 
             if (rowId) {
                 const index = internalState.findItemIndex(rowId);
-                return controls.onDoubleClick({
+                controls.onDoubleClick({
                     event: null,
                     index,
                     internalState,
@@ -95,6 +95,7 @@ const createPlayHandler =
                         playType,
                     },
                 });
+                return;
             }
         }
 

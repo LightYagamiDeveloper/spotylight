@@ -1,7 +1,7 @@
 import { Flex as MantineFlex, FlexProps as MantineFlexProps } from '@mantine/core';
 import { forwardRef, memo, useMemo } from 'react';
 
-export interface FlexProps extends MantineFlexProps {}
+export type FlexProps = MantineFlexProps;
 
 const _Flex = forwardRef<HTMLDivElement, FlexProps>(
     ({ children, classNames, style, ...props }, ref) => {

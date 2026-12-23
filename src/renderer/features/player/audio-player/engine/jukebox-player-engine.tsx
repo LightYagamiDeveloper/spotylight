@@ -12,7 +12,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { PlayerStatus } from '/@/shared/types/types';
 
-export interface JukeboxPlayerEngineHandle extends AudioPlayer {}
+export type JukeboxPlayerEngineHandle = AudioPlayer;
 
 export type JukeboxServerState = {
     gain: number;

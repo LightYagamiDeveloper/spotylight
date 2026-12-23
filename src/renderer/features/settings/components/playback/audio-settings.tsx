@@ -177,14 +177,14 @@ export const AudioSettings = memo(() => {
                     clearable
                     data={audioDevices}
                     disabled={!isElectron()}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             playback:
                                 playbackType === PlayerType.LOCAL
                                     ? { mpvAudioDeviceId: e }
                                     : { audioDeviceId: e },
-                        })
-                    }
+                        });
+                    }}
                     value={audioDeviceId ?? getDefaultAudioDevice(audioDevices, playbackType)}
                 />
             ),

@@ -155,7 +155,9 @@ class ActiveRowStore {
         const normalized = next ?? null;
         if (this.activeRowId === normalized) return;
         this.activeRowId = normalized;
-        this.listeners.forEach((l) => l());
+        this.listeners.forEach((l) => {
+            l();
+        });
     }
 
     subscribe(listener: () => void): () => void {

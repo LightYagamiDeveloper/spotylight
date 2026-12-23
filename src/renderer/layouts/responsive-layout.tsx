@@ -90,8 +90,18 @@ const LayoutHotkeys = () => {
             [bindings.navigateHome.hotkey, () => navigate(AppRoute.HOME)],
             ...(localSettings
                 ? ([
-                      [bindings.zoomIn.hotkey, () => updateZoom(5)],
-                      [bindings.zoomOut.hotkey, () => updateZoom(-5)],
+                      [
+                          bindings.zoomIn.hotkey,
+                          () => {
+                              updateZoom(5);
+                          },
+                      ],
+                      [
+                          bindings.zoomOut.hotkey,
+                          () => {
+                              updateZoom(-5);
+                          },
+                      ],
                   ] as HotkeyItem[])
                 : []),
         ],

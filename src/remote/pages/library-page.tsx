@@ -82,11 +82,15 @@ export const LibraryPage = () => {
                         { label: 'Tracks', value: 'tracks' },
                         { label: 'Albums', value: 'albums' },
                     ]}
-                    onChange={(value) => setView(value as LibraryView)}
+                    onChange={(value) => {
+                        setView(value as LibraryView);
+                    }}
                     value={view}
                 />
                 <TextInput
-                    onChange={(e) => setSearchTerm(e.currentTarget.value)}
+                    onChange={(e) => {
+                        setSearchTerm(e.currentTarget.value);
+                    }}
                     placeholder={view === 'tracks' ? 'Search tracks…' : 'Search albums…'}
                     value={searchTerm}
                 />
@@ -124,8 +128,18 @@ export const LibraryPage = () => {
                     />
                 )}
             </div>
-            <TrackActionSheet onClose={() => setActiveTrack(null)} track={activeTrack} />
-            <AlbumActionSheet album={activeAlbum} onClose={() => setActiveAlbum(null)} />
+            <TrackActionSheet
+                onClose={() => {
+                    setActiveTrack(null);
+                }}
+                track={activeTrack}
+            />
+            <AlbumActionSheet
+                album={activeAlbum}
+                onClose={() => {
+                    setActiveAlbum(null);
+                }}
+            />
         </div>
     );
 };

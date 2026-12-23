@@ -190,13 +190,13 @@ const AutoDJButton = () => {
                         hideControls={false}
                         max={50}
                         min={1}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             setSettings({
                                 autoDJ: {
                                     itemCount: Number(e),
                                 },
-                            })
-                        }
+                            });
+                        }}
                         size="sm"
                         value={Number(settings.itemCount)}
                         variant="filled"
@@ -220,13 +220,13 @@ const AutoDJButton = () => {
                         ]}
                         max={5}
                         min={1}
-                        onChange={(e) =>
+                        onChange={(e) => {
                             setSettings({
                                 autoDJ: {
                                     timing: Number(e),
                                 },
-                            })
-                        }
+                            });
+                        }}
                         size="sm"
                         value={Number(settings.timing)}
                         variant="filled"
@@ -305,7 +305,14 @@ const AutoDJButton = () => {
                     {t('setting.autoDJ')}
                 </Button>
             </Popover.Target>
-            <Popover.Dropdown maw={480} miw={320} onClick={(e) => e.stopPropagation()} p="sm">
+            <Popover.Dropdown
+                maw={480}
+                miw={320}
+                onClick={(e) => {
+                    e.stopPropagation();
+                }}
+                p="sm"
+            >
                 <Stack gap="sm">
                     <Paper p="md" radius="md">
                         <ListConfigTable options={enabledOptions} />
@@ -318,13 +325,13 @@ const AutoDJButton = () => {
                                 value: AUTO_DJ_MODE.ALBUMS,
                             },
                         ]}
-                        onChange={(value) =>
+                        onChange={(value) => {
                             setSettings({
                                 autoDJ: {
                                     mode: value as 'albums' | 'songs',
                                 },
-                            })
-                        }
+                            });
+                        }}
                         value={settings.mode}
                         w="100%"
                     />
@@ -374,7 +381,9 @@ const QueueButton = () => {
     }
     return (
         <PopoverPlayQueue
-            onClose={() => setPopoverOpened(false)}
+            onClose={() => {
+                setPopoverOpened(false);
+            }}
             onToggle={(e) => {
                 e.stopPropagation();
                 handleToggleQueue();
@@ -448,15 +457,21 @@ const FavoriteButton = () => {
     useHotkeys([
         [
             bindings.favoriteCurrentAdd.isGlobal ? '' : bindings.favoriteCurrentAdd.hotkey,
-            () => handleAddToFavorites(currentSong),
+            () => {
+                handleAddToFavorites(currentSong);
+            },
         ],
         [
             bindings.favoriteCurrentRemove.isGlobal ? '' : bindings.favoriteCurrentRemove.hotkey,
-            () => handleRemoveFromFavorites(currentSong),
+            () => {
+                handleRemoveFromFavorites(currentSong);
+            },
         ],
         [
             bindings.favoriteCurrentToggle.isGlobal ? '' : bindings.favoriteCurrentToggle.hotkey,
-            () => handleToggleFavorite(currentSong),
+            () => {
+                handleToggleFavorite(currentSong);
+            },
         ],
     ]);
     return (
@@ -491,15 +506,21 @@ const useFavoritePreviousSongHotkeys = ({
     useHotkeys([
         [
             bindings.favoritePreviousAdd.isGlobal ? '' : bindings.favoritePreviousAdd.hotkey,
-            () => handleAddToFavorites(previousSong),
+            () => {
+                handleAddToFavorites(previousSong);
+            },
         ],
         [
             bindings.favoritePreviousRemove.isGlobal ? '' : bindings.favoritePreviousRemove.hotkey,
-            () => handleRemoveFromFavorites(previousSong),
+            () => {
+                handleRemoveFromFavorites(previousSong);
+            },
         ],
         [
             bindings.favoritePreviousToggle.isGlobal ? '' : bindings.favoritePreviousToggle.hotkey,
-            () => handleToggleFavorite(previousSong),
+            () => {
+                handleToggleFavorite(previousSong);
+            },
         ],
     ]);
     return null;
@@ -519,12 +540,42 @@ const RatingButton = () => {
         setRating(currentSong._serverId, [currentSong.id], LibraryItem.SONG, rating);
     };
     useHotkeys([
-        [bindings.rate0.isGlobal ? '' : bindings.rate0.hotkey, () => handleUpdateRating(0)],
-        [bindings.rate1.isGlobal ? '' : bindings.rate1.hotkey, () => handleUpdateRating(1)],
-        [bindings.rate2.isGlobal ? '' : bindings.rate2.hotkey, () => handleUpdateRating(2)],
-        [bindings.rate3.isGlobal ? '' : bindings.rate3.hotkey, () => handleUpdateRating(3)],
-        [bindings.rate4.isGlobal ? '' : bindings.rate4.hotkey, () => handleUpdateRating(4)],
-        [bindings.rate5.isGlobal ? '' : bindings.rate5.hotkey, () => handleUpdateRating(5)],
+        [
+            bindings.rate0.isGlobal ? '' : bindings.rate0.hotkey,
+            () => {
+                handleUpdateRating(0);
+            },
+        ],
+        [
+            bindings.rate1.isGlobal ? '' : bindings.rate1.hotkey,
+            () => {
+                handleUpdateRating(1);
+            },
+        ],
+        [
+            bindings.rate2.isGlobal ? '' : bindings.rate2.hotkey,
+            () => {
+                handleUpdateRating(2);
+            },
+        ],
+        [
+            bindings.rate3.isGlobal ? '' : bindings.rate3.hotkey,
+            () => {
+                handleUpdateRating(3);
+            },
+        ],
+        [
+            bindings.rate4.isGlobal ? '' : bindings.rate4.hotkey,
+            () => {
+                handleUpdateRating(4);
+            },
+        ],
+        [
+            bindings.rate5.isGlobal ? '' : bindings.rate5.hotkey,
+            () => {
+                handleUpdateRating(5);
+            },
+        ],
     ]);
     return (
         <>
@@ -657,7 +708,9 @@ const VolumeButton = () => {
                 <ContextMenu.Content>
                     <ContextMenu.Item
                         isSelected={!currentAudioDeviceId}
-                        onSelect={() => handleSelectAudioDevice(null)}
+                        onSelect={() => {
+                            handleSelectAudioDevice(null);
+                        }}
                     >
                         {t('setting.audioDeviceDefault', { defaultValue: 'System default' })}
                     </ContextMenu.Item>
@@ -666,7 +719,9 @@ const VolumeButton = () => {
                         <ContextMenu.Item
                             isSelected={device.value === currentAudioDeviceId}
                             key={device.value}
-                            onSelect={() => handleSelectAudioDevice(device.value)}
+                            onSelect={() => {
+                                handleSelectAudioDevice(device.value);
+                            }}
                         >
                             {device.label || device.value}
                         </ContextMenu.Item>

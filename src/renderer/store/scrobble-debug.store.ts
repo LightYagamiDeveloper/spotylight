@@ -55,7 +55,9 @@ export const useScrobbleDebugSnapshot = () => {
         syncSnapshot();
         const interval = setInterval(syncSnapshot, SCROBBLE_DEBUG_POLL_INTERVAL_MS);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, []);
 
     return snapshot;

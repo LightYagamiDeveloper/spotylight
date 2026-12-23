@@ -68,7 +68,9 @@ export const SideDrawerQueue = () => {
     const [drawer, drawerHandler] = useDisclosure(false);
     const rightExpanded = useAppStore((state) => state.sidebar.rightExpanded);
 
-    const drawerTimeout = useTimeout(() => drawerHandler.open(), 500);
+    const drawerTimeout = useTimeout(() => {
+        drawerHandler.open();
+    }, 500);
 
     const handleEnterDrawerButton = useCallback(() => {
         drawerTimeout.start();

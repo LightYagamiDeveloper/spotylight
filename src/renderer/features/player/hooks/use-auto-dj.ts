@@ -158,7 +158,9 @@ export const useAutoDJ = () => {
             },
         );
 
-        return () => unsubscribe();
+        return () => {
+            unsubscribe();
+        };
     }, [
         hasSimilarSongsMusicFolder,
         isFetching,

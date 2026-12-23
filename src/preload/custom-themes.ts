@@ -27,7 +27,9 @@ const openFolder = async (): Promise<boolean> => {
 };
 
 const onUpdate = (cb: (themes: CustomTheme[]) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, themes: CustomTheme[]) => cb(themes);
+    const listener = (_event: Electron.IpcRendererEvent, themes: CustomTheme[]) => {
+        cb(themes);
+    };
     ipcRenderer.on('custom-themes-updated', listener);
     return () => ipcRenderer.removeListener('custom-themes-updated', listener);
 };

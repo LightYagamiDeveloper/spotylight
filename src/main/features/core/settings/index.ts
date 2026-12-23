@@ -233,7 +233,9 @@ ipcMain.handle('custom-css-open-folder', async () => {
 
 app.whenReady()
     .then(() => startCustomCssWatcher())
-    .catch((error) => log.error('Failed to start custom css watcher', error));
+    .catch((error) => {
+        log.error('Failed to start custom css watcher', error);
+    });
 
 app.on('before-quit', () => {
     if (customCssWatcher) {

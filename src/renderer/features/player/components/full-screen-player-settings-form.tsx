@@ -40,7 +40,9 @@ export const FullScreenPlayerSettingsForm = () => {
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => setStore({ dynamicBackground: value })}
+                    onChange={(value) => {
+                        setStore({ dynamicBackground: value });
+                    }}
                     value={!!dynamicBackground}
                 />
             ),
@@ -50,7 +52,9 @@ export const FullScreenPlayerSettingsForm = () => {
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => setStore({ dynamicIsImage: value })}
+                    onChange={(value) => {
+                        setStore({ dynamicIsImage: value });
+                    }}
                     value={!!dynamicIsImage}
                 />
             ),
@@ -70,7 +74,9 @@ export const FullScreenPlayerSettingsForm = () => {
                     ]}
                     max={6}
                     min={0}
-                    onChangeEnd={(value) => setStore({ dynamicImageBlur: Number(value) })}
+                    onChangeEnd={(value) => {
+                        setStore({ dynamicImageBlur: Number(value) });
+                    }}
                     step={0.5}
                     w="50%"
                 />
@@ -91,7 +97,9 @@ export const FullScreenPlayerSettingsForm = () => {
                     ]}
                     max={100}
                     min={0}
-                    onChangeEnd={(value) => setStore({ opacity: Number(value) })}
+                    onChangeEnd={(value) => {
+                        setStore({ opacity: Number(value) });
+                    }}
                     w="50%"
                 />
             ),
@@ -102,7 +110,9 @@ export const FullScreenPlayerSettingsForm = () => {
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => setStore({ useImageAspectRatio: value })}
+                    onChange={(value) => {
+                        setStore({ useImageAspectRatio: value });
+                    }}
                     value={useImageAspectRatio}
                 />
             ),
@@ -121,7 +131,9 @@ export const FullScreenPlayerSettingsForm = () => {
                     ]}
                     max={100}
                     min={55}
-                    onChangeEnd={(value) => setStore({ coverArtSize: Number(value) })}
+                    onChangeEnd={(value) => {
+                        setStore({ coverArtSize: Number(value) });
+                    }}
                     w="50%"
                 />
             ),
@@ -136,9 +148,9 @@ export const FullScreenPlayerSettingsForm = () => {
                         { label: t('common.center'), value: 'center' },
                         { label: t('common.right'), value: 'right' },
                     ]}
-                    onChange={(value) =>
-                        setStore({ playerItemAlignment: value as 'center' | 'left' | 'right' })
-                    }
+                    onChange={(value) => {
+                        setStore({ playerItemAlignment: value as 'center' | 'left' | 'right' });
+                    }}
                     value={playerItemAlignment}
                     w="100%"
                 />
@@ -163,9 +175,9 @@ export const FullScreenPlayerSettingsForm = () => {
                             value: 'scroll',
                         },
                     ]}
-                    onChange={(value) =>
-                        setStore({ titleDisplayType: value as 'multiLine' | 'scroll' })
-                    }
+                    onChange={(value) => {
+                        setStore({ titleDisplayType: value as 'multiLine' | 'scroll' });
+                    }}
                     value={titleDisplayType}
                     width="100%"
                 />
@@ -181,7 +193,9 @@ export const FullScreenPlayerSettingsForm = () => {
                     hideControls={false}
                     max={10}
                     min={1}
-                    onBlur={(e) => setStore({ titleLineCount: Number(e.currentTarget.value) })}
+                    onBlur={(e) => {
+                        setStore({ titleLineCount: Number(e.currentTarget.value) });
+                    }}
                     step={1}
                     width={100}
                 />

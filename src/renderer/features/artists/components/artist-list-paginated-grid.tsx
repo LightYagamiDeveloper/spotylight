@@ -18,7 +18,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface ArtistListPaginatedGridProps extends ItemListGridComponentProps<ArtistListQuery> {}
+type ArtistListPaginatedGridProps = ItemListGridComponentProps<ArtistListQuery>;
 
 export const ArtistListPaginatedGrid = ({
     gap = 'md',

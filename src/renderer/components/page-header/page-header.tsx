@@ -94,7 +94,9 @@ const BasePageHeader = ({
             attributes: true,
         });
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+        };
     }, [isInView, scrollContainerRef, isHidden]);
 
     return (

@@ -4,7 +4,7 @@ import { Dialog as MantineDialog } from '@mantine/core';
 
 import styles from './dialog.module.css';
 
-interface DialogProps extends MantineDialogProps {}
+type DialogProps = MantineDialogProps;
 
 export const Dialog = ({ classNames, style, ...props }: DialogProps) => {
     return (

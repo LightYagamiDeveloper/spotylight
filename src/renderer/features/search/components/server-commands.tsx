@@ -49,7 +49,9 @@ export const ServerCommands = ({ handleClose, setPages, setQuery }: ServerComman
                 {Object.keys(serverList).map((key) => (
                     <Command.Item
                         key={key}
-                        onSelect={() => handleSelectServer(serverList[key])}
+                        onSelect={() => {
+                            handleSelectServer(serverList[key]);
+                        }}
                     >{`${serverList[key].name}...`}</Command.Item>
                 ))}
             </Command.Group>

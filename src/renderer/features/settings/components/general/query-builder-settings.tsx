@@ -73,13 +73,13 @@ export const QueryBuilderSettings = memo(() => {
                             {queryBuilder.tag.map((field, index) => (
                                 <Group gap="sm" key={index}>
                                     <TextInput
-                                        onChange={(e) =>
+                                        onChange={(e) => {
                                             handleUpdateCustomField(
                                                 index,
                                                 'label',
                                                 e.currentTarget.value,
-                                            )
-                                        }
+                                            );
+                                        }}
                                         placeholder={t(
                                             'setting.queryBuilderCustomFields_inputLabel',
                                             {},
@@ -89,20 +89,20 @@ export const QueryBuilderSettings = memo(() => {
                                     />
                                     <Select
                                         data={QUERY_VALUE_INPUT_TYPES}
-                                        onChange={(e) =>
-                                            handleUpdateCustomField(index, 'type', e || 'string')
-                                        }
+                                        onChange={(e) => {
+                                            handleUpdateCustomField(index, 'type', e || 'string');
+                                        }}
                                         value={field.type}
                                         width="25%"
                                     />
                                     <TextInput
-                                        onChange={(e) =>
+                                        onChange={(e) => {
                                             handleUpdateCustomField(
                                                 index,
                                                 'value',
                                                 e.currentTarget.value,
-                                            )
-                                        }
+                                            );
+                                        }}
                                         placeholder={t(
                                             'setting.queryBuilderCustomFields_inputTag',
                                             {},
@@ -112,7 +112,9 @@ export const QueryBuilderSettings = memo(() => {
                                     />
                                     <ActionIcon
                                         icon="remove"
-                                        onClick={() => handleRemoveCustomField(index)}
+                                        onClick={() => {
+                                            handleRemoveCustomField(index);
+                                        }}
                                         size="sm"
                                         variant="subtle"
                                     />

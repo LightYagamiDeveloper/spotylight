@@ -40,8 +40,12 @@ export const SpeakerPropertiesButton = ({
         void dlnaPlayer
             .getSpeakerProperties(deviceId)
             .then(setProperties)
-            .catch(() => setProperties(null))
-            .finally(() => setLoading(false));
+            .catch(() => {
+                setProperties(null);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
     }, [deviceId, opened]);
 
     const setProperty = <K extends keyof SpeakerProperties>(
@@ -60,7 +64,9 @@ export const SpeakerPropertiesButton = ({
                       <Slider
                           max={10}
                           min={-10}
-                          onChange={(value) => setProperty('bass', value)}
+                          onChange={(value) => {
+                              setProperty('bass', value);
+                          }}
                           value={properties.bass}
                           w="160px"
                       />
@@ -73,7 +79,9 @@ export const SpeakerPropertiesButton = ({
                       <Slider
                           max={10}
                           min={-10}
-                          onChange={(value) => setProperty('treble', value)}
+                          onChange={(value) => {
+                              setProperty('treble', value);
+                          }}
                           value={properties.treble}
                           w="160px"
                       />
@@ -92,7 +100,9 @@ export const SpeakerPropertiesButton = ({
           ].map(([property, label]) => ({
               component: (
                   <ListConfigBooleanControl
-                      onChange={(value) => setProperty(property as keyof SpeakerProperties, value)}
+                      onChange={(value) => {
+                          setProperty(property as keyof SpeakerProperties, value);
+                      }}
                       value={properties[property as keyof SpeakerProperties] as boolean}
                   />
               ),
@@ -117,9 +127,15 @@ export const SpeakerPropertiesButton = ({
             </Popover.Target>
             <Popover.Dropdown
                 miw={340}
-                onClick={(event) => event.stopPropagation()}
-                onMouseDown={(event) => event.stopPropagation()}
-                onTouchStart={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                    event.stopPropagation();
+                }}
+                onMouseDown={(event) => {
+                    event.stopPropagation();
+                }}
+                onTouchStart={(event) => {
+                    event.stopPropagation();
+                }}
                 p="sm"
                 style={{ overflowX: 'hidden' }}
             >

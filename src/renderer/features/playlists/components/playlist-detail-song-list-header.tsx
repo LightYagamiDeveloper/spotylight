@@ -237,8 +237,12 @@ export const PlaylistDetailSongListHeader = ({
                             </Spoiler>
                         ) : null}
                         <LibraryHeaderMenu
-                            onPlay={(type) => handlePlay(type)}
-                            onShuffle={() => handlePlay(Play.SHUFFLE)}
+                            onPlay={(type) => {
+                                handlePlay(type);
+                            }}
+                            onShuffle={() => {
+                                handlePlay(Play.SHUFFLE);
+                            }}
                         />
                     </Stack>
                 </LibraryHeader>

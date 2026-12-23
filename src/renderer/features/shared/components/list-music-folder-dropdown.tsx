@@ -38,7 +38,9 @@ export const ListMusicFolderDropdown = ({ listKey }: ListMusicFolderDropdownProp
                     <DropdownMenu.Item
                         isSelected={musicFolderId === folder.id}
                         key={`musicFolder-${folder.id}`}
-                        onClick={() => handleSetMusicFolder(folder.id)}
+                        onClick={() => {
+                            handleSetMusicFolder(folder.id);
+                        }}
                         value={folder.id}
                     >
                         {folder.name}

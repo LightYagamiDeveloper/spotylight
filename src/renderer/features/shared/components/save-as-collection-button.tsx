@@ -125,7 +125,9 @@ export const SaveAsCollectionButton = ({ fullWidth, itemType }: SaveAsCollection
                                         <Button
                                             className={styles.row}
                                             key={collection.id}
-                                            onClick={() => handleOverrideExisting(collection)}
+                                            onClick={() => {
+                                                handleOverrideExisting(collection);
+                                            }}
                                             type="button"
                                             variant="subtle"
                                         >

@@ -167,7 +167,9 @@ export const SongEditModal = ({ songs }: { songs: Song[] }) => {
             ) : null}
             <Tabs
                 keepMounted={false}
-                onChange={(value) => setTab(value as 'artwork' | 'settings' | 'tags')}
+                onChange={(value) => {
+                    setTab(value as 'artwork' | 'settings' | 'tags');
+                }}
                 value={tab}
             >
                 <Tabs.List>
@@ -227,10 +229,18 @@ export const SongEditModal = ({ songs }: { songs: Song[] }) => {
                                                         ? editor.mixedPlaceholder
                                                         : undefined
                                                 }
-                                                onChange={(v) => editor.handleFieldChange(key, v)}
-                                                onRemove={() => editor.handleRemoveField(key)}
-                                                onReset={() => editor.handleResetField(key)}
-                                                onRevert={() => editor.handleRevertField(key)}
+                                                onChange={(v) => {
+                                                    editor.handleFieldChange(key, v);
+                                                }}
+                                                onRemove={() => {
+                                                    editor.handleRemoveField(key);
+                                                }}
+                                                onReset={() => {
+                                                    editor.handleResetField(key);
+                                                }}
+                                                onRevert={() => {
+                                                    editor.handleRevertField(key);
+                                                }}
                                                 tagKey={key}
                                                 value={value}
                                             />
@@ -270,13 +280,17 @@ export const SongEditModal = ({ songs }: { songs: Song[] }) => {
                         <Checkbox
                             checked={editor.rescan}
                             label={t('page.itemDetail.triggerRescan')}
-                            onChange={(e) => editor.setRescan(e.currentTarget.checked)}
+                            onChange={(e) => {
+                                editor.setRescan(e.currentTarget.checked);
+                            }}
                         />
                     )}
                     <Group justify="flex-end">
                         <Button
                             disabled={editor.isSaving}
-                            onClick={() => closeAllModals()}
+                            onClick={() => {
+                                closeAllModals();
+                            }}
                             variant="subtle"
                         >
                             {t('common.cancel', 'Cancel')}

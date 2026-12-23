@@ -61,7 +61,9 @@ export const CacheSettings = memo(() => {
             control: (
                 <Button
                     disabled={isClearing}
-                    onClick={() => openResetConfirmModal(false)}
+                    onClick={() => {
+                        openResetConfirmModal(false);
+                    }}
                     size="compact-md"
                     variant="filled"
                 >
@@ -77,7 +79,9 @@ export const CacheSettings = memo(() => {
             control: (
                 <Button
                     disabled={isClearing}
-                    onClick={() => openResetConfirmModal(true)}
+                    onClick={() => {
+                        openResetConfirmModal(true);
+                    }}
                     size="compact-md"
                     variant="filled"
                 >

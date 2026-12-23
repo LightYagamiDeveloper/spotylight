@@ -5,7 +5,7 @@ import {
 
 import styles from './color-input.module.css';
 
-export interface ColorInputProps extends MantineColorInputProps {}
+export type ColorInputProps = MantineColorInputProps;
 
 export const ColorInput = ({
     classNames,

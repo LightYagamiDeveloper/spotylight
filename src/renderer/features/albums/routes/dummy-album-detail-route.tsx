@@ -178,7 +178,11 @@ const DummyAlbumDetailRoute = () => {
                     <section>
                         <Group gap="sm" justify="space-between">
                             <Group>
-                                <DefaultPlayButton onClick={() => handlePlay()} />
+                                <DefaultPlayButton
+                                    onClick={() => {
+                                        handlePlay();
+                                    }}
+                                />
                                 {showFavorites && (
                                     <ActionIcon
                                         icon="favorite"

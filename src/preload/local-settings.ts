@@ -49,7 +49,9 @@ const setZoomFactor = (zoomFactor: number) => {
 };
 
 const fontError = (cb: (file: string) => void) => {
-    ipcRenderer.on('custom-font-error', (_, file) => cb(file));
+    ipcRenderer.on('custom-font-error', (_, file) => {
+        cb(file);
+    });
 };
 
 const themeSet = (theme: TitleTheme): void => {

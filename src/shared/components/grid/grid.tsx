@@ -1,7 +1,7 @@
 import { Grid as MantineGrid, GridProps as MantineGridProps } from '@mantine/core';
 import { memo, useMemo } from 'react';
 
-export interface GridProps extends MantineGridProps {}
+export type GridProps = MantineGridProps;
 
 const BaseGrid = ({ classNames, style, ...props }: GridProps) => {
     const memoizedClassNames = useMemo(() => ({ ...classNames }), [classNames]);

@@ -46,7 +46,9 @@ export const BaseTextScrolling = ({ children, gap, pause, speed, ...rest }: Text
             // A title that fits must never inherit a previous title's scroll
             // position: clear any running animation and snap back to origin.
             if (overflow <= 0 && track) {
-                track.getAnimations().forEach((animation) => animation.cancel());
+                track.getAnimations().forEach((animation) => {
+                    animation.cancel();
+                });
                 track.style.transform = '';
             }
 
@@ -134,7 +136,9 @@ export const BaseTextScrolling = ({ children, gap, pause, speed, ...rest }: Text
 
         return () => {
             cancelled = true;
-            track.getAnimations().forEach((a) => a.cancel());
+            track.getAnimations().forEach((a) => {
+                a.cancel();
+            });
         };
     }, [isOverflowing, scrollDistance, gap, pause, speed]);
 

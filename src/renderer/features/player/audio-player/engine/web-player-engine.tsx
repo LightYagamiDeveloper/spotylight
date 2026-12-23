@@ -139,13 +139,17 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
         player1() {
             return {
                 ref: player1Ref?.current,
-                setVolume: (volume: number) => setInternalVolume1(normalizeVolume(volume)),
+                setVolume: (volume: number) => {
+                    setInternalVolume1(normalizeVolume(volume));
+                },
             };
         },
         player2() {
             return {
                 ref: player2Ref?.current,
-                setVolume: (volume: number) => setInternalVolume2(normalizeVolume(volume)),
+                setVolume: (volume: number) => {
+                    setInternalVolume2(normalizeVolume(volume));
+                },
             };
         },
         seekTo(seekTo: number) {
@@ -333,10 +337,18 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
                 id="web-player-1"
                 loop={loopPlayer1}
                 muted={isMuted}
-                onEnded={src1 && !loopPlayer1 ? () => onEndedPlayer1() : undefined}
+                onEnded={
+                    src1 && !loopPlayer1
+                        ? () => {
+                              onEndedPlayer1();
+                          }
+                        : undefined
+                }
                 onError={handleOnError(
                     player1Ref,
-                    () => onEndedPlayer1(),
+                    () => {
+                        onEndedPlayer1();
+                    },
                     onErrorPause,
                     networkRetryCount1,
                 )}
@@ -359,10 +371,18 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
                 id="web-player-2"
                 loop={loopPlayer2}
                 muted={isMuted}
-                onEnded={src2 && !loopPlayer2 ? () => onEndedPlayer2() : undefined}
+                onEnded={
+                    src2 && !loopPlayer2
+                        ? () => {
+                              onEndedPlayer2();
+                          }
+                        : undefined
+                }
                 onError={handleOnError(
                     player2Ref,
-                    () => onEndedPlayer2(),
+                    () => {
+                        onEndedPlayer2();
+                    },
                     onErrorPause,
                     networkRetryCount2,
                 )}

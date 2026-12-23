@@ -57,7 +57,12 @@ export const ActionSheet = ({ children, onClose, opened }: ActionSheetProps) => 
                 onDragEnd={handleDragEnd}
                 style={{ y }}
             >
-                <div className={styles.handle} onPointerDown={(e) => dragControls.start(e)}>
+                <div
+                    className={styles.handle}
+                    onPointerDown={(e) => {
+                        dragControls.start(e);
+                    }}
+                >
                     <div className={styles['handle-bar']} />
                 </div>
                 <ScrollArea className={styles.maxHeight}>{children}</ScrollArea>

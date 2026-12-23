@@ -171,7 +171,9 @@ export async function fetchLocalLyrics(params: {
                 apiClientProps: { serverId, signal },
                 query: { songId: song.id },
             })
-            .catch((err) => console.error(err));
+            .catch((err) => {
+                console.error(err);
+            });
         if (jfLyrics) {
             return {
                 artist: song.artists?.[0]?.name,

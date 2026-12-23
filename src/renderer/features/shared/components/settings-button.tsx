@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ActionIcon, ActionIconProps } from '/@/shared/components/action-icon/action-icon';
 
-interface SettingsButtonProps extends ActionIconProps {}
+type SettingsButtonProps = ActionIconProps;
 
 export const SettingsButton = ({ ...props }: SettingsButtonProps) => {
     const { t } = useTranslation();

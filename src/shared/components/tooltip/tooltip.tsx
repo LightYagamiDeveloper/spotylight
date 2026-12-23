@@ -4,7 +4,7 @@ import { memo, useMemo } from 'react';
 
 import styles from './tooltip.module.css';
 
-export interface TooltipProps extends MantineTooltipProps {}
+export type TooltipProps = MantineTooltipProps;
 
 const DEFAULT_TRANSITION_PROPS = {
     duration: 250,

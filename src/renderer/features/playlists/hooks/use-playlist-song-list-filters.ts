@@ -158,17 +158,23 @@ export const usePlaylistSongListFilters = () => {
     );
 
     const setAlbumArtistIdsMode = useCallback(
-        (value: 'and' | 'or') => setAlbumArtistIdsModeStore(value),
+        (value: 'and' | 'or') => {
+            setAlbumArtistIdsModeStore(value);
+        },
         [setAlbumArtistIdsModeStore],
     );
 
     const setArtistIdsMode = useCallback(
-        (value: 'and' | 'or') => setArtistIdsModeStore(value),
+        (value: 'and' | 'or') => {
+            setArtistIdsModeStore(value);
+        },
         [setArtistIdsModeStore],
     );
 
     const setGenreIdsMode = useCallback(
-        (value: 'and' | 'or') => setGenreIdsModeStore(value),
+        (value: 'and' | 'or') => {
+            setGenreIdsModeStore(value);
+        },
         [setGenreIdsModeStore],
     );
 

@@ -201,7 +201,7 @@ export const applyRatingOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userRating?: null | number }>,
                                     itemIdSet,
@@ -354,7 +354,7 @@ export const applyRatingOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userRating?: null | number }>,
                                     itemIdSet,
@@ -449,7 +449,7 @@ export const applyRatingOptimisticUpdates = (
                                       pagesLoaded: Record<string, boolean>;
                                   },
                         ) => {
-                            if (prev && prev.data) {
+                            if (prev?.data) {
                                 const updatedData = updateItemInArray(
                                     prev.data as Array<{ id: string; userRating?: null | number }>,
                                     itemIdSet,
@@ -480,7 +480,7 @@ export const applyRatingOptimisticUpdates = (
                         previousData: data,
                         queryKey,
                         updater: (prev: AlbumDetailResponse | undefined) => {
-                            if (!prev || !prev.songs) return prev;
+                            if (!prev?.songs) return prev;
                             const updatedSongs = updateItemInArray(prev.songs, itemIdSet, (item) =>
                                 createRatingUpdater<Song>(item),
                             );

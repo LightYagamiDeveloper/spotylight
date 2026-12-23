@@ -189,7 +189,9 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
                             form.values.name ? (
                                 <ActionIcon
                                     icon="x"
-                                    onClick={() => form.setFieldValue('name', '')}
+                                    onClick={() => {
+                                        form.setFieldValue('name', '');
+                                    }}
                                     size="sm"
                                     variant="transparent"
                                 />
@@ -205,7 +207,9 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
                             form.values.artist ? (
                                 <ActionIcon
                                     icon="x"
-                                    onClick={() => form.setFieldValue('artist', '')}
+                                    onClick={() => {
+                                        form.setFieldValue('artist', '');
+                                    }}
                                     size="sm"
                                     variant="transparent"
                                 />
@@ -236,7 +240,9 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
                                             selectedResult?.source === result.source
                                         }
                                         key={`${result.source}-${result.id}`}
-                                        onClick={() => setSelectedResult(result)}
+                                        onClick={() => {
+                                            setSelectedResult(result);
+                                        }}
                                     />
                                 ))}
                             </Stack>
@@ -301,7 +307,12 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
             </Group>
             <Divider />
             <Group justify="flex-end">
-                <Button onClick={() => closeAllModals()} variant="default">
+                <Button
+                    onClick={() => {
+                        closeAllModals();
+                    }}
+                    variant="default"
+                >
                     {t('common.cancel')}
                 </Button>
                 <Button

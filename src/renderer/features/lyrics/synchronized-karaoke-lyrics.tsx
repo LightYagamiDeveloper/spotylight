@@ -259,7 +259,9 @@ export const SynchronizedKaraokeLyrics = ({
             });
         });
 
-        return () => cancelAnimationFrame(frame);
+        return () => {
+            cancelAnimationFrame(frame);
+        };
     }, [
         delayMsRef,
         extraOverlayLyrics,

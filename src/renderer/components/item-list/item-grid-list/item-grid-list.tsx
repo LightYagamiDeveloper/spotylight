@@ -804,7 +804,9 @@ const BaseItemGridList = ({
             className={styles.itemGridContainer}
             data-overlayscrollbars-initialize=""
             onKeyDown={handleKeyDown}
-            onMouseDown={(e) => (e.currentTarget as HTMLDivElement).focus()}
+            onMouseDown={(e) => {
+                (e.currentTarget as HTMLDivElement).focus();
+            }}
             ref={mergedContainerRef}
             tabIndex={0}
             {...animationProps.fadeIn}

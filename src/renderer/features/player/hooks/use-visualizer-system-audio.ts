@@ -32,7 +32,9 @@ export function useVisualizerSystemAudio(options: {
 
     const disconnect = useCallback(() => {
         if (streamRef.current) {
-            streamRef.current.getTracks().forEach((t) => t.stop());
+            streamRef.current.getTracks().forEach((t) => {
+                t.stop();
+            });
             streamRef.current = null;
         }
         if (sourceRef.current) {
@@ -92,7 +94,9 @@ export function useVisualizerSystemAudio(options: {
 
             const audioTracks = stream.getAudioTracks();
             if (audioTracks.length === 0) {
-                stream.getTracks().forEach((t) => t.stop());
+                stream.getTracks().forEach((t) => {
+                    t.stop();
+                });
                 onDeniedRef.current?.();
                 return;
             }
@@ -100,7 +104,9 @@ export function useVisualizerSystemAudio(options: {
             let latest = webAudioRef.current;
             if (!latest?.context || latest.context.state === 'closed') {
                 if (!('AudioContext' in window)) {
-                    stream.getTracks().forEach((t) => t.stop());
+                    stream.getTracks().forEach((t) => {
+                        t.stop();
+                    });
                     return;
                 }
 

@@ -57,7 +57,9 @@ export const GoToAction = ({ items }: GoToActionProps) => {
             <ContextMenu.SubmenuTarget>
                 <ContextMenu.Item
                     leftIcon="externalLink"
-                    onSelect={(e) => e.preventDefault()}
+                    onSelect={(e) => {
+                        e.preventDefault();
+                    }}
                     rightIcon="arrowRightS"
                 >
                     {t('page.contextMenu.goTo')}
@@ -73,7 +75,9 @@ export const GoToAction = ({ items }: GoToActionProps) => {
                     <ContextMenu.Item
                         key={artist.id}
                         leftIcon="artist"
-                        onSelect={() => handleGoToArtist(artist.id)}
+                        onSelect={() => {
+                            handleGoToArtist(artist.id);
+                        }}
                     >
                         {`${t('page.contextMenu.goTo')} ${artist.name}`}
                     </ContextMenu.Item>

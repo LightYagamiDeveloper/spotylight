@@ -78,7 +78,9 @@ export const usePlayerTimestamp = () => {
         syncTimestamp();
         const interval = setInterval(syncTimestamp, PLAYER_TIMESTAMP_POLL_INTERVAL_MS);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, []);
 
     return timestamp;

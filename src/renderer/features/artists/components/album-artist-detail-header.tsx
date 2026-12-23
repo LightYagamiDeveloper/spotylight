@@ -217,15 +217,16 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                 if (!detailQuery.data) return;
 
                 if (detailQuery.data.userRating === rating) {
-                    return setRating(
+                    setRating(
                         detailQuery.data._serverId,
                         [detailQuery.data.id],
                         LibraryItem.ALBUM_ARTIST,
                         0,
                     );
+                    return;
                 }
 
-                return setRating(
+                setRating(
                     detailQuery.data._serverId,
                     [detailQuery.data.id],
                     LibraryItem.ALBUM_ARTIST,
@@ -316,9 +317,13 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                         favorite={detailQuery.data?.userFavorite}
                         onFavorite={showFavorites ? handleFavorite : undefined}
                         onMore={handleMoreOptions}
-                        onPlay={(type) => handlePlay(type)}
+                        onPlay={(type) => {
+                            handlePlay(type);
+                        }}
                         onRating={showRating ? handleUpdateRating : undefined}
-                        onShuffle={() => handlePlay(Play.SHUFFLE)}
+                        onShuffle={() => {
+                            handlePlay(Play.SHUFFLE);
+                        }}
                         rating={detailQuery.data?.userRating || 0}
                     />
                 </Stack>

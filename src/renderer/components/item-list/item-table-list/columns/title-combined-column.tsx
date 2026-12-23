@@ -104,8 +104,12 @@ export const DefaultTitleCombinedColumn = (props: ItemTableListInnerColumn) => {
                 {!hasAlbumGroupColumn && (
                     <div
                         className={styles.imageContainer}
-                        onMouseEnter={() => setIsHovered(true)}
-                        onMouseLeave={() => setIsHovered(false)}
+                        onMouseEnter={() => {
+                            setIsHovered(true);
+                        }}
+                        onMouseLeave={() => {
+                            setIsHovered(false);
+                        }}
                     >
                         <ItemImage
                             blurHash={item?.blurHash}
@@ -131,13 +135,15 @@ export const DefaultTitleCombinedColumn = (props: ItemTableListInnerColumn) => {
                                 >
                                     <PlayButton
                                         fill
-                                        onClick={(e) => handlePlay(playButtonBehavior, e)}
-                                        onLongPress={(e) =>
+                                        onClick={(e) => {
+                                            handlePlay(playButtonBehavior, e);
+                                        }}
+                                        onLongPress={(e) => {
                                             handlePlay(
                                                 LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior],
                                                 e,
-                                            )
-                                        }
+                                            );
+                                        }}
                                     />
                                 </PlayTooltip>
                             </div>
@@ -274,8 +280,12 @@ export const QueueSongTitleCombinedColumn = (props: ItemTableListInnerColumn) =>
                 {!hasAlbumGroupColumn && (
                     <div
                         className={styles.imageContainer}
-                        onMouseEnter={() => setIsHovered(true)}
-                        onMouseLeave={() => setIsHovered(false)}
+                        onMouseEnter={() => {
+                            setIsHovered(true);
+                        }}
+                        onMouseLeave={() => {
+                            setIsHovered(false);
+                        }}
                     >
                         <ItemImage
                             blurHash={item?.blurHash}
@@ -300,13 +310,15 @@ export const QueueSongTitleCombinedColumn = (props: ItemTableListInnerColumn) =>
                                 >
                                     <PlayButton
                                         fill
-                                        onClick={(e) => handlePlay(playButtonBehavior, e)}
-                                        onLongPress={(e) =>
+                                        onClick={(e) => {
+                                            handlePlay(playButtonBehavior, e);
+                                        }}
+                                        onLongPress={(e) => {
                                             handlePlay(
                                                 LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior],
                                                 e,
-                                            )
-                                        }
+                                            );
+                                        }}
                                     />
                                 </PlayTooltip>
                             </div>

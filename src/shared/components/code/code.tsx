@@ -2,7 +2,7 @@ import { Code as MantineCode, CodeProps as MantineCodeProps } from '@mantine/cor
 
 import styles from './code.module.css';
 
-export interface CodeProps extends MantineCodeProps {}
+export type CodeProps = MantineCodeProps;
 
 export const Code = ({ classNames, ...props }: CodeProps) => {
     return (

@@ -41,8 +41,12 @@ export const ImageColumn = ({
     return (
         <div
             className={styles.imageContainer}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+            onMouseEnter={() => {
+                setIsHovered(true);
+            }}
+            onMouseLeave={() => {
+                setIsHovered(false);
+            }}
         >
             <ItemImage
                 blurHash={song.blurHash}
@@ -60,10 +64,12 @@ export const ImageColumn = ({
                     <PlayTooltip disabled={false} type={playButtonBehavior}>
                         <PlayButton
                             fill
-                            onClick={() => handlePlay(playButtonBehavior)}
-                            onLongPress={() =>
-                                handlePlay(LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior])
-                            }
+                            onClick={() => {
+                                handlePlay(playButtonBehavior);
+                            }}
+                            onLongPress={() => {
+                                handlePlay(LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior]);
+                            }}
                         />
                     </PlayTooltip>
                 </div>

@@ -283,7 +283,9 @@ export const JellyfinAlbumFilters = ({
                 <YesNoSelect
                     key={`jf-filter-${filter.label}`}
                     label={filter.label}
-                    onChange={(e) => filter.onChange(e ? e === 'true' : undefined)}
+                    onChange={(e) => {
+                        filter.onChange(e ? e === 'true' : undefined);
+                    }}
                     value={filter.value ? filter.value.toString() : undefined}
                 />
             ))}
@@ -326,7 +328,9 @@ export const JellyfinAlbumFilters = ({
                     label={t('filter.fromYear')}
                     max={2300}
                     min={1700}
-                    onChange={(e) => debouncedHandleMinYearFilter(e)}
+                    onChange={(e) => {
+                        debouncedHandleMinYearFilter(e);
+                    }}
                     required={!!query.minYear}
                     value={query.minYear ?? undefined}
                 />
@@ -335,7 +339,9 @@ export const JellyfinAlbumFilters = ({
                     label={t('filter.toYear')}
                     max={2300}
                     min={1700}
-                    onChange={(e) => debouncedHandleMaxYearFilter(e)}
+                    onChange={(e) => {
+                        debouncedHandleMaxYearFilter(e);
+                    }}
                     required={!!query.minYear}
                     value={query.maxYear ?? undefined}
                 />

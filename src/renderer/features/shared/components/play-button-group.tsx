@@ -135,8 +135,12 @@ export const PlayButtonGroup = ({ loading, onPlay }: PlayButtonGroupProps) => {
                             icon={button.icon}
                             isSecondary={button.secondary}
                             loading={loading === button.type}
-                            onClick={() => onPlay(button.type)}
-                            onLongPress={() => onPlay(LONG_PRESS_PLAY_BEHAVIOR[button.type])}
+                            onClick={() => {
+                                onPlay(button.type);
+                            }}
+                            onLongPress={() => {
+                                onPlay(LONG_PRESS_PLAY_BEHAVIOR[button.type]);
+                            }}
                         />
                     </Tooltip>
                 ))}
@@ -401,10 +405,12 @@ export const PlayButtonGroupPopover = ({
                                     icon={button.icon}
                                     isSecondary={button.secondary}
                                     loading={loading === button.type}
-                                    onClick={() => onPlay(button.type)}
-                                    onLongPress={() =>
-                                        onPlay(LONG_PRESS_PLAY_BEHAVIOR[button.type])
-                                    }
+                                    onClick={() => {
+                                        onPlay(button.type);
+                                    }}
+                                    onLongPress={() => {
+                                        onPlay(LONG_PRESS_PLAY_BEHAVIOR[button.type]);
+                                    }}
                                 />
                             </Tooltip>
                         </motion.div>

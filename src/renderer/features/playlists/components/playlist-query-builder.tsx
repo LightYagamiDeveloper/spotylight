@@ -571,9 +571,9 @@ export const PlaylistQueryBuilder = forwardRef(
                                         <Select
                                             data={sortOptions}
                                             label={index === 0 ? t('common.sort') : ''}
-                                            onChange={(value) =>
-                                                handleSortFieldChange(index, value || '')
-                                            }
+                                            onChange={(value) => {
+                                                handleSortFieldChange(index, value || '');
+                                            }}
                                             searchable
                                             value={entry.field}
                                             width={200}
@@ -581,19 +581,21 @@ export const PlaylistQueryBuilder = forwardRef(
                                         <Select
                                             data={orderSelectData}
                                             label={index === 0 ? t('common.sortOrder') : ''}
-                                            onChange={(value) =>
+                                            onChange={(value) => {
                                                 handleSortOrderChange(
                                                     index,
                                                     (value as 'asc' | 'desc') || 'asc',
-                                                )
-                                            }
+                                                );
+                                            }}
                                             value={entry.order}
                                             width={125}
                                         />
                                         {extraFiltersForm.values.sortEntries.length > 1 && (
                                             <ActionIcon
                                                 icon="minus"
-                                                onClick={() => handleRemoveSortEntry(index)}
+                                                onClick={() => {
+                                                    handleRemoveSortEntry(index);
+                                                }}
                                                 variant="subtle"
                                             />
                                         )}
@@ -617,12 +619,12 @@ export const PlaylistQueryBuilder = forwardRef(
                                                 { label: '#', value: 'limit' },
                                                 { label: '%', value: 'limitPercent' },
                                             ]}
-                                            onChange={(value) =>
+                                            onChange={(value) => {
                                                 extraFiltersForm.setFieldValue(
                                                     'limitMode',
                                                     value as 'limit' | 'limitPercent',
-                                                )
-                                            }
+                                                );
+                                            }}
                                             size="xs"
                                             value={extraFiltersForm.values.limitMode}
                                         />

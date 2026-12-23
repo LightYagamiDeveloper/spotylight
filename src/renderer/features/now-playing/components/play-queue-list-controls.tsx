@@ -82,7 +82,9 @@ export const PlayQueueListControls = ({
         const horizontalPadding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
         updateTier(element.getBoundingClientRect().width - horizontalPadding);
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+        };
     }, []);
 
     const isFetching = useIsFetching({ queryKey: queryKeys.player.fetch({ type: 'queue' }) });
@@ -148,7 +150,9 @@ export const PlayQueueListControls = ({
                             icon="upload"
                             iconProps={{ size: 'lg' }}
                             loading={isSavingQueue}
-                            onClick={() => handleSaveQueue()}
+                            onClick={() => {
+                                handleSaveQueue();
+                            }}
                             tooltip={{
                                 label: t('player.saveQueueToServer'),
                             }}
@@ -210,7 +214,9 @@ export const PlayQueueListControls = ({
                                     <DropdownMenu.Item
                                         disabled={Boolean(isFetching) || isSavingQueue}
                                         leftSection={<Icon icon="upload" />}
-                                        onClick={() => handleSaveQueue()}
+                                        onClick={() => {
+                                            handleSaveQueue();
+                                        }}
                                     >
                                         {t('player.saveQueueToServer')}
                                     </DropdownMenu.Item>
@@ -249,7 +255,9 @@ export const PlayQueueListControls = ({
                                     </DropdownMenu.Item>
                                     <DropdownMenu.Item
                                         leftSection={<Icon icon="playlistAdd" />}
-                                        onClick={() => handleCreatePlaylistFromQueue()}
+                                        onClick={() => {
+                                            handleCreatePlaylistFromQueue();
+                                        }}
                                     >
                                         {t('action.createPlaylistFromQueue')}
                                     </DropdownMenu.Item>
@@ -264,7 +272,9 @@ export const PlayQueueListControls = ({
                 <SearchInput
                     enableHotkey={false}
                     fillContainer
-                    onChange={(e) => handleSearch(e.target.value)}
+                    onChange={(e) => {
+                        handleSearch(e.target.value);
+                    }}
                     value={searchTerm}
                 />
             </Box>

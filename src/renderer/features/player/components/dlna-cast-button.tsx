@@ -61,7 +61,9 @@ export const DlnaCastButton = () => {
     const hasSonosDevices = devices.some(isSonosDevice);
     useEffect(() => {
         if (!showPopover) return;
-        const onKey = (e: KeyboardEvent) => setIsShiftDown(e.shiftKey);
+        const onKey = (e: KeyboardEvent) => {
+            setIsShiftDown(e.shiftKey);
+        };
         window.addEventListener('keydown', onKey);
         window.addEventListener('keyup', onKey);
         return () => {
@@ -403,7 +405,9 @@ export const DlnaCastButton = () => {
             </Popover.Target>
 
             <Popover.Dropdown
-                onClick={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                    event.stopPropagation();
+                }}
                 p="sm"
                 style={{ minWidth: 340 }}
             >
@@ -418,7 +422,9 @@ export const DlnaCastButton = () => {
                         <GroupBuilder
                             devices={devices}
                             isLoading={isLoading}
-                            onCancel={() => setScreen('idle')}
+                            onCancel={() => {
+                                setScreen('idle');
+                            }}
                             onConfirm={handleGroupConfirm}
                             onRefresh={handleDiscover}
                         />
@@ -428,9 +434,9 @@ export const DlnaCastButton = () => {
                             devices={expandGroupDevices}
                             isLoading={isLoading}
                             lockedCoordinator={coordinatorRef.current}
-                            onCancel={() =>
-                                setScreen(groupMemberList.length > 1 ? 'group' : 'connected')
-                            }
+                            onCancel={() => {
+                                setScreen(groupMemberList.length > 1 ? 'group' : 'connected');
+                            }}
                             onConfirm={handleExpandGroupConfirm}
                             onRefresh={handleDiscover}
                         />

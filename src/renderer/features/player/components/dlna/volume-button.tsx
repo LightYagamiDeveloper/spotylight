@@ -103,7 +103,9 @@ const GroupMemberVolumeRow = ({
                             if (muted && value > 0) onMuteToggle(member.device.id, false);
                             if (!muted && value === 0) onMuteToggle(member.device.id, true);
                         }}
-                        onClick={(event) => event.stopPropagation()}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                        }}
                         onWheel={handleWheel}
                         size={6}
                         value={member.volume}
@@ -137,7 +139,9 @@ export const DlnaVolumeButton = () => {
     const nonCoordinators = groupMembers.filter((member) => !member.isCoordinator);
 
     useEffect(() => {
-        const updateShiftState = (event: KeyboardEvent) => setIsShiftDown(event.shiftKey);
+        const updateShiftState = (event: KeyboardEvent) => {
+            setIsShiftDown(event.shiftKey);
+        };
         window.addEventListener('keydown', updateShiftState);
         window.addEventListener('keyup', updateShiftState);
         return () => {
@@ -158,7 +162,9 @@ export const DlnaVolumeButton = () => {
                 ),
             );
         };
-        const handleGroupState = (_: unknown, state: DlnaGroupMember[]) => setGroupState(state);
+        const handleGroupState = (_: unknown, state: DlnaGroupMember[]) => {
+            setGroupState(state);
+        };
         const handleMemberVolume = (_: unknown, payload: { deviceId: string; volume: number }) => {
             setGroupMembers((current) => {
                 const next = current.map((member) =>
@@ -225,7 +231,9 @@ export const DlnaVolumeButton = () => {
         [handleMemberVolume],
     );
 
-    const handleMute = useCallback(() => mediaToggleMute(), [mediaToggleMute]);
+    const handleMute = useCallback(() => {
+        mediaToggleMute();
+    }, [mediaToggleMute]);
     const handleVolumeSlider = useCallback(
         (nextVolume: number) => {
             if (showGroupVolumePanel && !isShiftDown) applyVolumeToGroup(nextVolume);
@@ -248,8 +256,12 @@ export const DlnaVolumeButton = () => {
         [applyVolumeToGroup, isShiftDown, showGroupVolumePanel, sliderValue, volumeWheelStep],
     );
 
-    const handleVolumeDown = useThrottledCallback(() => decreaseVolume(volumeWheelStep), 100);
-    const handleVolumeUp = useThrottledCallback(() => increaseVolume(volumeWheelStep), 100);
+    const handleVolumeDown = useThrottledCallback(() => {
+        decreaseVolume(volumeWheelStep);
+    }, 100);
+    const handleVolumeUp = useThrottledCallback(() => {
+        increaseVolume(volumeWheelStep);
+    }, 100);
 
     useHotkeys([
         [bindings.volumeDown.isGlobal ? '' : bindings.volumeDown.hotkey, handleVolumeDown],
@@ -318,7 +330,9 @@ export const DlnaVolumeButton = () => {
                         max={100}
                         min={0}
                         onChange={handleVolumeSlider}
-                        onClick={(event) => event.stopPropagation()}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                        }}
                         onWheel={handleVolumeWheel}
                         size={6}
                         value={sliderValue}

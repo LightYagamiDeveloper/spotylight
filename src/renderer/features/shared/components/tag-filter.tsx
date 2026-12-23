@@ -113,7 +113,9 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
                 <TagFilterItem
                     key={tag.value}
                     label={tag.label}
-                    onChange={(e) => handleTagFilter(tag.value, e)}
+                    onChange={(e) => {
+                        handleTagFilter(tag.value, e);
+                    }}
                     options={tag.options}
                     tagValue={tag.value}
                     value={query._custom?.[tag.value] as string | string[] | undefined}

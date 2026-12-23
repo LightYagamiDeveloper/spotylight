@@ -438,7 +438,7 @@ export const useItemListInfiniteLoader = ({
                 return;
             }
 
-            return updateItems(dataIndexes, { userFavorite: payload.favorite });
+            updateItems(dataIndexes, { userFavorite: payload.favorite });
         };
 
         const handleRating = (payload: UserRatingEventPayload) => {
@@ -454,7 +454,7 @@ export const useItemListInfiniteLoader = ({
                 return;
             }
 
-            return updateItems(dataIndexes, { userRating: payload.rating });
+            updateItems(dataIndexes, { userRating: payload.rating });
         };
 
         eventEmitter.on('USER_FAVORITE', handleFavorite);
