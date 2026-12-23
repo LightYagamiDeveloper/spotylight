@@ -3,11 +3,11 @@
     grid-area: player;
 
     @mixin light {
-        background: darken(var(--theme-colors-background), 5%);
+        background: var(--theme-colors-background);
     }
 
     @mixin dark {
-        background: darken(var(--theme-colors-background), 10%);
+        background: var(--theme-colors-black);
     }
 
     transition: background 0.5s;
@@ -15,6 +15,8 @@
 
 .open-drawer {
     &:hover {
-        background: darken(var(--theme-colors-background), 20%);
+        @mixin dark {
+            background: var(--theme-colors-surface);
+        }
     }
 }
