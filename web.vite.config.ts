@@ -28,9 +28,6 @@ export default defineConfig({
                 'maskable-512x512': normalizePath(
                     path.resolve(__dirname, './assets/icons/maskable-512x512.png'),
                 ),
-                preview_full_screen_player: normalizePath(
-                    path.resolve(__dirname, './media/preview_full_screen_player.webp'),
-                ),
             },
             output: {
                 assetFileNames: (assetInfo) => {
@@ -45,7 +42,6 @@ export default defineConfig({
                         'maskable-512x512.png',
                         'apple-touch-icon.png',
                         'favicon.ico',
-                        'preview_full_screen_player.webp',
                     ];
 
                     if (assetInfo.names.length === 1 && stableNames.includes(assetInfo.names[0])) {
@@ -118,15 +114,6 @@ export default defineConfig({
                 lang: 'it',
                 name: 'SpotyLight',
                 scope: './',
-                screenshots: [
-                    {
-                        form_factor: 'wide',
-                        label: 'Lettore a schermo intero con testi',
-                        sizes: '720x450',
-                        src: 'assets/preview_full_screen_player.webp',
-                        type: 'image/webp',
-                    },
-                ],
                 short_name: 'SpotyLight',
                 shortcuts: [
                     { name: 'Cerca', short_name: 'Cerca', url: './#/search/songs' },
