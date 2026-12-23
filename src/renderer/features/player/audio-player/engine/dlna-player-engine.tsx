@@ -18,6 +18,7 @@ import {
 } from '/@/renderer/store';
 import { LibraryItem, QueueSong } from '/@/shared/types/domain-types';
 import { PlayerStatus } from '/@/shared/types/types';
+import { parseHttpUrl } from '/@/shared/utils/parse-http-url';
 
 export interface DlnaPlayerEngineHandle extends AudioPlayer {}
 
@@ -194,6 +195,7 @@ function isOpusByMetadata(song: SongWithAudioMeta): boolean {
 // Obviously, doing this client-side isn't ideal, but this was the only thing that worked with my files.
 // I think that all of the providers detect OPUS on their side anyway, so at some point, I'll modify the APIs instead.
 async function probeIsOpusOgg(url: string): Promise<boolean> {
+    parseHttpUrl(url);
     const controller = new AbortController();
     const tid = setTimeout(() => controller.abort(), 2000);
     try {
@@ -246,6 +248,7 @@ async function resolveMimeType(
     const fromMetadata = getMimeType(url, contentType, suffix);
     if (fromMetadata !== 'audio/mpeg') return fromMetadata;
     try {
+        parseHttpUrl(url);
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 1000);
         const res = await fetch(url, { method: 'HEAD', signal: controller.signal });

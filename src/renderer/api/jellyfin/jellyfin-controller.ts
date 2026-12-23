@@ -42,6 +42,7 @@ import {
     UploadPlaylistImageResponse,
 } from '/@/shared/types/domain-types';
 import { ServerFeature } from '/@/shared/types/features-types';
+import { parseHttpUrl } from '/@/shared/utils/parse-http-url';
 
 // Jellyfin can receive the client's play queue with playback reports, which lets
 // server-side consumers (session UI, prefetch plugins) see the upcoming tracks.
@@ -165,6 +166,8 @@ const uploadItemPrimaryImage = async (
     if (!serverUrl) {
         throw new Error('Server is required');
     }
+
+    parseHttpUrl(serverUrl);
 
     const contentType = getImageContentType(image);
     const base64 = uint8ArrayToBase64(image);

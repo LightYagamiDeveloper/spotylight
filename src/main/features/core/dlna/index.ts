@@ -50,6 +50,7 @@ import {
 import { discoverDevices } from './ssdp-discovery';
 
 import log from '/@/main/logger';
+import { parseHttpUrl } from '/@/shared/utils/parse-http-url';
 
 let connectedDevice: DlnaDevice | null = null;
 let currentCoordinatorId = '';
@@ -578,6 +579,7 @@ function fetchTopologyForDevice(device: DlnaDevice): Promise<string> {
 }
 
 function fetchXml(url: string): Promise<string> {
+    parseHttpUrl(url);
     return new Promise((resolve) => {
         const req = http.get(url, (res) => {
             let data = '';

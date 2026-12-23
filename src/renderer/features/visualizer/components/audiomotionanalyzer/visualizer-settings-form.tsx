@@ -1136,6 +1136,18 @@ type StoredColorStop = {
     positionEnabled?: boolean;
 };
 
+const stripNumericSuffix = (name: string): string => {
+    if (!name.endsWith(')')) return name;
+
+    const suffixStart = name.lastIndexOf(' (');
+    if (suffixStart === -1) return name;
+
+    const suffix = name.slice(suffixStart + 2, -1);
+    const isNumeric = suffix.length > 0 && [...suffix].every((char) => char >= '0' && char <= '9');
+
+    return isNumeric ? name.slice(0, suffixStart) : name;
+};
+
 const CustomGradientsManager = () => {
     const { t } = useTranslation();
     const { updateProperty, visualizer } = useUpdateAudioMotionAnalyzer();
@@ -1358,9 +1370,7 @@ const CustomGradientsManager = () => {
             let gradientName = parsed.name || generateDefaultName();
             const existingNames = customGradients.map((g) => g.name);
             if (existingNames.includes(gradientName)) {
-                const pattern = /^(.+?)(\s+\((\d+)\))?$/;
-                const match = gradientName.match(pattern);
-                const baseName = match ? match[1] : gradientName;
+                const baseName = stripNumericSuffix(gradientName);
                 let counter = 1;
                 while (existingNames.includes(`${baseName} (${counter})`)) {
                     counter++;
