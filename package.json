@@ -200,5 +200,8 @@
         "vite-plugin-pwa": "^1.3.0"
     },
     "packageManager": "pnpm@11.5.2",
-    "productName": "SpotyLight"
+    "productName": "SpotyLight",
+    "engines": {
+        "node": ">=26"
+    }
 }
