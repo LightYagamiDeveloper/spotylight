@@ -62,7 +62,7 @@ export const ControlSettings = memo(() => {
                 <Switch
                     aria-label="Toggle skip buttons"
                     defaultChecked={settings.skipButtons?.enabled}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
@@ -71,8 +71,8 @@ export const ControlSettings = memo(() => {
                                     enabled: e.currentTarget.checked,
                                 },
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.showSkipButtons', {
@@ -88,7 +88,7 @@ export const ControlSettings = memo(() => {
                         <NumberInput
                             defaultValue={settings.skipButtons.skipBackwardSeconds}
                             min={0}
-                            onBlur={(e) =>
+                            onBlur={(e) => {
                                 setSettings({
                                     general: {
                                         ...settings,
@@ -99,8 +99,8 @@ export const ControlSettings = memo(() => {
                                                 : 0,
                                         },
                                     },
-                                })
-                            }
+                                });
+                            }}
                             width={75}
                         />
                     </Tooltip>
@@ -108,7 +108,7 @@ export const ControlSettings = memo(() => {
                         <NumberInput
                             defaultValue={settings.skipButtons.skipForwardSeconds}
                             min={0}
-                            onBlur={(e) =>
+                            onBlur={(e) => {
                                 setSettings({
                                     general: {
                                         ...settings,
@@ -119,8 +119,8 @@ export const ControlSettings = memo(() => {
                                                 : 0,
                                         },
                                     },
-                                })
-                            }
+                                });
+                            }}
                             width={75}
                         />
                     </Tooltip>
@@ -162,14 +162,14 @@ export const ControlSettings = memo(() => {
                         },
                     ]}
                     defaultValue={settings.playButtonBehavior}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 playButtonBehavior: e as Play,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.playButtonBehavior', {
@@ -183,14 +183,14 @@ export const ControlSettings = memo(() => {
                 <Switch
                     aria-label="Up Next queue"
                     defaultChecked={settings.upNextQueue}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 upNextQueue: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.upNextQueue', {
@@ -204,14 +204,14 @@ export const ControlSettings = memo(() => {
                 <Switch
                     aria-label="Follow current song"
                     defaultChecked={settings.followCurrentSong}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 followCurrentSong: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.followCurrentSong', {
@@ -225,14 +225,14 @@ export const ControlSettings = memo(() => {
                 <Switch
                     aria-label="Toggle sidebar image enabled"
                     defaultChecked={settings.sidebarImageEnabled}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 sidebarImageEnabled: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.sidebarImageEnabled', {
@@ -493,7 +493,7 @@ export const ControlSettings = memo(() => {
                       control: (
                           <Switch
                               defaultChecked={playerbarSlider?.stretched ?? false}
-                              onChange={(e) =>
+                              onChange={(e) => {
                                   setSettings({
                                       general: {
                                           ...settings,
@@ -502,8 +502,8 @@ export const ControlSettings = memo(() => {
                                               stretched: e.currentTarget.checked,
                                           },
                                       },
-                                  })
-                              }
+                                  });
+                              }}
                           />
                       ),
                       description: t('setting.playerbarWaveformStretch', {
@@ -547,14 +547,14 @@ export const ControlSettings = memo(() => {
             control: (
                 <Switch
                     defaultChecked={settings.microtonalPitchControls}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         setSettings({
                             general: {
                                 ...settings,
                                 microtonalPitchControls: e.currentTarget.checked,
                             },
-                        })
-                    }
+                        });
+                    }}
                 />
             ),
             description: t('setting.microtonalPitchControls', {

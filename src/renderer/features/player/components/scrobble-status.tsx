@@ -84,7 +84,9 @@ export const ScrobbleStatus = () => {
                     fz="xs"
                     gap="sm"
                     justify="center"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                    }}
                     style={{ userSelect: 'none' }}
                     wrap="nowrap"
                 >
@@ -107,7 +109,11 @@ export const ScrobbleStatus = () => {
                     </Text>
                 </Group>
             </HoverCard.Target>
-            <HoverCard.Dropdown onClick={(e) => e.stopPropagation()}>
+            <HoverCard.Dropdown
+                onClick={(e) => {
+                    e.stopPropagation();
+                }}
+            >
                 <Stack gap="md" p="sm">
                     {hookInactive ? (
                         <Text size="sm">{t('form.privateMode.enabled')}</Text>
@@ -132,7 +138,9 @@ export const ScrobbleStatus = () => {
                             <Group gap="xs" grow wrap="nowrap">
                                 <Button
                                     disabled={!snapshot.songId}
-                                    onClick={() => invokeScrobbleResetListenedState()}
+                                    onClick={() => {
+                                        invokeScrobbleResetListenedState();
+                                    }}
                                     size="xs"
                                     variant="outline"
                                 >
@@ -140,7 +148,9 @@ export const ScrobbleStatus = () => {
                                 </Button>
                                 <Button
                                     disabled={!snapshot.songId || snapshot.submitted}
-                                    onClick={() => invokeScrobbleForceSubmit()}
+                                    onClick={() => {
+                                        invokeScrobbleForceSubmit();
+                                    }}
                                     size="xs"
                                     variant="filled"
                                 >

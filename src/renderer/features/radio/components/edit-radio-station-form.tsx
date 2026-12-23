@@ -66,7 +66,9 @@ export const EditRadioStationForm = ({ onCancel, station }: EditRadioStationForm
         }
         const url = URL.createObjectURL(pendingFile);
         setPendingPreviewUrl(url);
-        return () => URL.revokeObjectURL(url);
+        return () => {
+            URL.revokeObjectURL(url);
+        };
     }, [pendingFile]);
 
     const form = useForm<UpdateInternetRadioStationBody>({
@@ -167,13 +169,17 @@ export const EditRadioStationForm = ({ onCancel, station }: EditRadioStationForm
                 <Flex align="flex-start" gap="lg" wrap="wrap">
                     <RadioStationCoverField
                         hadUploadedCover={hadUploadedCover}
-                        onClearPending={() => setPendingFile(null)}
+                        onClearPending={() => {
+                            setPendingFile(null);
+                        }}
                         onFileSelect={(file) => {
                             if (!file) return;
                             setRemoveCustomCover(false);
                             setPendingFile(file);
                         }}
-                        onToggleRemoveCover={() => setRemoveCustomCover((v) => !v)}
+                        onToggleRemoveCover={() => {
+                            setRemoveCustomCover((v) => !v);
+                        }}
                         pendingFile={pendingFile}
                         pendingPreviewUrl={pendingPreviewUrl}
                         removeCustomCover={removeCustomCover}
@@ -276,7 +282,9 @@ function RadioStationCoverField({
             <DragDropZone
                 accept="image/*"
                 mode="file"
-                onFileSelected={(file) => onFileSelect(file)}
+                onFileSelected={(file) => {
+                    onFileSelect(file);
+                }}
                 style={{
                     height: '100%',
                     overflow: 'hidden',

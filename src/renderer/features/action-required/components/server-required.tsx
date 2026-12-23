@@ -111,7 +111,10 @@ function ServerSelector() {
                         }}
                         key={`server-${server.id}`}
                         onClick={() => {
-                            if (!isSessionExpired) return handleSetCurrentServer(server);
+                            if (!isSessionExpired) {
+                                handleSetCurrentServer(server);
+                                return;
+                            }
                             return handleCredentialsModal(server);
                         }}
                         size="lg"

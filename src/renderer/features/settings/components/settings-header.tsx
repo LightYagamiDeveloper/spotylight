@@ -49,7 +49,9 @@ export const SettingsHeader = ({ showUpdateAvailable }: SettingsHeaderProps) => 
                         {showUpdateAvailable && <UpdateAvailableButton />}
                         <SearchInput
                             defaultValue={search}
-                            onChange={(event) => setSearch(event.target.value.toLocaleLowerCase())}
+                            onChange={(event) => {
+                                setSearch(event.target.value.toLocaleLowerCase());
+                            }}
                         />
                         <Button onClick={openResetConfirmModal} variant="default">
                             {t('common.resetToDefault')}

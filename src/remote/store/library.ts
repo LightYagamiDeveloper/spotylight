@@ -74,18 +74,30 @@ interface QueueState {
 
 export const useRemoteLibraryStore = create<LibrarySlice>((set) => ({
     actions: {
-        clearQueueReplaceConfirm: () => set({ queueReplaceConfirm: null }),
-        requestQueueReplaceConfirm: (request) => set({ queueReplaceConfirm: request }),
-        setAlbumsResponse: (requestId, hasMore, items) =>
-            set({ albums: { hasMore, items, requestId } }),
-        setPlaylistsResponse: (requestId, hasMore, items) =>
-            set({ playlists: { hasMore, items, requestId } }),
-        setQueueState: (state) => set({ queue: state }),
-        setRadioResponse: (requestId, hasMore, items) =>
-            set({ radio: { hasMore, items, requestId } }),
-        setRadioStatus: (status) => set({ radioStatus: status }),
-        setTracksResponse: (requestId, hasMore, items) =>
-            set({ tracks: { hasMore, items, requestId } }),
+        clearQueueReplaceConfirm: () => {
+            set({ queueReplaceConfirm: null });
+        },
+        requestQueueReplaceConfirm: (request) => {
+            set({ queueReplaceConfirm: request });
+        },
+        setAlbumsResponse: (requestId, hasMore, items) => {
+            set({ albums: { hasMore, items, requestId } });
+        },
+        setPlaylistsResponse: (requestId, hasMore, items) => {
+            set({ playlists: { hasMore, items, requestId } });
+        },
+        setQueueState: (state) => {
+            set({ queue: state });
+        },
+        setRadioResponse: (requestId, hasMore, items) => {
+            set({ radio: { hasMore, items, requestId } });
+        },
+        setRadioStatus: (status) => {
+            set({ radioStatus: status });
+        },
+        setTracksResponse: (requestId, hasMore, items) => {
+            set({ tracks: { hasMore, items, requestId } });
+        },
     },
     albums: { hasMore: false, items: [], requestId: null },
     playlists: { hasMore: false, items: [], requestId: null },

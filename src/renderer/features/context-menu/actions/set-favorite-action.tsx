@@ -53,7 +53,9 @@ export const SetFavoriteAction = ({ ids, itemType }: SetFavoriteActionProps) => 
             <ContextMenu.SubmenuTarget>
                 <ContextMenu.Item
                     leftIcon="favorite"
-                    onSelect={(e) => e.preventDefault()}
+                    onSelect={(e) => {
+                        e.preventDefault();
+                    }}
                     rightIcon="arrowRightS"
                 >
                     {t('common.favorite')}

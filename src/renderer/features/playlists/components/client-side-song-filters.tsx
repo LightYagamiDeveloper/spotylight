@@ -60,7 +60,9 @@ const BooleanSegmentFilter = ({
         </Text>
         <SegmentedControl
             data={segmentData}
-            onChange={(v) => onChange(segmentValueToBoolean(v))}
+            onChange={(v) => {
+                onChange(segmentValueToBoolean(v));
+            }}
             size="sm"
             value={booleanToSegmentValue(value)}
             w="100%"
@@ -141,7 +143,9 @@ const YearRangeFilter = ({
             label={fromYearLabel}
             max={5000}
             min={0}
-            onChange={(e) => onMinYear(e)}
+            onChange={(e) => {
+                onMinYear(e);
+            }}
             style={{ flex: 1 }}
             value={minYear != null ? minYear : ''}
         />
@@ -150,7 +154,9 @@ const YearRangeFilter = ({
             label={toYearLabel}
             max={5000}
             min={0}
-            onChange={(e) => onMaxYear(e)}
+            onChange={(e) => {
+                onMaxYear(e);
+            }}
             style={{ flex: 1 }}
             value={maxYear != null ? maxYear : ''}
         />
@@ -193,7 +199,9 @@ const MultiSelectFilterLabel = ({
                         { label: matchAndLabel, value: 'and' },
                         { label: matchOrLabel, value: 'or' },
                     ]}
-                    onChange={(value) => onAndOrChange(value === 'or' ? 'or' : 'and')}
+                    onChange={(value) => {
+                        onAndOrChange(value === 'or' ? 'or' : 'and');
+                    }}
                     size="xs"
                     value={andOrValue}
                 />

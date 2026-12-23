@@ -59,9 +59,12 @@ export const MpvSettings = memo(() => {
 
     useEffect(() => {
         const getMpvPath = async () => {
-            if (!localSettings) return setMpvPath('');
+            if (!localSettings) {
+                setMpvPath('');
+                return;
+            }
             const mpvPath = (await localSettings.get('mpv_path')) as string | undefined;
-            return setMpvPath(mpvPath || '');
+            setMpvPath(mpvPath || '');
         };
 
         getMpvPath();
@@ -198,7 +201,9 @@ export const MpvSettings = memo(() => {
                         },
                     ]}
                     defaultValue={settings.mpvProperties.gaplessAudio}
-                    onChange={(e) => handleSetMpvProperty('gaplessAudio', e)}
+                    onChange={(e) => {
+                        handleSetMpvProperty('gaplessAudio', e);
+                    }}
                 />
             ),
             description: t('setting.gaplessAudio', {
@@ -233,12 +238,12 @@ export const MpvSettings = memo(() => {
             control: (
                 <Switch
                     defaultChecked={settings.mpvProperties.audioExclusiveMode === 'yes'}
-                    onChange={(e) =>
+                    onChange={(e) => {
                         handleSetMpvProperty(
                             'audioExclusiveMode',
                             e.currentTarget.checked ? 'yes' : 'no',
-                        )
-                    }
+                        );
+                    }}
                 />
             ),
 
@@ -275,7 +280,9 @@ export const MpvSettings = memo(() => {
                         },
                     ]}
                     defaultValue={settings.mpvProperties.replayGainMode}
-                    onChange={(e) => handleSetMpvProperty('replayGainMode', e)}
+                    onChange={(e) => {
+                        handleSetMpvProperty('replayGainMode', e);
+                    }}
                 />
             ),
             description: t('setting.replayGainMode', {
@@ -290,7 +297,9 @@ export const MpvSettings = memo(() => {
             control: (
                 <NumberInput
                     defaultValue={settings.mpvProperties.replayGainPreampDB}
-                    onChange={(e) => handleSetMpvProperty('replayGainPreampDB', Number(e) || 0)}
+                    onChange={(e) => {
+                        handleSetMpvProperty('replayGainPreampDB', Number(e) || 0);
+                    }}
                     width={75}
                 />
             ),
@@ -305,9 +314,9 @@ export const MpvSettings = memo(() => {
             control: (
                 <Switch
                     defaultChecked={settings.mpvProperties.replayGainClip}
-                    onChange={(e) =>
-                        handleSetMpvProperty('replayGainClip', e.currentTarget.checked)
-                    }
+                    onChange={(e) => {
+                        handleSetMpvProperty('replayGainClip', e.currentTarget.checked);
+                    }}
                 />
             ),
             description: t('setting.replayGainClipping', {
@@ -321,9 +330,9 @@ export const MpvSettings = memo(() => {
             control: (
                 <NumberInput
                     defaultValue={settings.mpvProperties.replayGainFallbackDB}
-                    onBlur={(e) =>
-                        handleSetMpvProperty('replayGainFallbackDB', Number(e.currentTarget.value))
-                    }
+                    onBlur={(e) => {
+                        handleSetMpvProperty('replayGainFallbackDB', Number(e.currentTarget.value));
+                    }}
                     width={75}
                 />
             ),

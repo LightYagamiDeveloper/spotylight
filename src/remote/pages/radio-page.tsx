@@ -22,7 +22,9 @@ export const RadioPage = () => {
     });
 
     const handlePlay = useCallback(
-        (station: RemoteRadioItem) => send({ event: 'play-radio', id: station.id }),
+        (station: RemoteRadioItem) => {
+            send({ event: 'play-radio', id: station.id });
+        },
         [send],
     );
 
@@ -35,7 +37,9 @@ export const RadioPage = () => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ flexShrink: 0, padding: 'var(--theme-spacing-md)' }}>
                 <TextInput
-                    onChange={(e) => setSearchTerm(e.currentTarget.value)}
+                    onChange={(e) => {
+                        setSearchTerm(e.currentTarget.value);
+                    }}
                     placeholder="Search radio stations…"
                     value={searchTerm}
                 />

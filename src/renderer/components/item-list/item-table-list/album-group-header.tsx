@@ -146,7 +146,9 @@ export const AlbumGroupHeader = ({
         const resizeObserver = new ResizeObserver(measure);
         resizeObserver.observe(infoEl);
 
-        return () => resizeObserver.disconnect();
+        return () => {
+            resizeObserver.disconnect();
+        };
     }, [
         albumImageSize,
         groupKey,
@@ -163,8 +165,12 @@ export const AlbumGroupHeader = ({
         <div className={clsx(styles.container, isVerticalLayout && styles.vertical)}>
             <div
                 className={styles.imageContainer}
-                onMouseEnter={() => setIsImageHovered(true)}
-                onMouseLeave={() => setIsImageHovered(false)}
+                onMouseEnter={() => {
+                    setIsImageHovered(true);
+                }}
+                onMouseLeave={() => {
+                    setIsImageHovered(false);
+                }}
                 style={imageContainerStyle}
             >
                 <ItemImage

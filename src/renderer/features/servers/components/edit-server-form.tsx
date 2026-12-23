@@ -89,9 +89,10 @@ export const EditServerForm = ({ isUpdate, onCancel, password, server }: EditSer
                 // Use existing server credentials
                 const existingServer = getServerById(server.id);
                 if (!existingServer) {
-                    return toast.error({
+                    toast.error({
                         message: t('error.invalidServer'),
                     });
+                    return;
                 }
 
                 serverItem = {
@@ -106,9 +107,10 @@ export const EditServerForm = ({ isUpdate, onCancel, password, server }: EditSer
                 const authFunction = api.controller.authenticate;
 
                 if (!authFunction) {
-                    return toast.error({
+                    toast.error({
                         message: t('error.invalidServer'),
                     });
+                    return;
                 }
 
                 data = await authFunction(
@@ -122,9 +124,10 @@ export const EditServerForm = ({ isUpdate, onCancel, password, server }: EditSer
                 );
 
                 if (!data) {
-                    return toast.error({
+                    toast.error({
                         message: t('error.authenticationFailed'),
                     });
+                    return;
                 }
 
                 serverItem = {
@@ -209,11 +212,12 @@ export const EditServerForm = ({ isUpdate, onCancel, password, server }: EditSer
             queryClient.removeQueries();
         } catch (err: any) {
             setIsLoading(false);
-            return toast.error({ message: err?.message });
+            toast.error({ message: err?.message });
+            return;
         }
 
         if (isUpdate) closeAllModals();
-        return setIsLoading(false);
+        setIsLoading(false);
     });
 
     return (

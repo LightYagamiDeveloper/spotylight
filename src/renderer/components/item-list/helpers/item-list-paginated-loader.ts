@@ -162,7 +162,7 @@ export const useItemListPaginatedLoader = ({
         };
 
         const handleFavorite = (payload: UserFavoriteEventPayload) => {
-            if (!data || !data.items) {
+            if (!data?.items) {
                 return;
             }
 
@@ -189,7 +189,7 @@ export const useItemListPaginatedLoader = ({
         };
 
         const handleRating = (payload: UserRatingEventPayload) => {
-            if (!data || !data.items) {
+            if (!data?.items) {
                 return;
             }
 

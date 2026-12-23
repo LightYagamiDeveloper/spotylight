@@ -85,7 +85,9 @@ export const setSearchParam = (
 
     if (Array.isArray(value)) {
         newParams.delete(key);
-        value.forEach((v) => newParams.append(key, String(v)));
+        value.forEach((v) => {
+            newParams.append(key, String(v));
+        });
         return newParams;
     }
 
@@ -148,7 +150,9 @@ export const setMultipleSearchParams = (
         } else {
             if (Array.isArray(value)) {
                 newParams.delete(key);
-                value.forEach((v) => newParams.append(key, String(v)));
+                value.forEach((v) => {
+                    newParams.append(key, String(v));
+                });
             } else if (typeof value === 'boolean') {
                 newParams.set(key, String(value));
             } else if (typeof value === 'number') {
@@ -198,7 +202,9 @@ export const getFilterQueryStringFromSearchParams = (
             if (value === undefined || value === null) continue;
             if (Array.isArray(value)) {
                 params.delete(key);
-                value.forEach((v) => params.append(key, String(v)));
+                value.forEach((v) => {
+                    params.append(key, String(v));
+                });
             } else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
                 params.set(key, JSON.stringify(value));
             } else {

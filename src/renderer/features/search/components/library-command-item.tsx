@@ -148,8 +148,12 @@ export const LibraryCommandItem = ({
         <Flex
             gap="xl"
             justify="space-between"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+            onMouseEnter={() => {
+                setIsHovered(true);
+            }}
+            onMouseLeave={() => {
+                setIsHovered(false);
+            }}
             style={{ height: '40px', width: '100%' }}
         >
             <div className={styles.itemGrid} style={{ '--item-height': '40px' } as CSSProperties}>

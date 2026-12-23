@@ -104,7 +104,9 @@ function fetchXml(url: string): Promise<string> {
         const req = http.get(url, (res) => {
             let data = '';
             res.on('data', (chunk) => (data += chunk));
-            res.on('end', () => resolve(data));
+            res.on('end', () => {
+                resolve(data);
+            });
         });
         req.on('error', reject);
         req.setTimeout(3000, () => req.destroy(new Error('timeout')));

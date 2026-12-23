@@ -228,9 +228,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
                         },
                         { label: t('common.right'), value: 'right' },
                     ]}
-                    onChange={(value) =>
-                        updateLyricsSetting({ alignment: value as 'center' | 'left' | 'right' })
-                    }
+                    onChange={(value) => {
+                        updateLyricsSetting({ alignment: value as 'center' | 'left' | 'right' });
+                    }}
                     value={lyricsSettings.alignment}
                     w="100%"
                 />
@@ -244,7 +244,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ follow: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ follow: value });
+                    }}
                     value={lyricsSettings.follow}
                 />
             ),
@@ -360,7 +362,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ showMatch: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ showMatch: value });
+                    }}
                     value={lyricsSettings.showMatch}
                 />
             ),
@@ -373,7 +377,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ showProvider: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ showProvider: value });
+                    }}
                     value={lyricsSettings.showProvider}
                 />
             ),
@@ -408,7 +414,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ preferLocalLyrics: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ preferLocalLyrics: value });
+                    }}
                     value={lyricsSettings.preferLocalLyrics}
                 />
             ),
@@ -422,7 +430,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ fetch: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ fetch: value });
+                    }}
                     value={lyricsSettings.fetch}
                 />
             ),
@@ -457,7 +467,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ enableFurigana: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ enableFurigana: value });
+                    }}
                     value={lyricsSettings.enableFurigana ?? false}
                 />
             ),
@@ -470,7 +482,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ enableRomaji: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ enableRomaji: value });
+                    }}
                     value={lyricsSettings.enableRomaji ?? false}
                 />
             ),
@@ -503,7 +517,9 @@ export const LyricsSettingsForm = ({ settingsKey }: LyricsSettingsFormProps) => 
         {
             component: (
                 <ListConfigBooleanControl
-                    onChange={(value) => updateLyricsSetting({ enableAutoTranslation: value })}
+                    onChange={(value) => {
+                        updateLyricsSetting({ enableAutoTranslation: value });
+                    }}
                     value={lyricsSettings.enableAutoTranslation}
                 />
             ),

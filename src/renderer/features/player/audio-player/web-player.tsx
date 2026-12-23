@@ -425,7 +425,9 @@ export function WebPlayer() {
             }
         }, 500);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, [status, num, setTimestamp, transitionType]);
 
     useEffect(() => {
@@ -688,7 +690,8 @@ function crossfadeHandler(args: {
 
             nextPlayer.setVolume(0);
             nextPlayer.ref?.getInternalPlayer().play();
-            return setIsTransitioning(player);
+            setIsTransitioning(player);
+            return;
         }
 
         return;
@@ -796,7 +799,8 @@ function gaplessHandler(args: {
 
     if (!isTransitioning) {
         if (currentTime > duration - 2) {
-            return setIsTransitioning(true);
+            setIsTransitioning(true);
+            return;
         }
 
         return null;

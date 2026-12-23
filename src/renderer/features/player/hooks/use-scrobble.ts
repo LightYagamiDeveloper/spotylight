@@ -861,7 +861,9 @@ export const useScrobble = () => {
             },
         });
 
-        return () => registerScrobbleManualHandlers(null);
+        return () => {
+            registerScrobbleManualHandlers(null);
+        };
     }, [
         flushScrobbleDebug,
         isPrivateModeEnabled,

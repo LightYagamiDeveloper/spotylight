@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SettingsSection } from '/@/renderer/features/settings/components/settings-section';
 import { useRemoteSettings, useSettingsStoreActions } from '/@/renderer/store';
+import { timingSafeEqual } from '/@/renderer/utils/timing-safe-equal';
 import { NumberInput } from '/@/shared/components/number-input/number-input';
 import { Switch } from '/@/shared/components/switch/switch';
 import { TextInput } from '/@/shared/components/text-input/text-input';
@@ -128,7 +129,7 @@ export const RemoteSettings = memo(() => {
                     defaultValue={settings.password}
                     onBlur={(e) => {
                         const password = e.currentTarget.value;
-                        if (password === settings.password) return;
+                        if (timingSafeEqual(password, settings.password)) return;
                         remote!.updatePassword(password);
                         setSettings({
                             remote: {

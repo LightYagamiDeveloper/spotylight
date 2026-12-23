@@ -26,7 +26,9 @@ export const ShuffleItemsAction = ({ items }: ShuffleItemsActionProps) => {
             <ContextMenu.SubmenuTarget>
                 <ContextMenu.Item
                     leftIcon="mediaShuffle"
-                    onSelect={(e) => e.preventDefault()}
+                    onSelect={(e) => {
+                        e.preventDefault();
+                    }}
                     rightIcon="arrowRightS"
                 >
                     {t('action.shuffle')}

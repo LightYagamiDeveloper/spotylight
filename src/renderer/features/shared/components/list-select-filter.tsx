@@ -46,7 +46,9 @@ export const ListSelectFilter = ({ data, filterKey, listKey }: ListSelectFilterP
     return (
         <Select
             data={selectData}
-            onChange={(value) => handleSetValue(value ?? '')}
+            onChange={(value) => {
+                handleSetValue(value ?? '');
+            }}
             value={value ?? ''}
         />
     );
@@ -65,7 +67,9 @@ export const ListSelectFilter = ({ data, filterKey, listKey }: ListSelectFilterP
                         <DropdownMenu.Item
                             isSelected={value === optionValue}
                             key={`${filterKey}-${optionValue}`}
-                            onClick={() => handleSetValue(optionValue)}
+                            onClick={() => {
+                                handleSetValue(optionValue);
+                            }}
                             value={optionValue}
                         >
                             {optionLabel}

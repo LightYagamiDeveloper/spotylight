@@ -23,7 +23,7 @@ import {
 import { logger } from '/@/renderer/utils/logger';
 import { PlayerStatus } from '/@/shared/types/types';
 
-export interface MpvPlayerEngineHandle extends AudioPlayer {}
+export type MpvPlayerEngineHandle = AudioPlayer;
 
 interface MpvPlayerEngineProps {
     isMuted: boolean;

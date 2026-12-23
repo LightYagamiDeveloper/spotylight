@@ -12,7 +12,7 @@ import { useGeneralSettings } from '/@/renderer/store';
 import { LibraryItem, SongListQuery, SongListSort, SortOrder } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface SongListInfiniteGridProps extends ItemListGridComponentProps<SongListQuery> {}
+type SongListInfiniteGridProps = ItemListGridComponentProps<SongListQuery>;
 
 export const SongListInfiniteGrid = ({
     gap = 'md',

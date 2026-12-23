@@ -485,7 +485,9 @@ export const EqSettings = memo(() => {
             control: (
                 <Switch
                     defaultChecked={settings.equalizer.enabled}
-                    onChange={(e) => handleEqToggle(e.currentTarget.checked)}
+                    onChange={(e) => {
+                        handleEqToggle(e.currentTarget.checked);
+                    }}
                 />
             ),
             description:
@@ -537,7 +539,9 @@ export const EqSettings = memo(() => {
                       control: (
                           <Group gap="xs">
                               <TextInput
-                                  onChange={(e) => setSaveEqName(e.currentTarget.value)}
+                                  onChange={(e) => {
+                                      setSaveEqName(e.currentTarget.value);
+                                  }}
                                   onKeyDown={(e) => {
                                       if (e.key === 'Enter') handleSaveEqPreset();
                                   }}
@@ -621,7 +625,9 @@ export const EqSettings = memo(() => {
                                       gain={band.gain}
                                       key={band.freq}
                                       label={BAND_LABELS[i] ?? String(band.freq)}
-                                      onChangeEnd={(v) => handleBandChangeEnd(i, v)}
+                                      onChangeEnd={(v) => {
+                                          handleBandChangeEnd(i, v);
+                                      }}
                                   />
                               ))}
                           </Group>
@@ -705,7 +711,9 @@ export const EqSettings = memo(() => {
             control: (
                 <Switch
                     defaultChecked={settings.compressor.enabled}
-                    onChange={(e) => handleCompToggle(e.currentTarget.checked)}
+                    onChange={(e) => {
+                        handleCompToggle(e.currentTarget.checked);
+                    }}
                 />
             ),
             description:
@@ -757,7 +765,9 @@ export const EqSettings = memo(() => {
                       control: (
                           <Group gap="xs">
                               <TextInput
-                                  onChange={(e) => setSaveCompName(e.currentTarget.value)}
+                                  onChange={(e) => {
+                                      setSaveCompName(e.currentTarget.value);
+                                  }}
                                   onKeyDown={(e) => {
                                       if (e.key === 'Enter') handleSaveCompPreset();
                                   }}
@@ -792,7 +802,9 @@ export const EqSettings = memo(() => {
                                           },
                                       });
                                   }}
-                                  onChangeEnd={(v) => handleCompChangeEnd(key, v)}
+                                  onChangeEnd={(v) => {
+                                      handleCompChangeEnd(key, v);
+                                  }}
                                   step={step}
                                   value={settings.compressor[key] as number}
                                   w={200}

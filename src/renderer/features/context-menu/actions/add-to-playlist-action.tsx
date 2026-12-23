@@ -350,9 +350,15 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
         <TextInput
             autoFocus
             leftSection={<Icon icon="search" />}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={(e) => e.stopPropagation()}
-            onPointerDown={(e) => e.stopPropagation()}
+            onChange={(e) => {
+                setSearchTerm(e.target.value);
+            }}
+            onKeyDown={(e) => {
+                e.stopPropagation();
+            }}
+            onPointerDown={(e) => {
+                e.stopPropagation();
+            }}
             pb="xs"
             placeholder={t('common.search')}
             rightSection={
@@ -367,7 +373,9 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
                             setSkipDuplicates(e.target.checked);
                             e.stopPropagation();
                         }}
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                        }}
                         size="sm"
                     />
                 </Tooltip>

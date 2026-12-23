@@ -133,7 +133,9 @@ export const DraggableItems = <K extends string, T extends SortableItem<K>>({
                             </Button>
                         )}
                         <Button
-                            onClick={() => setOpen(!open)}
+                            onClick={() => {
+                                setOpen(!open);
+                            }}
                             size="compact-md"
                             variant={open ? 'subtle' : 'filled'}
                         >

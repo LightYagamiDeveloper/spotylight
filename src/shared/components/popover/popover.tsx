@@ -7,8 +7,8 @@ import { Popover as MantinePopover } from '@mantine/core';
 
 import styles from './popover.module.css';
 
-export interface PopoverDropdownProps extends MantinePopoverDropdownProps {}
-export interface PopoverProps extends MantinePopoverProps {}
+export type PopoverDropdownProps = MantinePopoverDropdownProps;
+export type PopoverProps = MantinePopoverProps;
 
 const getTransition = (position?: string) => {
     if (position?.includes('top')) {

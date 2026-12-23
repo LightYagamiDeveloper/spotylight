@@ -308,7 +308,9 @@ export const SubsonicAlbumFilters = ({
                     label={t('filter.fromYear')}
                     max={5000}
                     min={0}
-                    onChange={(e) => debouncedHandleMinYearFilter(e)}
+                    onChange={(e) => {
+                        debouncedHandleMinYearFilter(e);
+                    }}
                     value={query.minYear ?? undefined}
                 />
                 <NumberInput
@@ -317,7 +319,9 @@ export const SubsonicAlbumFilters = ({
                     label={t('filter.toYear')}
                     max={5000}
                     min={0}
-                    onChange={(e) => debouncedHandleMaxYearFilter(e)}
+                    onChange={(e) => {
+                        debouncedHandleMaxYearFilter(e);
+                    }}
                     value={query.maxYear ?? undefined}
                 />
             </Group>

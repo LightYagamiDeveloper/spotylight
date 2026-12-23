@@ -153,7 +153,9 @@ export const WaveSurferPlayerEngine = (props: WaveSurferPlayerEngineProps) => {
 
         const interval = setInterval(updateProgress, isTransitioning ? 10 : 250);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, [wavesurfer1, src1, isTransitioning, onProgressPlayer1]);
 
     // Handle progress updates for player2
@@ -174,7 +176,9 @@ export const WaveSurferPlayerEngine = (props: WaveSurferPlayerEngineProps) => {
 
         const interval = setInterval(updateProgress, isTransitioning ? 10 : 250);
 
-        return () => clearInterval(interval);
+        return () => {
+            clearInterval(interval);
+        };
     }, [wavesurfer2, src2, isTransitioning, onProgressPlayer2]);
 
     // Handle ended events
@@ -231,13 +235,17 @@ export const WaveSurferPlayerEngine = (props: WaveSurferPlayerEngineProps) => {
             player1() {
                 return {
                     ref: wavesurfer1 || null,
-                    setVolume: (volume: number) => setInternalVolume1(volume / 100 || 0),
+                    setVolume: (volume: number) => {
+                        setInternalVolume1(volume / 100 || 0);
+                    },
                 };
             },
             player2() {
                 return {
                     ref: wavesurfer2 || null,
-                    setVolume: (volume: number) => setInternalVolume2(volume / 100 || 0),
+                    setVolume: (volume: number) => {
+                        setInternalVolume2(volume / 100 || 0);
+                    },
                 };
             },
             seekTo(seekTo: number) {

@@ -102,7 +102,12 @@ export const LyricsExportForm = ({ lyrics, offsetMs, synced }: LyricsExportFormP
             <Code block>{displayedLyrics}</Code>
             <Divider />
             <Group justify="flex-end">
-                <Button onClick={() => closeAllModals()} variant="default">
+                <Button
+                    onClick={() => {
+                        closeAllModals();
+                    }}
+                    variant="default"
+                >
                     {t('common.close')}
                 </Button>
                 <Button onClick={exportLyrics} variant="filled">

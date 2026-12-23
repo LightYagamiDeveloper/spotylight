@@ -386,8 +386,8 @@ const VisualizerInner = () => {
                     presetList.length > 1
                         ? presetList.filter((name) => name !== currentPresetName)
                         : presetList;
-                const randomIndex = Math.floor(Math.random() * availablePresets.length);
-                nextPresetName = availablePresets[randomIndex];
+                const randomValue = crypto.getRandomValues(new Uint32Array(1))[0];
+                nextPresetName = availablePresets[randomValue % availablePresets.length];
             } else {
                 // Cycle to next preset in order
                 const currentIndex = currentPresetName ? presetList.indexOf(currentPresetName) : -1;

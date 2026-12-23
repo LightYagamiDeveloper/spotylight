@@ -38,29 +38,55 @@ export const SetRatingAction = ({ ids, itemType }: SetRatingActionProps) => {
             <ContextMenu.SubmenuTarget>
                 <ContextMenu.Item
                     leftIcon="star"
-                    onSelect={(e) => e.preventDefault()}
+                    onSelect={(e) => {
+                        e.preventDefault();
+                    }}
                     rightIcon="arrowRightS"
                 >
                     {t('action.setRating')}
                 </ContextMenu.Item>
             </ContextMenu.SubmenuTarget>
             <ContextMenu.SubmenuContent>
-                <ContextMenu.Item onSelect={() => onRating(0)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(0);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={0} />
                 </ContextMenu.Item>
-                <ContextMenu.Item onSelect={() => onRating(1)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(1);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={1} />
                 </ContextMenu.Item>
-                <ContextMenu.Item onSelect={() => onRating(2)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(2);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={2} />
                 </ContextMenu.Item>
-                <ContextMenu.Item onSelect={() => onRating(3)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(3);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={3} />
                 </ContextMenu.Item>
-                <ContextMenu.Item onSelect={() => onRating(4)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(4);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={4} />
                 </ContextMenu.Item>
-                <ContextMenu.Item onSelect={() => onRating(5)}>
+                <ContextMenu.Item
+                    onSelect={() => {
+                        onRating(5);
+                    }}
+                >
                     <Rating preventDefault={false} readOnly stopPropagation={false} value={5} />
                 </ContextMenu.Item>
             </ContextMenu.SubmenuContent>

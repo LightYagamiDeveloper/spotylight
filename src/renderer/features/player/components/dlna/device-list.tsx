@@ -71,7 +71,9 @@ const DeviceListItem = ({
             disabled={disabled}
             fullWidth
             justify="space-between"
-            onClick={() => onSelect(device)}
+            onClick={() => {
+                onSelect(device);
+            }}
             variant={disabled ? 'filled' : 'subtle'}
         >
             {device.name}

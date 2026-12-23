@@ -2,7 +2,7 @@ import { Table as MantineTable, TableProps as MantineTableProps } from '@mantine
 
 import styles from './table.module.css';
 
-export interface TableProps extends MantineTableProps {}
+export type TableProps = MantineTableProps;
 
 export const Table = ({ classNames, ...props }: TableProps) => {
     return (

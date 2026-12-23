@@ -51,8 +51,10 @@ jobs:
             - name: Set date-based alpha version
               id: version
               shell: pwsh
+              env:
+                  INPUT_VERSION: ${{ github.event.inputs.version }}
               run: |
-                  $inputVersion = "${{ github.event.inputs.version }}"
+                  $inputVersion = "$env:INPUT_VERSION"
                   Write-Host "Input version: $inputVersion"
 
                   if ($inputVersion -eq "" -or $inputVersion -eq "null") {
@@ -133,8 +135,10 @@ jobs:
 
             - name: Set version from prepare job
               shell: pwsh
+              env:
+                  VERSION: ${{ needs.prepare.outputs.version }}
               run: |
-                  $version = "${{ needs.prepare.outputs.version }}"
+                  $version = "$env:VERSION"
                   Write-Host "Setting version: $version"
                   $packageJson = Get-Content package.json | ConvertFrom-Json
                   $packageJson.version = $version

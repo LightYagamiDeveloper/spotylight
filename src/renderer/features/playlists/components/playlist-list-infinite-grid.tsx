@@ -16,7 +16,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface PlaylistListInfiniteGridProps extends ItemListGridComponentProps<PlaylistListQuery> {}
+type PlaylistListInfiniteGridProps = ItemListGridComponentProps<PlaylistListQuery>;
 
 export const PlaylistListInfiniteGrid = ({
     gap = 'md',

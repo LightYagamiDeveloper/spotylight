@@ -57,7 +57,9 @@ export const RemoteContainer = () => {
             <button
                 aria-label="Show full artwork"
                 disabled={!artworkSrc}
-                onClick={() => setIsArtworkOpen(true)}
+                onClick={() => {
+                    setIsArtworkOpen(true);
+                }}
                 style={{
                     background: 'transparent',
                     border: 'none',
@@ -233,7 +235,9 @@ export const RemoteContainer = () => {
                         fill: 'default',
                         size: 'lg',
                     }}
-                    onClick={() => send({ event: 'previous' })}
+                    onClick={() => {
+                        send({ event: 'previous' });
+                    }}
                     tooltip={{
                         label: 'Previous track',
                     }}
@@ -267,7 +271,9 @@ export const RemoteContainer = () => {
                         fill: 'default',
                         size: 'lg',
                     }}
-                    onClick={() => send({ event: 'next' })}
+                    onClick={() => {
+                        send({ event: 'next' });
+                    }}
                     tooltip={{
                         label: 'Next track',
                     }}
@@ -283,7 +289,9 @@ export const RemoteContainer = () => {
                         fill: shuffle ? 'primary' : 'default',
                         size: 'lg',
                     }}
-                    onClick={() => send({ event: 'shuffle' })}
+                    onClick={() => {
+                        send({ event: 'shuffle' });
+                    }}
                     tooltip={{
                         label: shuffle ? 'Shuffle tracks' : 'Shuffle disabled',
                     }}
@@ -304,7 +312,9 @@ export const RemoteContainer = () => {
                                 : 'default',
                         size: 'lg',
                     }}
-                    onClick={() => send({ event: 'repeat' })}
+                    onClick={() => {
+                        send({ event: 'repeat' });
+                    }}
                     tooltip={{
                         label: `Repeat ${
                             repeat === PlayerRepeat.ONE
@@ -323,7 +333,9 @@ export const RemoteContainer = () => {
                         label={(value) => formatDuration(value * 1e3)}
                         leftLabel={formatDuration(position * 1e3)}
                         max={song.duration / 1e3}
-                        onChangeEnd={(e) => send({ event: 'position', position: e })}
+                        onChangeEnd={(e) => {
+                            send({ event: 'position', position: e });
+                        }}
                         rightLabel={formatDuration(song.duration)}
                         value={position}
                     />
@@ -355,7 +367,9 @@ export const RemoteContainer = () => {
                         </button>
                     }
                     max={100}
-                    onChangeEnd={(e) => send({ event: 'volume', volume: e })}
+                    onChangeEnd={(e) => {
+                        send({ event: 'volume', volume: e });
+                    }}
                     rightLabel={
                         <Text fw={600} size="xs">
                             {volume ?? 0}
@@ -367,7 +381,9 @@ export const RemoteContainer = () => {
             <ArtworkFullscreen
                 album={radioStatus.isActive ? null : song?.album}
                 artist={radioStatus.isActive ? null : song?.artistName}
-                onClose={() => setIsArtworkOpen(false)}
+                onClose={() => {
+                    setIsArtworkOpen(false);
+                }}
                 opened={isArtworkOpen}
                 src={artworkSrc}
                 title={radioStatus.isActive ? radioStatus.stationName : (song?.name ?? null)}

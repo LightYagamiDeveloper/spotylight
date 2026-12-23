@@ -329,7 +329,9 @@ const reloadThemes = async () => {
 const scheduleReload = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
-        reloadThemes().catch((error) => log.error('Failed to reload custom themes', error));
+        reloadThemes().catch((error) => {
+            log.error('Failed to reload custom themes', error);
+        });
     }, RELOAD_DEBOUNCE_MS);
 };
 
@@ -384,7 +386,9 @@ app.whenReady()
         await startWatcher();
         await reloadThemes();
     })
-    .catch((error) => log.error('Failed to initialize custom themes', error));
+    .catch((error) => {
+        log.error('Failed to initialize custom themes', error);
+    });
 
 app.on('before-quit', () => {
     if (watcher) {

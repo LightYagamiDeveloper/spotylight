@@ -51,8 +51,12 @@ export const App = () => {
         if (!isElectron()) return;
 
         initCustomThemes()
-            .catch((error) => console.error('Failed to load custom themes', error))
-            .finally(() => setCustomThemesReady(true));
+            .catch((error) => {
+                console.error('Failed to load custom themes', error);
+            })
+            .finally(() => {
+                setCustomThemesReady(true);
+            });
     }, []);
 
     if (!customThemesReady) {

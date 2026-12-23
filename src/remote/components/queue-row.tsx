@@ -45,8 +45,12 @@ export const QueueRow = ({
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const longPress = useLongPress({
-        onClick: () => onJump(item.uniqueId),
-        onLongPress: () => onLongPress(item),
+        onClick: () => {
+            onJump(item.uniqueId);
+        },
+        onLongPress: () => {
+            onLongPress(item);
+        },
     });
 
     // react-window recycles the row *component instance* per index slot, not
@@ -100,7 +104,9 @@ export const QueueRow = ({
                 drag="y"
                 dragControls={dragControls}
                 dragListener={false}
-                onDrag={(_, info) => dragReorder.updateDrag(info)}
+                onDrag={(_, info) => {
+                    dragReorder.updateDrag(info);
+                }}
                 onDragEnd={handleReorderDragEnd}
                 style={{ y }}
             >

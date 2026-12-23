@@ -35,7 +35,9 @@ export const AddToPlaylistSheet = ({
         <Stack gap={4} px={8}>
             <TextInput
                 autoFocus
-                onChange={(e) => setSearchTerm(e.currentTarget.value)}
+                onChange={(e) => {
+                    setSearchTerm(e.currentTarget.value);
+                }}
                 placeholder="Search playlists…"
                 value={searchTerm}
             />
@@ -50,7 +52,9 @@ export const AddToPlaylistSheet = ({
                     key={playlist.id}
                     leftIcon="playlist"
                     loading={pendingPlaylistId === playlist.id}
-                    onClick={() => onSelect(playlist.id, playlist.name)}
+                    onClick={() => {
+                        onSelect(playlist.id, playlist.name);
+                    }}
                 >
                     {playlist.name}
                 </ActionSheet.Item>

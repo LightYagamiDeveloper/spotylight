@@ -168,7 +168,12 @@ export const TagEditorSettings = () => {
                     py="md"
                     value={input}
                 />
-                <ActionIcon onClick={() => addField(input)} variant="filled">
+                <ActionIcon
+                    onClick={() => {
+                        addField(input);
+                    }}
+                    variant="filled"
+                >
                     <RiAddLine size={16} />
                 </ActionIcon>
             </Group>
@@ -188,22 +193,26 @@ export const TagEditorSettings = () => {
                                         <Text>{tagName}</Text>
                                         <Group
                                             gap="xs"
-                                            onClick={(event) => event.stopPropagation()}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                            }}
                                             wrap="nowrap"
                                         >
                                             <SegmentedControl
                                                 data={multiValueToggleData}
-                                                onChange={(value) =>
+                                                onChange={(value) => {
                                                     updateTagConfig(key, {
                                                         multiValue: value === 'multi',
-                                                    })
-                                                }
+                                                    });
+                                                }}
                                                 size="xs"
                                                 value={config.multiValue ? 'multi' : 'single'}
                                             />
                                             <ActionIcon
                                                 aria-label={t('common.remove', 'Remove')}
-                                                onClick={() => removeField(key)}
+                                                onClick={() => {
+                                                    removeField(key);
+                                                }}
                                                 variant="subtle"
                                             >
                                                 <RiCloseLine size={16} />
@@ -228,9 +237,9 @@ export const TagEditorSettings = () => {
                                         />
                                         <TagsInput
                                             aria-label={`${t('page.itemDetail.customValues', 'Custom values')} - ${tagName}`}
-                                            onChange={(values) =>
-                                                updateTagConfig(key, { customValues: values })
-                                            }
+                                            onChange={(values) => {
+                                                updateTagConfig(key, { customValues: values });
+                                            }}
                                             placeholder={t(
                                                 'page.itemDetail.addCustomValue',
                                                 'Add custom value…',

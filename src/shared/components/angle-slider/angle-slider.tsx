@@ -4,7 +4,7 @@ import {
 } from '@mantine/core';
 import { forwardRef } from 'react';
 
-export interface AngleSliderProps extends MantineAngleSliderProps {}
+export type AngleSliderProps = MantineAngleSliderProps;
 
 export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>((props, ref) => {
     return <MantineAngleSlider {...props} ref={ref} />;

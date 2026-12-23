@@ -134,7 +134,9 @@ const useSleepTimer = () => {
             }
         }, 1000);
 
-        return () => window.clearInterval(interval);
+        return () => {
+            window.clearInterval(interval);
+        };
     }, [active, cancelTimer, mode, setRemaining, status]);
 
     usePlayerEvents(
@@ -271,7 +273,14 @@ export const SleepTimerButton = () => {
                     variant="subtle"
                 />
             </Popover.Target>
-            <Popover.Dropdown maw={480} miw={320} onClick={(e) => e.stopPropagation()} p="sm">
+            <Popover.Dropdown
+                maw={480}
+                miw={320}
+                onClick={(e) => {
+                    e.stopPropagation();
+                }}
+                p="sm"
+            >
                 <Stack gap="sm">
                     <Paper className={styles.activeStatus} p="md" radius="md">
                         <Text fw={600} size="sm" ta="center">
@@ -377,7 +386,9 @@ export const SleepTimerButton = () => {
                                     <NumberInput
                                         max={23}
                                         min={0}
-                                        onChange={(val) => setCustomHours(Number(val) || 0)}
+                                        onChange={(val) => {
+                                            setCustomHours(Number(val) || 0);
+                                        }}
                                         rightSection={
                                             <Text pr="md" size="xs">
                                                 hr
@@ -391,7 +402,9 @@ export const SleepTimerButton = () => {
                                     <NumberInput
                                         max={59}
                                         min={0}
-                                        onChange={(val) => setCustomMinutes(Number(val) || 0)}
+                                        onChange={(val) => {
+                                            setCustomMinutes(Number(val) || 0);
+                                        }}
                                         rightSection={
                                             <Text pr="md" size="xs">
                                                 min
@@ -405,7 +418,9 @@ export const SleepTimerButton = () => {
                                     <NumberInput
                                         max={59}
                                         min={0}
-                                        onChange={(val) => setCustomSeconds(Number(val) || 0)}
+                                        onChange={(val) => {
+                                            setCustomSeconds(Number(val) || 0);
+                                        }}
                                         rightSection={
                                             <Text pr="md" size="xs">
                                                 sec

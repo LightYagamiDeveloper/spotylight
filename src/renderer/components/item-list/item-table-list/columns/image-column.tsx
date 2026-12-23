@@ -80,8 +80,12 @@ const ImageColumnBase = (props: ItemTableListInnerColumn) => {
                     className={clsx(styles.imageContainer, {
                         [styles.compactImageContainer]: props.size === 'compact',
                     })}
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
+                    onMouseEnter={() => {
+                        setIsHovered(true);
+                    }}
+                    onMouseLeave={() => {
+                        setIsHovered(false);
+                    }}
                 >
                     <ItemImage
                         blurHash={item?.blurHash}
@@ -111,10 +115,12 @@ const ImageColumnBase = (props: ItemTableListInnerColumn) => {
                             >
                                 <PlayButton
                                     fill
-                                    onClick={(e) => handlePlay(playButtonBehavior, e)}
-                                    onLongPress={(e) =>
-                                        handlePlay(LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior], e)
-                                    }
+                                    onClick={(e) => {
+                                        handlePlay(playButtonBehavior, e);
+                                    }}
+                                    onLongPress={(e) => {
+                                        handlePlay(LONG_PRESS_PLAY_BEHAVIOR[playButtonBehavior], e);
+                                    }}
                                 />
                             </PlayTooltip>
                         </div>

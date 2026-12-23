@@ -30,7 +30,9 @@ export const MoveQueueItemsAction = ({ items }: MoveQueueItemsActionProps) => {
             <ContextMenu.SubmenuTarget>
                 <ContextMenu.Item
                     leftIcon="dragVertical"
-                    onSelect={(e) => e.preventDefault()}
+                    onSelect={(e) => {
+                        e.preventDefault();
+                    }}
                     rightIcon="arrowRightS"
                 >
                     {t('page.contextMenu.moveItems')}

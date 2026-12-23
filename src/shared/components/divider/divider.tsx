@@ -3,7 +3,7 @@ import { forwardRef, memo, useMemo } from 'react';
 
 import styles from './divider.module.css';
 
-export interface DividerProps extends MantineDividerProps {}
+export type DividerProps = MantineDividerProps;
 
 const _Divider = forwardRef<HTMLDivElement, DividerProps>(
     ({ classNames, style, ...props }, ref) => {

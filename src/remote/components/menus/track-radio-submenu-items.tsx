@@ -18,7 +18,9 @@ export const TrackRadioSubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlay"
                 loading={pendingPlayType === Play.NOW}
-                onClick={() => onSelect(Play.NOW)}
+                onClick={() => {
+                    onSelect(Play.NOW);
+                }}
             >
                 Play
             </ActionSheet.Item>
@@ -26,7 +28,9 @@ export const TrackRadioSubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayNext"
                 loading={pendingPlayType === Play.NEXT}
-                onClick={() => onSelect(Play.NEXT)}
+                onClick={() => {
+                    onSelect(Play.NEXT);
+                }}
             >
                 Next
             </ActionSheet.Item>
@@ -34,7 +38,9 @@ export const TrackRadioSubmenuItems = ({
                 disabled={disabled}
                 leftIcon="mediaPlayLast"
                 loading={pendingPlayType === Play.LAST}
-                onClick={() => onSelect(Play.LAST)}
+                onClick={() => {
+                    onSelect(Play.LAST);
+                }}
             >
                 Last
             </ActionSheet.Item>

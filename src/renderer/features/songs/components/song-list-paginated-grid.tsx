@@ -13,7 +13,7 @@ import { useGeneralSettings } from '/@/renderer/store';
 import { LibraryItem, SongListQuery, SongListSort, SortOrder } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface SongListPaginatedGridProps extends ItemListGridComponentProps<SongListQuery> {}
+type SongListPaginatedGridProps = ItemListGridComponentProps<SongListQuery>;
 
 export const SongListPaginatedGrid = ({
     gap = 'md',

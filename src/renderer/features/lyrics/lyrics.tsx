@@ -137,7 +137,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             eventEmitter.emit('PLAYER_LYRICS_FETCHED', payload);
         };
 
-        if (data && data.selected) {
+        if (data?.selected) {
             handlePlayerLyricsFetched({
                 lyrics: data.selected,
                 offsetMs: data.selectedOffsetMs,
@@ -488,7 +488,9 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             const timer = setTimeout(() => {
                 setShouldFadeOut(true);
             }, 3000);
-            return () => clearTimeout(timer);
+            return () => {
+                clearTimeout(timer);
+            };
         }
 
         if (!hasNoLyrics) {

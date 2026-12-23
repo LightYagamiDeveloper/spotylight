@@ -153,7 +153,9 @@ export const LyricsActions = ({
                     <DropdownMenu.Item
                         isSelected={language.value === index.toString()}
                         key={language.value}
-                        onClick={() => setIndex(parseInt(language.value, 10))}
+                        onClick={() => {
+                            setIndex(parseInt(language.value, 10));
+                        }}
                     >
                         {language.label}
                     </DropdownMenu.Item>
@@ -174,7 +176,9 @@ export const LyricsActions = ({
                 icon={icon}
                 iconProps={isActive ? { color: 'primary', size: 'lg' } : { size: 'lg' }}
                 key={layer.key}
-                onClick={() => onToggleOverlayLayer(layer.key)}
+                onClick={() => {
+                    onToggleOverlayLayer(layer.key);
+                }}
                 size="sm"
                 tooltip={{
                     label: getOverlayTooltip(layer, t, isActive),
@@ -207,7 +211,14 @@ export const LyricsActions = ({
                         variant="subtle"
                     />
                 </Popover.Target>
-                <Popover.Dropdown maw={280} miw={220} onClick={(e) => e.stopPropagation()} p="sm">
+                <Popover.Dropdown
+                    maw={280}
+                    miw={220}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                    }}
+                    p="sm"
+                >
                     <Stack gap="sm">
                         <Text fw={600} isNoSelect size="sm">
                             {t('page.fullscreenPlayer.lyricLayers')}
@@ -220,7 +231,9 @@ export const LyricsActions = ({
                                 <Switch
                                     aria-label={layer.label}
                                     checked={visibleOverlayKeys.has(layer.key)}
-                                    onChange={() => onToggleOverlayLayer(layer.key)}
+                                    onChange={() => {
+                                        onToggleOverlayLayer(layer.key);
+                                    }}
                                 />
                             </div>
                         ))}
@@ -252,13 +265,13 @@ export const LyricsActions = ({
                 {isDesktop && sources.length ? (
                     <Button
                         disabled={isActionsDisabled}
-                        onClick={() =>
+                        onClick={() => {
                             openLyricSearchModal({
                                 artist: currentSong?.artistName,
                                 name: currentSong?.name,
                                 onSearchOverride,
-                            })
-                        }
+                            });
+                        }}
                         uppercase
                         variant="subtle"
                     >
@@ -269,7 +282,9 @@ export const LyricsActions = ({
                     aria-label="Decrease lyric offset"
                     disabled={isActionsDisabled}
                     icon="minus"
-                    onClick={() => handleLyricOffset(offsetMs - 50)}
+                    onClick={() => {
+                        handleLyricOffset(offsetMs - 50);
+                    }}
                     tooltip={{
                         label: t('common.slower'),
                         openDelay: 0,
@@ -290,7 +305,9 @@ export const LyricsActions = ({
                     aria-label="Increase lyric offset"
                     disabled={isActionsDisabled}
                     icon="plus"
-                    onClick={() => handleLyricOffset(offsetMs + 50)}
+                    onClick={() => {
+                        handleLyricOffset(offsetMs + 50);
+                    }}
                     tooltip={{
                         label: t('common.faster'),
                         openDelay: 0,

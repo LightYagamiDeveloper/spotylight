@@ -103,7 +103,9 @@ export const FavoritesHeader = ({ itemType }: FavoritesHeaderProps) => {
                                     <DropdownMenu.Item
                                         isSelected={itemType === LibraryItem.SONG}
                                         leftSection={<Icon icon="track" size="xl" />}
-                                        onClick={() => handleItemTypeChange(LibraryItem.SONG)}
+                                        onClick={() => {
+                                            handleItemTypeChange(LibraryItem.SONG);
+                                        }}
                                     >
                                         {t('entity.track', {
                                             count: 2,
@@ -112,7 +114,9 @@ export const FavoritesHeader = ({ itemType }: FavoritesHeaderProps) => {
                                     <DropdownMenu.Item
                                         isSelected={itemType === LibraryItem.ALBUM}
                                         leftSection={<Icon icon="album" size="xl" />}
-                                        onClick={() => handleItemTypeChange(LibraryItem.ALBUM)}
+                                        onClick={() => {
+                                            handleItemTypeChange(LibraryItem.ALBUM);
+                                        }}
                                     >
                                         {t('entity.album', {
                                             count: 2,
@@ -121,9 +125,9 @@ export const FavoritesHeader = ({ itemType }: FavoritesHeaderProps) => {
                                     <DropdownMenu.Item
                                         isSelected={itemType === LibraryItem.ALBUM_ARTIST}
                                         leftSection={<Icon icon="artist" size="xl" />}
-                                        onClick={() =>
-                                            handleItemTypeChange(LibraryItem.ALBUM_ARTIST)
-                                        }
+                                        onClick={() => {
+                                            handleItemTypeChange(LibraryItem.ALBUM_ARTIST);
+                                        }}
                                     >
                                         {t('entity.artist', {
                                             count: 2,

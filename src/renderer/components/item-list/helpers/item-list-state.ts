@@ -303,7 +303,9 @@ class ItemListStateStore {
         // Invalidate caches when state changes
         this.expandedItemsCache = null;
         // Notify all subscribers
-        this.listeners.forEach((listener) => listener());
+        this.listeners.forEach((listener) => {
+            listener();
+        });
     }
 
     getExpandedItems(): unknown[] {

@@ -7,5 +7,7 @@ type SearchState = {
 
 export const useSettingSearchStore = create<SearchState>((set) => ({
     search: '',
-    setSearch: (search) => set({ search }),
+    setSearch: (search) => {
+        set({ search });
+    },
 }));

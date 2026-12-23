@@ -88,7 +88,8 @@ export const useDragDrop = <TElement extends HTMLElement>({
                     },
                     onGenerateDragPreview: (data) => {
                         if (drag.onGenerateDragPreview) {
-                            return drag.onGenerateDragPreview(data);
+                            drag.onGenerateDragPreview(data);
+                            return;
                         }
 
                         const dragData = dndUtils.generateDragData(

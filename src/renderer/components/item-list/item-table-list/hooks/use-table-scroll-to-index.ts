@@ -134,7 +134,9 @@ export const useTableScrollToIndex = ({
 
         viewport.addEventListener('scroll', handleUserScroll, { passive: true });
 
-        return () => viewport.removeEventListener('scroll', handleUserScroll);
+        return () => {
+            viewport.removeEventListener('scroll', handleUserScroll);
+        };
     }, [rowRef]);
 
     useEffect(() => {
@@ -153,7 +155,9 @@ export const useTableScrollToIndex = ({
             applyScrollToIndex(currentPending.index, currentPending.options);
         }, 50);
 
-        return () => window.clearTimeout(timeout);
+        return () => {
+            window.clearTimeout(timeout);
+        };
     }, [albumGroupContentHeights, applyScrollToIndex, autoScrollToActiveRow, hasAlbumGroupColumn]);
 
     return useMemo(

@@ -149,7 +149,9 @@ export const SearchInput = ({
                 {...inputProps}
                 onBlur={handleBlur}
                 onChange={onChange}
-                onFocus={() => setIsInputMode(true)}
+                onFocus={() => {
+                    setIsInputMode(true);
+                }}
                 onKeyDown={handleEscape}
                 ref={ref}
                 size="sm"

@@ -1080,7 +1080,7 @@ export interface SettingsSlice extends z.infer<typeof SettingsStateSchema> {
         updateCollection: (id: string, updates: Partial<Omit<SavedCollection, 'id'>>) => void;
     };
 }
-export interface SettingsState extends z.infer<typeof SettingsStateSchema> {}
+export type SettingsState = z.infer<typeof SettingsStateSchema>;
 
 export type SidebarItemType = z.infer<typeof SidebarItemTypeSchema>;
 

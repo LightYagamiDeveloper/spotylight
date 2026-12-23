@@ -318,7 +318,7 @@ export const FolderTreeBrowser = ({ fetchFolder, rootFolderQuery }: FolderTreeBr
     useEffect(() => {
         const { current: container } = containerRef;
 
-        if (!container || !container.firstElementChild) {
+        if (!container?.firstElementChild) {
             return;
         }
 

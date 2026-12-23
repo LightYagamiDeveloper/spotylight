@@ -216,7 +216,9 @@ export const AppMenu = () => {
             icon: 'settings',
             id: 'settings',
             label: t('page.appMenu.settings'),
-            onClick: () => openSettingsModal(),
+            onClick: () => {
+                openSettingsModal();
+            },
             type: 'item',
         },
         {
@@ -250,10 +252,11 @@ export const AppMenu = () => {
             icon: 'brandGitHub',
             id: 'version',
             label: t('page.appMenu.version', { version: currentVersion }),
-            onClick: () =>
+            onClick: () => {
                 openReleaseNotesModal(
                     t('common.newVersion', { version: currentVersion }) as string,
-                ),
+                );
+            },
             type: 'item',
         },
         {
@@ -305,7 +308,9 @@ export const AppMenu = () => {
                                 iconProps={{
                                     size: 'xl',
                                 }}
-                                onClick={() => handleSetSideQueueLayout('horizontal')}
+                                onClick={() => {
+                                    handleSetSideQueueLayout('horizontal');
+                                }}
                                 tooltip={{
                                     label: t('setting.sidePlayQueueLayout', {
                                         context: 'optionHorizontal',
@@ -324,7 +329,9 @@ export const AppMenu = () => {
                                 iconProps={{
                                     size: 'xl',
                                 }}
-                                onClick={() => handleSetSideQueueLayout('vertical')}
+                                onClick={() => {
+                                    handleSetSideQueueLayout('vertical');
+                                }}
                                 tooltip={{
                                     label: t('setting.sidePlayQueueLayout', {
                                         context: 'optionVertical',

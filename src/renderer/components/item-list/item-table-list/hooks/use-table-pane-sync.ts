@@ -130,7 +130,7 @@ export const useTablePaneSync = ({
     useEffect(() => {
         const { current: root } = scrollContainerRef;
 
-        if (!root || !root.firstElementChild) {
+        if (!root?.firstElementChild) {
             return;
         }
 
@@ -190,7 +190,7 @@ export const useTablePaneSync = ({
 
         const { current: root } = pinnedLeftColumnRef;
 
-        if (!root || !root.firstElementChild) {
+        if (!root?.firstElementChild) {
             return;
         }
 
@@ -221,7 +221,7 @@ export const useTablePaneSync = ({
 
         const { current: root } = pinnedRightColumnRef;
 
-        if (!root || !root.firstElementChild) {
+        if (!root?.firstElementChild) {
             return;
         }
 
@@ -548,7 +548,9 @@ export const useTablePaneSync = ({
 
             cleanup = () => {
                 clearTimeout(timeoutId);
-                scrollTimeouts.forEach((timeout) => clearTimeout(timeout));
+                scrollTimeouts.forEach((timeout) => {
+                    clearTimeout(timeout);
+                });
                 scrollTimeouts.clear();
                 scrollingElements.clear();
 
@@ -610,7 +612,9 @@ export const useTablePaneSync = ({
                 });
             }, 0);
 
-            return () => clearTimeout(timeout);
+            return () => {
+                clearTimeout(timeout);
+            };
         }
 
         const checkScrollPosition = throttle(() => {

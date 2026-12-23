@@ -19,7 +19,7 @@ import {
 } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
-interface GenreListPaginatedTableProps extends ItemListTableComponentProps<GenreListQuery> {}
+type GenreListPaginatedTableProps = ItemListTableComponentProps<GenreListQuery>;
 
 export const GenreListPaginatedTable = ({
     autoFitColumns = false,
