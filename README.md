@@ -1,5 +1,7 @@
 # SpotyLight
 
+![Linguaggio](https://img.shields.io/badge/Linguaggio-TypeScript-3178C6?logo=typescript&logoColor=white) ![Licenza](https://img.shields.io/badge/Licenza-GPL--3.0-blue) ![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/spotylight/test.yml?branch=main&label=CI) ![Versione](https://img.shields.io/badge/Versione-1.17.0-blue)
+
 Client musicale self-hosted in stile Spotify per la propria libreria su Navidrome (e su server compatibili Subsonic/OpenSubsonic o Jellyfin).
 
 SpotyLight è un derivato di [Feishin](https://github.com/jeffvli/feishin): mantiene l'interfaccia e le funzioni del progetto originale, con branding proprio, supporto PWA per la versione web e hardening di sicurezza. La licenza resta la GPL-3.0 del progetto originale.
