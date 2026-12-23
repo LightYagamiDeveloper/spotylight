@@ -21,6 +21,7 @@
         "url": "https://github.com/LightYagami28"
     },
     "main": "./out/main/index.js",
+    "desktopName": "dev.lightyagami.spotylight.desktop",
     "scripts": {
         "build": "pnpm run build:electron && pnpm run build:remote",
         "build:electron": "cross-env NODE_OPTIONS=--max-old-space-size=4096 electron-vite build",

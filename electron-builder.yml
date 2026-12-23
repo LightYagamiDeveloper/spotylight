@@ -63,6 +63,7 @@ linux:
     category: AudioVideo;Audio;Player
     icon: assets/icons/icon.png
     artifactName: ${productName}-${os}-${arch}.${ext}
+    syncDesktopName: true
 
 toolsets:
     appimage: '1.0.3'
