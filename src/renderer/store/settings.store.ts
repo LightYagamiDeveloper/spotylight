@@ -1332,7 +1332,7 @@ const initialState: SettingsState = {
         type: FontType.BUILT_IN,
     },
     general: {
-        accent: 'rgb(53, 116, 252)',
+        accent: 'rgb(59, 228, 119)',
         albumBackground: false,
         albumBackgroundBlur: 6,
         albumGroupImageSize: 0,

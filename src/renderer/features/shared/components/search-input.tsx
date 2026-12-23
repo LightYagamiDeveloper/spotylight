@@ -151,9 +151,11 @@ export const SearchInput = ({
                 onChange={onChange}
                 onFocus={() => setIsInputMode(true)}
                 onKeyDown={handleEscape}
+                radius={500}
                 ref={ref}
                 size="sm"
                 style={inputStyle}
+                variant="filled"
                 {...props}
                 rightSection={
                     ref.current?.value ? (

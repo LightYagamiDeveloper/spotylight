@@ -21,16 +21,16 @@ import { AppThemeConfiguration } from '/@/shared/themes/app-theme-types';
 // ];
 
 const darkColors: MantineColorsTuple = [
-    '#C9C9C9',
-    '#b8b8b8',
-    '#828282',
-    '#696969',
-    '#424242',
-    '#3b3b3b',
-    '#242424',
+    '#f5f5f5',
+    '#e0e0e0',
+    '#b3b3b3',
+    '#8f8f8f',
+    '#6a6a6a',
+    '#3d3d3d',
+    '#282828',
     '#181818',
-    '#1f1f21',
-    '#141414',
+    '#121212',
+    '#0a0a0a',
 ];
 
 const mantineTheme: MantineThemeOverride = createTheme({
@@ -45,6 +45,11 @@ const mantineTheme: MantineThemeOverride = createTheme({
         xs: '36em',
     },
     components: {
+        Button: {
+            defaultProps: {
+                radius: 'xl',
+            },
+        },
         Loader: Loader.extend({
             defaultProps: {
                 loaders: { ...Loader.defaultLoaders, spinner: Spinner as any },
@@ -74,26 +79,26 @@ const mantineTheme: MantineThemeOverride = createTheme({
     },
     fontSmoothing: true,
     headings: {
-        fontFamily: 'var(--theme-content-font-family)',
+        fontFamily: 'Poppins, var(--theme-content-font-family)',
         sizes: {
             h1: {
                 fontSize: rem('36px'),
-                fontWeight: '900',
+                fontWeight: '700',
                 lineHeight: rem('44px'),
             },
             h2: {
                 fontSize: rem('30px'),
-                fontWeight: '900',
+                fontWeight: '700',
                 lineHeight: rem('38px'),
             },
             h3: {
                 fontSize: rem('24px'),
-                fontWeight: '900',
+                fontWeight: '700',
                 lineHeight: rem('32px'),
             },
             h4: {
                 fontSize: rem('20px'),
-                fontWeight: '900',
+                fontWeight: '700',
                 lineHeight: rem('30px'),
             },
         },

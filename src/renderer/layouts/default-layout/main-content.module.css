@@ -4,8 +4,9 @@
     grid-area: main-content;
     grid-template-areas: 'sidebar . right-sidebar';
     grid-template-rows: 1fr;
-    gap: 0;
-    background: var(--theme-colors-background);
+    gap: 8px;
+    padding: 0 8px;
+    background: var(--theme-colors-black);
 }
 
 .main-content-container.shell {
@@ -51,6 +52,8 @@
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
+    background: var(--theme-colors-background);
+    border-radius: 8px;
 }
 
 .main-content-body-scroll {
