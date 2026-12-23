@@ -1,6 +1,6 @@
 # Custom Themes
 
-Custom themes let you add your own light and dark themes to the **desktop** app without rebuilding Feishin. Drop JSON theme files into the Themes folder; Feishin watches that folder and reloads themes when files change.
+Custom themes let you add your own light and dark themes to the **desktop** app without rebuilding SpotyLight. Drop JSON theme files into the Themes folder; SpotyLight watches that folder and reloads themes when files change.
 
 Custom themes are **Electron / desktop only**. They are not available in the web or Docker builds.
 
@@ -19,11 +19,11 @@ You can also click **Reload** in Settings if a change was not picked up automati
 
 | Platform | Typical path |
 |----------|----------------|
-| Windows | `%APPDATA%\feishin\Themes` |
-| macOS | `~/Library/Application Support/feishin/Themes` |
-| Linux | `~/.config/feishin/Themes` |
+| Windows | `%APPDATA%\SpotyLight\Themes` |
+| macOS | `~/Library/Application Support/SpotyLight/Themes` |
+| Linux | `~/.config/SpotyLight/Themes` |
 
-In development builds the folder name is under `feishin-dev` instead of `feishin`.
+The development build uses the same folder.
 
 Theme files must be **`.json` files in the root of the Themes folder** (not nested in subfolders). Linked stylesheets may live next to them or in subfolders, as long as they stay inside Themes.
 
@@ -74,7 +74,7 @@ Use a unique filename. The id is what appears in settings and what you use when 
 | `mantineOverride` | No | Partial [Mantine theme override](https://mantine.dev/theming/theme-object/). |
 | `stylesheets` | No | Array of CSS file paths **relative to the Themes folder**. Contents are inlined when the theme is active. Paths that escape the Themes folder are ignored. |
 
-Unspecified color and app values fall back to Feishin’s default theme (and then to anything provided by `extends`).
+Unspecified color and app values fall back to SpotyLight’s default theme (and then to anything provided by `extends`).
 
 ---
 
@@ -98,7 +98,7 @@ Supported `colors` keys:
 | `state-success` | Success state |
 | `state-warning` | Warning state |
 
-Values must be valid CSS colors recognized by Feishin’s color validator (for example `rgb(...)`, `rgba(...)`, `#rrggbb`, `#rgb`). Named CSS colors like `red` are rejected. Invalid entries are ignored and listed under Custom Themes warnings in Settings.
+Values must be valid CSS colors recognized by SpotyLight’s color validator (for example `rgb(...)`, `rgba(...)`, `#rrggbb`, `#rgb`). Named CSS colors like `red` are rejected. Invalid entries are ignored and listed under Custom Themes warnings in Settings.
 
 ---
 
@@ -143,7 +143,7 @@ Rules:
 - Custom theme fields always win over the theme they extend.
 - Custom → custom chains are flattened when loading (depth limit of 10; cycles are ignored).
 - If `extends` is a built-in id, merging with that built-in’s defaults happens in the renderer.
-- If `extends` is omitted, the theme still merges onto Feishin’s shared default palette.
+- If `extends` is omitted, the theme still merges onto SpotyLight’s shared default palette.
 
 ### Built-in theme ids
 
@@ -174,7 +174,7 @@ Themes/
 
 Notes:
 
-- Feishin watches **JSON** theme files for automatic reload. After editing only a CSS file, click **Reload** in Settings (or touch/save the `.json` file) so stylesheets are re-read.
+- SpotyLight watches **JSON** theme files for automatic reload. After editing only a CSS file, click **Reload** in Settings (or touch/save the `.json` file) so stylesheets are re-read.
 - Empty or unreadable stylesheet paths are skipped with a console warning.
 
 ---

@@ -1,9 +1,9 @@
 {
-    "name": "Feishin Remote",
-    "short_name": "Feishin Remote",
+    "name": "SpotyLight Remote",
+    "short_name": "SpotyLight Remote",
     "start_url": "/",
-    "background_color": "#FFDCB5",
-    "theme_color": "#1E003D",
+    "background_color": "#000000",
+    "theme_color": "#000000",
     "icons": [
         {
             "src": "favicon.ico",

@@ -1,9 +1,11 @@
 {
     "name": "spotylight",
     "version": "1.17.0",
-    "description": "Client musicale self-hosted per Navidrome, installabile come app.",
+    "description": "SpotyLight - client musicale per server self-hosted Navidrome, Jellyfin e OpenSubsonic.",
     "keywords": [
+        "music",
         "subsonic",
+        "opensubsonic",
         "navidrome",
         "jellyfin",
         "react",
@@ -19,6 +21,7 @@
         "url": "https://github.com/LightYagami28"
     },
     "main": "./out/main/index.js",
+    "desktopName": "dev.lightyagami.spotylight.desktop",
     "scripts": {
         "build": "pnpm run build:electron && pnpm run build:remote",
         "build:electron": "cross-env NODE_OPTIONS=--max-old-space-size=4096 electron-vite build",

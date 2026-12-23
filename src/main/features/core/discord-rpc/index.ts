@@ -3,14 +3,15 @@ import { ipcMain } from 'electron';
 
 import log from '/@/main/logger';
 
-const FEISHIN_DISCORD_APPLICATION_ID = '1165957668758900787';
-
 let client: Client | null = null;
 
 const createClient = async (clientId?: string) => {
-    client = new Client({
-        clientId: clientId || FEISHIN_DISCORD_APPLICATION_ID,
-    });
+    if (!clientId) {
+        log.info('Discord RPC skipped: no application ID configured');
+        return null;
+    }
+
+    client = new Client({ clientId });
 
     await client.login();
 
@@ -47,8 +48,10 @@ const quit = () => {
 
 ipcMain.handle('discord-rpc-initialize', async (_event, clientId?: string) => {
     try {
-        await createClient(clientId);
-        log.info('Discord RPC initialized');
+        const created = await createClient(clientId);
+        if (created) {
+            log.info('Discord RPC initialized');
+        }
     } catch (error) {
         log.error('Discord RPC initialize failed', error);
         throw error;

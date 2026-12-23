@@ -30,7 +30,7 @@
     &:active,
     &:focus-visible {
         @mixin dark {
-            background-color: lighten(var(--theme-colors-background), 10%);
+            background-color: var(--theme-colors-surface);
         }
 
         @mixin light {

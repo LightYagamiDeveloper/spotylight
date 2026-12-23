@@ -7,7 +7,7 @@
     min-height: 0;
     overflow: hidden;
     background: var(--theme-colors-background-alternate);
-    border-left: 1px solid alpha(var(--theme-colors-border), 0.5);
+    border-radius: 8px;
 
     .current-song-cell:not(.current-playlist-song-cell) svg {
         display: none;
@@ -15,7 +15,7 @@
 }
 
 .right-sidebar-container.vertical-layout {
-    border-top: 1px solid alpha(var(--theme-colors-border), 0.5);
+    border-top: 0;
     border-left: 0;
 }
 

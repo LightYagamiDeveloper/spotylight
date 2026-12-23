@@ -12,6 +12,11 @@
     background: var(--theme-colors-background);
     border-bottom: 1px solid alpha(var(--theme-colors-border), 0.5);
     -webkit-app-region: drag;
+
+    @mixin dark {
+        background: var(--theme-colors-black);
+        border-bottom-color: transparent;
+    }
 }
 
 .windows-button-group {
@@ -98,6 +103,11 @@
     background: var(--theme-colors-background);
     border-bottom: 1px solid alpha(var(--theme-colors-border), 0.5);
     -webkit-app-region: drag;
+
+    @mixin dark {
+        background: var(--theme-colors-black);
+        border-bottom-color: transparent;
+    }
 }
 
 .macos-container .player-status-container {

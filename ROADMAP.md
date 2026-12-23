@@ -13,20 +13,20 @@ Client musicale self-hosted per Navidrome con interfaccia in stile Spotify, util
 
 ## In corso
 - Nessuna PR aperta.
-- README e CHANGELOG sono ancora quelli del progetto di partenza (Feishin): da riscrivere per spotylight.
+- README e CHANGELOG del progetto: riscrittura completata nella PR #24, revisione in corso.
 
 ## Prossimi passi
-1. Scrivere README e CHANGELOG propri, con installazione, comandi e crediti all'upstream.
+1. Completare la revisione di README e CHANGELOG (installazione, comandi, licenza).
 2. Rimuovere lo stub `@types/react-window` se non serve più (ci sono `react-window` 1.8.11 e l'alias `react-window-v2`).
 3. Controllare le dipendenze rimaste datate con `pnpm outdated`.
 4. Verificare `pnpm lint` e `pnpm build` dopo le major aggiornate (NON VERIFICATO in questa roadmap).
 5. Definire come viene pubblicata l'app (desktop e web) e con quale licenza/attribuzione.
 
 ## Problemi noti
-- README e CHANGELOG dell'upstream non descrivono spotylight.
+- README e CHANGELOG: riscrittura completata nella PR #24, revisione in corso.
 - Due versioni di react-window presenti insieme (1.8.11 e alias v2).
-- Le major sono state aggiornate il 2026-12-23: la build non è ancora stata verificata dopo l'aggiornamento.
+- Le major sono state aggiornate il 2026-12-23: build e lint verificati sulla PR #24.
 
 ## Blocchi
 - Server Navidrome per provare il client con dati veri.
-- Decisione di Light su distribuzione dell'app e crediti/licenza dell'upstream.
+- Decisione di Light su distribuzione dell'app e licenza.

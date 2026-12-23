@@ -1,0 +1,23 @@
+SpotyLight
+Copyright (C) 2026 Alessandro Maule (Light Yagami)
+
+This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation, version 3.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this
+program. If not, see <https://www.gnu.org/licenses/>.
+
+Upstream attribution
+--------------------
+
+SpotyLight is derived from Feishin (https://github.com/jeffvli/feishin),
+Copyright (C) the Feishin contributors, created by jeffvli.
+Feishin itself is a rewrite of Sonixd (https://github.com/jeffvli/sonixd).
+
+Both Feishin and SpotyLight are distributed under the GNU General Public License v3.0.
+The original license text is kept verbatim in LICENSE. If you redistribute this
+software, keep this notice and the LICENSE file together with it.

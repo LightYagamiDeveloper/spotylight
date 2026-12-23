@@ -2,7 +2,7 @@
 
 Client musicale self-hosted in stile Spotify per la propria libreria su Navidrome (e su server compatibili Subsonic/OpenSubsonic o Jellyfin).
 
-SpotyLight è un derivato di [Feishin](https://github.com/jeffvli/feishin): mantiene l'interfaccia e le funzioni del progetto originale, con branding proprio, supporto PWA per la versione web e hardening di sicurezza. La licenza resta la GPL-3.0 del progetto originale.
+SpotyLight include branding proprio, supporto PWA per la versione web e hardening di sicurezza. È distribuito con licenza GPL-3.0 (vedi [LICENSE](LICENSE) e [NOTICE](NOTICE)).
 
 ## Indice
 
@@ -150,9 +150,8 @@ tests/       test unitari
 
 ## Licenza
 
-GPL-3.0. Vedi [`LICENSE`](LICENSE).
+GPL-3.0. Vedi [`LICENSE`](LICENSE). Gli avvisi di copyright e di licenza conservati sono in [`NOTICE`](NOTICE).
 
 ## Crediti
 
-- [Feishin](https://github.com/jeffvli/feishin) di jeffvli, progetto originale da cui SpotyLight deriva (GPL-3.0). Feishin è a sua volta un rewrite di [Sonixd](https://github.com/jeffvli/sonixd).
 - Modifiche e branding SpotyLight: LightYagami28 / LightYagamiDeveloper.

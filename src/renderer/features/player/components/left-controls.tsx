@@ -269,12 +269,12 @@ export const LeftControls = () => {
                                     artists={artists || []}
                                     linkProps={{
                                         ...JOINED_ARTISTS_MUTED_PROPS.linkProps,
-                                        size: 'md',
+                                        size: 'xs',
                                     }}
                                     rootTextProps={{
                                         ...JOINED_ARTISTS_MUTED_PROPS.rootTextProps,
                                         className: styles.joinedArtists,
-                                        size: 'md',
+                                        size: 'xs',
                                     }}
                                 />
                             </div>
@@ -291,7 +291,7 @@ export const LeftControls = () => {
                                     fw={500}
                                     isLink
                                     overflow="hidden"
-                                    size="md"
+                                    size="xs"
                                     to={
                                         currentSong?.albumId
                                             ? generatePath(AppRoute.LIBRARY_ALBUMS_DETAIL, {

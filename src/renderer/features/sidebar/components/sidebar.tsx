@@ -141,9 +141,10 @@ export const Sidebar = () => {
                 >
                     <Accordion.Item value="library">
                         <Accordion.Control>
-                            <Text fw={500} variant="secondary">
-                                {t('page.sidebar.myLibrary')}
-                            </Text>
+                            <Group gap="sm" wrap="nowrap">
+                                <Icon icon="library" size="md" />
+                                <Text fw={700}>{t('page.sidebar.myLibrary')}</Text>
+                            </Group>
                         </Accordion.Control>
                         <Accordion.Panel>
                             {libraryItemsWithRoute.map((item) => {

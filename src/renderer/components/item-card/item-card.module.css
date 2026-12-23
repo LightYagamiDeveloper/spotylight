@@ -192,8 +192,18 @@
 }
 
 .container.poster {
-    padding: 0;
-    background-color: inherit;
+    padding: var(--theme-spacing-sm);
+    background-color: transparent;
+    border-radius: 6px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.container.poster:hover {
+    background-color: var(--theme-colors-surface);
+}
+
+.container.poster .detail-container .row:first-child {
+    font-weight: 700;
 }
 
 .container.compact {

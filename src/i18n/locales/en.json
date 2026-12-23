@@ -661,7 +661,11 @@
             "recentlyPlayed": "Recently played",
             "recentlyReleased": "Recently released",
             "title": "$t(common.home)",
-            "playlists": "Playlists"
+            "playlists": "Playlists",
+            "greetingMorning": "Good morning",
+            "greetingAfternoon": "Good afternoon",
+            "greetingEvening": "Good evening",
+            "greetingNight": "Good night"
         },
         "itemDetail": {
             "tagConfiguration": "Tag configuration",

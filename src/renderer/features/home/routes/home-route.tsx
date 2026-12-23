@@ -1,4 +1,4 @@
-import { Suspense, useRef } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useGridCarouselContainerQuery } from '/@/renderer/components/grid-carousel/grid-carousel-v2';
@@ -44,6 +44,24 @@ const HomeRoute = () => {
     const containerQuery = useGridCarouselContainerQuery();
 
     const isJellyfin = server?.type === ServerType.JELLYFIN;
+
+    const greeting = useMemo(() => {
+        const hour = new Date().getHours();
+
+        if (hour < 6) {
+            return t('page.home.greetingNight');
+        }
+
+        if (hour < 12) {
+            return t('page.home.greetingMorning');
+        }
+
+        if (hour < 18) {
+            return t('page.home.greetingAfternoon');
+        }
+
+        return t('page.home.greetingEvening');
+    }, [t]);
 
     const carousels = {
         [HomeItem.MOST_PLAYED]: {
@@ -103,7 +121,7 @@ const HomeRoute = () => {
                     backgroundColor: 'var(--theme-colors-background)',
                     children: (
                         <LibraryHeaderBar>
-                            <LibraryHeaderBar.Title>{t('page.home.title')}</LibraryHeaderBar.Title>
+                            <LibraryHeaderBar.Title>{greeting}</LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),
                     offset: 200,
