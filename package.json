@@ -113,7 +113,7 @@
         "electron-updater": "^6.8.11",
         "fast-average-color": "9.6.0",
         "fast-xml-parser": "^5.12.1",
-        "format-duration": "^3.0.2",
+        "format-duration": "^4.0.0",
         "fuse.js": "^7.5.0",
         "i18next": "^27.2.16",
         "icecast-metadata-stats": "^0.1.13",
