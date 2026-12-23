@@ -65,6 +65,8 @@
     left: 50%;
     width: 25%;
     height: 25%;
+    background-color: var(--theme-colors-primary-filled) !important;
+    box-shadow: 0 8px 8px rgb(0 0 0 / 30%);
 
     svg {
         fill: rgb(0 0 0);
