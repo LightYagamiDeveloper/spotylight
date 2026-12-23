@@ -4,6 +4,22 @@ Client musicale self-hosted in stile Spotify per la propria libreria su Navidrom
 
 SpotyLight è un derivato di [Feishin](https://github.com/jeffvli/feishin): mantiene l'interfaccia e le funzioni del progetto originale, con branding proprio, supporto PWA per la versione web e hardening di sicurezza. La licenza resta la GPL-3.0 del progetto originale.
 
+## Indice
+
+- [Stato](#stato)
+- [Funzioni principali](#funzioni-principali)
+- [Requisiti](#requisiti)
+- [Installazione](#installazione)
+  - [Docker Compose (versione web)](#docker-compose-versione-web)
+  - [Sviluppo e desktop](#sviluppo-e-desktop)
+- [Uso](#uso)
+  - [Configurazione tramite variabili d'ambiente](#configurazione-tramite-variabili-dambiente)
+- [Test](#test)
+- [Struttura](#struttura)
+- [Contribuire e sicurezza](#contribuire-e-sicurezza)
+- [Licenza](#licenza)
+- [Crediti](#crediti)
+
 ## Stato
 
 - Versione applicazione: `1.17.0` (da `package.json`).
@@ -123,6 +139,14 @@ src/
 docs/        documentazione utente e per agenti
 tests/       test unitari
 ```
+
+## Contribuire e sicurezza
+
+- Modifiche: leggi [CONTRIBUTING.md](CONTRIBUTING.md) e il
+  [codice di condotta](CODE_OF_CONDUCT.md); il registro delle modifiche è in
+  [CHANGELOG.md](CHANGELOG.md).
+- Vulnerabilità: segui [SECURITY.md](SECURITY.md) e usa il canale privato, non
+  una issue pubblica.
 
 ## Licenza
 
