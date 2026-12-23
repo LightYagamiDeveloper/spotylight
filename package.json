@@ -115,7 +115,7 @@
         "fast-xml-parser": "^5.12.1",
         "format-duration": "^3.0.2",
         "fuse.js": "^7.5.0",
-        "i18next": "^25.10.10",
+        "i18next": "^27.2.16",
         "icecast-metadata-stats": "^0.1.13",
         "idb-keyval": "^6.3.0",
         "immer": "^10.2.0",
