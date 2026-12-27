@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:50:47.954Z",
+    "updatedAt": "2026-12-27T20:50:47.954Z",
+    "languages": [
+      "CSS",
+      "Dockerfile",
+      "HTML",
+      "JSON",
+      "Javascript",
+      "Markdown",
+      "Shell",
+      "TypeScript",
+      "XML",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.yml",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    },
+    {
+      "toolId": "Stylelint",
+      "localConfigurationFile": ".stylelintrc.json",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    },
+    {
+      "toolId": "ESLint9",
+      "localConfigurationFile": "eslint.config.mjs",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": []
+}
