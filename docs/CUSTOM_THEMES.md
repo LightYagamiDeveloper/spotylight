@@ -18,7 +18,7 @@ You can also click **Reload** in Settings if a change was not picked up automati
 ### Themes folder location
 
 | Platform | Typical path |
-|----------|----------------|
+| ---------- | ---------------- |
 | Windows | `%APPDATA%\SpotyLight\Themes` |
 | macOS | `~/Library/Application Support/SpotyLight/Themes` |
 | Linux | `~/.config/SpotyLight/Themes` |
@@ -66,7 +66,7 @@ Use a unique filename. The id is what appears in settings and what you use when 
 ### Fields
 
 | Field | Required | Description |
-|-------|----------|-------------|
+| ------- | ---------- | ------------- |
 | `mode` | No (default `dark`) | `"dark"` or `"light"`. Controls which theme group the theme appears in and the app color scheme. |
 | `extends` | No | Built-in theme id or another custom theme’s id (filename without `.json`). Your theme is merged on top of the base. |
 | `colors` | No | Palette overrides. Invalid CSS colors are dropped and shown as a warning in Settings. |
@@ -83,7 +83,7 @@ Unspecified color and app values fall back to SpotyLight’s default theme (and 
 Supported `colors` keys:
 
 | Key | Typical use |
-|-----|-------------|
+| ----- | ------------- |
 | `background` | Main app background |
 | `background-alternate` | Alternate / nested background |
 | `surface` | Cards, inputs, elevated surfaces |
@@ -107,7 +107,7 @@ Values must be valid CSS colors recognized by SpotyLight’s color validator (fo
 Supported `app` keys (CSS values as strings):
 
 | Key | Description |
-|-----|-------------|
+| ----- | ------------- |
 | `content-max-width` | Max width of main content |
 | `root-font-size` | Root font size |
 | `overlay-header` | Header overlay background |
@@ -249,7 +249,7 @@ Notes:
 ## Troubleshooting
 
 | Symptom | What to check |
-|---------|----------------|
+| --------- | ---------------- |
 | Theme missing from the list | File must be `.json` in the Themes root; use **Reload**. |
 | Theme shows an error in Settings | JSON is invalid or not a top-level object. Fix the file and reload. |
 | Theme loads with a warning | One or more `colors` values were invalid and ignored. |

@@ -24,7 +24,7 @@ Ogni `__html` passa da un sanitizer con allowlist prima di raggiungere il DOM:
   blocca `javascript:` e gli schemi attivi.
 
 | File:riga | Sorgente del contenuto | Esito |
-|---|---|---|
+| --- | --- | --- |
 | `src/renderer/release-notes-modal.tsx:349` | Markdown delle release reso da api.github.com, poi DOMPurify | FP: sanificato |
 | `src/renderer/features/item-details/components/item-details-modal.tsx:244` | Biografia artista dal server musicale | FP: `sanitize()` |
 | `src/renderer/features/artists/components/album-artist-detail-content.tsx:269` | Biografia artista (`sanitizedBiography`, riga 235) | FP: `sanitize()` |

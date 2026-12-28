@@ -38,7 +38,7 @@ Scope is optional. When present, it must be one of (see `commitlint.config.mjs` 
 ### Product
 
 | Scope | Use for |
-|-------|---------|
+| ------- | --------- |
 | `player` | Queue, engines, mpv/web, playerbar, now-playing playback (any process) |
 | `radio` | Radio stations / radio playback |
 | `lyrics` | Lyrics fetch, display, lyrics-specific options |
@@ -55,7 +55,7 @@ Scope is optional. When present, it must be one of (see `commitlint.config.mjs` 
 ### Meta
 
 | Scope | Use for |
-|-------|---------|
+| ------- | --------- |
 | `api` | Multi-backend controller / normalize / query keys with no single feature owner |
 | `i18n` | Locales / Weblate |
 | `ci` | GitHub Actions / workflows |

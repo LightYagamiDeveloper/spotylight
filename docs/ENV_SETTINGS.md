@@ -9,7 +9,7 @@ These variables override app settings **on first run** when no persisted setting
 ## General
 
 | Setting | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `general.accent` | `rgb(53, 116, 252)` | `FS_GENERAL_ACCENT` | CSS `rgb(r, g, b)` string (e.g. `rgb(53, 116, 252)`). Invalid values are ignored. |
 | `general.albumBackground` | `false` | `FS_GENERAL_ALBUM_BACKGROUND` | `true` / `false` — Show album background image. |
 | `general.albumBackgroundBlur` | `3` | `FS_GENERAL_ALBUM_BACKGROUND_BLUR` | Blur amount for album background (number). |
@@ -64,7 +64,7 @@ These variables override app settings **on first run** when no persisted setting
 ## Playback
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `playback.mediaSession` | `false` | `FS_PLAYBACK_MEDIA_SESSION` | `true` / `false` — Media Session API (e.g. browser/media keys). |
 | `playback.webAudio` | `true` | `FS_PLAYBACK_WEB_AUDIO` | `true` / `false` — Use Web Audio for playback. |
 | `playback.audioFadeOnStatusChange` | `true` | `FS_PLAYBACK_AUDIO_FADE_ON_STATUS_CHANGE` | `true` / `false` — Fade on play/pause. |
@@ -83,7 +83,7 @@ These variables override app settings **on first run** when no persisted setting
 ## Discord
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `discord.enabled` | `false` | `FS_DISCORD_ENABLED` | `true` / `false` — Discord rich presence. |
 | `discord.clientId` | *(empty)* | `FS_DISCORD_CLIENT_ID` | Discord application ID (required for rich presence). |
 | `discord.displayType` | `app` | `FS_DISCORD_DISPLAY_TYPE` | `artist` / `app` / `song`. |
@@ -98,7 +98,7 @@ These variables override app settings **on first run** when no persisted setting
 ## Lyrics
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `lyrics.fetch` | `true` | `FS_LYRICS_FETCH` | `true` / `false` — Fetch lyrics. |
 | `lyrics.follow` | `true` | `FS_LYRICS_FOLLOW` | `true` / `false` — Follow current line. |
 | `lyrics.delayMs` | `0` | `FS_LYRICS_DELAY_MS` | Sync delay in milliseconds. |
@@ -119,7 +119,7 @@ These variables override app settings **on first run** when no persisted setting
 Applies to the default lyrics display profile (`lyricsDisplay.default`).
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `lyricsDisplay.default.paddingLeft` | `0` | `FS_LYRICS_PADDING_LEFT` | Left content padding as a percentage (`0`–`20`). |
 | `lyricsDisplay.default.paddingRight` | `0` | `FS_LYRICS_PADDING_RIGHT` | Right content padding as a percentage (`0`–`20`). |
 
@@ -128,7 +128,7 @@ Applies to the default lyrics display profile (`lyricsDisplay.default`).
 ## Auto DJ
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `autoDJ.albumStrategy` | `similar` | `FS_AUTO_DJ_ALBUM_STRATEGY` | `similar` / `library_random`. |
 | `autoDJ.allowDuplicates` | `false` | `FS_AUTO_DJ_ALLOW_DUPLICATES` | `true` / `false` — Allow songs or albums already in the queue to be added again. |
 | `autoDJ.enabled` | `false` | `FS_AUTO_DJ_ENABLED` | `true` / `false`. |
@@ -143,7 +143,7 @@ Applies to the default lyrics display profile (`lyricsDisplay.default`).
 ## CSS
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `css.content` | *(empty)* | `FS_CSS_CONTENT` | Custom CSS string (sanitized like in-app custom CSS). Set `FS_CSS_ENABLED=true` to apply. |
 | `css.enabled` | `false` | `FS_CSS_ENABLED` | `true` / `false` — Enable custom CSS. |
 
@@ -152,7 +152,7 @@ Applies to the default lyrics display profile (`lyricsDisplay.default`).
 ## Font
 
 | Setting path | Default | Env variable | Available values / Description |
-|-------------|---------|--------------|--------------------------------|
+| ------------- | --------- | -------------- | -------------------------------- |
 | `font.type` | `builtIn` | `FS_FONT_TYPE` | `builtIn` / `system` / `custom`. |
 | `font.builtIn` | `Inter` | `FS_FONT_BUILT_IN` | Built-in font name. |
 | `font.system` | *(empty)* | `FS_FONT_SYSTEM` | System font name (when type is `system`). |

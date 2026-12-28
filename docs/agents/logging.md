@@ -26,7 +26,7 @@ Skip: hot loops, every React render, expected empty states, data the user alread
 Configured threshold is `debug` | `info` (`LogLevel` in `/@/shared/logger/types`). Message severity is `debug` | `info` | `warn` | `error`.
 
 | Severity | Use for |
-|----------|---------|
+| ---------- | --------- |
 | `error` | Failed operation; include the error in `meta` or args |
 | `warn` | Degraded / unexpected but continuing |
 | `info` | Notable lifecycle (engine chosen, reconnect, update check) |

@@ -5,7 +5,7 @@ Conventions for UI in the renderer: imports, composition, CSS Modules, theme tok
 ## Imports
 
 | Use | Path |
-|-----|------|
+| ----- | ------ |
 | Shared UI / hooks / theme | `/@/shared/...` → `src/shared/...` |
 | Features / layouts / stores | `/@/renderer/...` → `src/renderer/...` |
 | i18n | `/@/i18n/...` or `react-i18next` / `i18next` as nearby files do |
@@ -39,7 +39,7 @@ Global CSS is rare (`src/shared/styles/global.css` and third-party/theme overrid
 ## Theme tokens
 
 | Layer | Source |
-|-------|--------|
+| ------- | -------- |
 | Types / shape | `src/shared/themes/app-theme-types.ts` |
 | Built-in themes | `src/shared/themes/*`, registry `app-theme.ts` |
 | Runtime CSS variables | injected as `--theme-*` / `--theme-colors-*` (see `use-app-theme`) |
@@ -58,7 +58,7 @@ User-loadable desktop theme JSON (`colors` / `app` / `mantineOverride` / `styles
 ## State (Zustand)
 
 | Scope | Where |
-|-------|--------|
+| ------- | -------- |
 | App-wide | `src/renderer/store/` — auth, settings, player, app chrome, etc. Prefer the barrel `src/renderer/store` when the store is re-exported; otherwise deep-import the `*.store.ts` file (e.g. `custom-themes.store.ts`). |
 | Feature | `src/renderer/features/<feature>/store/` (or a hook-colocated store) when state is feature-owned |
 | Remote SPA | `src/remote/store` — remote session / WebSocket only; not the library `api.controller` |
