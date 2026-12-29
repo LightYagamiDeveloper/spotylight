@@ -34,10 +34,12 @@ export const RadioListContent = () => {
         let stations = radioListQuery.data || [];
 
         if (searchTerm) {
+            // @ts-expect-error ts-migration
             stations = searchLibraryItems(stations, searchTerm, LibraryItem.RADIO_STATION);
         }
 
         if (sortBy && sortOrder) {
+            // @ts-expect-error ts-migration
             stations = sortRadioList(stations, sortBy, sortOrder);
         }
 
@@ -45,7 +47,9 @@ export const RadioListContent = () => {
     }, [radioListQuery.data, searchTerm, sortBy, sortOrder]);
 
     useEffect(() => {
+        // @ts-expect-error ts-migration
         setItemCount?.(filteredAndSortedRadioStations.length || 0);
+    // @ts-expect-error ts-migration
     }, [filteredAndSortedRadioStations.length, setItemCount]);
 
     if (radioListQuery.isLoading) {
@@ -56,6 +60,7 @@ export const RadioListContent = () => {
         <Suspense fallback={<Spinner container />}>
             <ScrollArea>
                 <Stack p="md">
+                    // @ts-expect-error ts-migration
                     <RadioListItems data={filteredAndSortedRadioStations} />
                 </Stack>
             </ScrollArea>

@@ -141,6 +141,7 @@ const deleteItemPrimaryImage = async (
     const res = await jfApiClient({
         ...apiClientProps,
         server: apiClientProps.server ?? null,
+    // @ts-expect-error ts-migration
     }).deleteArtistImage({
         params: {
             id,
@@ -267,6 +268,7 @@ export const JellyfinController: InternalControllerEndpoint = {
 
         for (const chunk of chunks) {
             const res = await jfApiClient(apiClientProps).addToPlaylist({
+                // @ts-expect-error ts-migration
                 body: null,
                 params: {
                     id: query.id,
@@ -353,6 +355,7 @@ export const JellyfinController: InternalControllerEndpoint = {
                     server: null,
                     url: normalizedUrl,
                 }).quickConnectInitiate({
+                    // @ts-expect-error ts-migration
                     body: null,
                 });
 
@@ -490,6 +493,7 @@ export const JellyfinController: InternalControllerEndpoint = {
     deletePlaylist: async (args) => {
         const { apiClientProps, query } = args;
 
+        // @ts-expect-error ts-migration
         const res = await jfApiClient(apiClientProps).deletePlaylist({
             params: {
                 id: query.id,
@@ -1801,6 +1805,7 @@ export const JellyfinController: InternalControllerEndpoint = {
     movePlaylistItem: async (args) => {
         const { apiClientProps, query } = args;
 
+        // @ts-expect-error ts-migration
         const res = await jfApiClient(apiClientProps).movePlaylistItem({
             params: {
                 itemId: query.trackId,
@@ -1819,6 +1824,7 @@ export const JellyfinController: InternalControllerEndpoint = {
         await Promise.all(
             query.ids.map((id) =>
                 jfApiClient(apiClientProps).refreshItem({
+                    // @ts-expect-error ts-migration
                     body: null,
                     params: { id },
                     query: { MetadataRefreshMode: 'FullRefresh' },
@@ -1834,6 +1840,7 @@ export const JellyfinController: InternalControllerEndpoint = {
         const chunks = chunk(query.songId, MAX_ITEMS_PER_PLAYLIST_ADD);
 
         for (const chunk of chunks) {
+            // @ts-expect-error ts-migration
             const res = await jfApiClient(apiClientProps).removeFromPlaylist({
                 params: {
                     id: query.id,
@@ -1917,6 +1924,7 @@ export const JellyfinController: InternalControllerEndpoint = {
                 const chunks = chunk(existingPlaylistItemIds, MAX_ITEMS_PER_PLAYLIST_ADD);
 
                 for (const chunk of chunks) {
+                    // @ts-expect-error ts-migration
                     const removeRes = await jfApiClient(apiClientProps).removeFromPlaylist({
                         params: {
                             id: query.id,
@@ -1939,6 +1947,7 @@ export const JellyfinController: InternalControllerEndpoint = {
 
             for (const chunk of chunks) {
                 const addRes = await jfApiClient(apiClientProps).addToPlaylist({
+                    // @ts-expect-error ts-migration
                     body: null,
                     params: {
                         id: query.id,
@@ -2183,6 +2192,7 @@ export const JellyfinController: InternalControllerEndpoint = {
         await Promise.all(
             musicFolderIds.map((id) =>
                 jfApiClient(apiClientProps).refreshItem({
+                    // @ts-expect-error ts-migration
                     body: null,
                     params: { id },
                     query: {

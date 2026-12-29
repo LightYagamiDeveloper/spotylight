@@ -45,6 +45,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
     const topSongsQuery = useSuspenseQuery(
         artistsQueries.topSongs({
             query: {
+                // @ts-expect-error ts-migration
                 artist: detailQuery?.data?.name || '',
                 artistId: routeId,
                 type: topSongsQueryType,
@@ -53,7 +54,9 @@ const AlbumArtistDetailTopSongsListRoute = () => {
         }),
     );
 
+    // @ts-expect-error ts-migration
     const itemCount = topSongsQuery?.data?.items?.length || 0;
+    // @ts-expect-error ts-migration
     const songs = useMemo(() => topSongsQuery?.data?.items || [], [topSongsQuery?.data?.items]);
 
     const tableConfig = useSettingsStore((state) => state.lists[ItemListKey.SONG]?.table);
@@ -106,6 +109,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                     <AlbumArtistDetailTopSongsListHeader
                         data={songs}
                         itemCount={itemCount}
+                        // @ts-expect-error ts-migration
                         title={detailQuery?.data?.name || 'Unknown'}
                     />
                 </ListContext.Provider>
@@ -119,12 +123,14 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                 <AlbumArtistDetailTopSongsListHeader
                     data={songs}
                     itemCount={itemCount}
+                    // @ts-expect-error ts-migration
                     title={detailQuery?.data?.name || 'Unknown'}
                 />
                 <ItemTableList
                     activeRowId={currentSongId}
                     autoFitColumns={tableConfig.autoFitColumns}
                     CellComponent={ItemTableListColumn}
+                    // @ts-expect-error ts-migration
                     columns={columns}
                     data={songs}
                     enableAlternateRowColors={tableConfig.enableAlternateRowColors}

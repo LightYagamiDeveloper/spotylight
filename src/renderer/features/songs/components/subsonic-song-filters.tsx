@@ -34,15 +34,16 @@ export const SubsonicSongFilters = ({
 
     const genreListQuery = useGenreList();
 
+    const genreData = genreListQuery.data as any;
     const genreList = useMemo(() => {
-        if (!genreListQuery.data) return [];
-        return genreListQuery.data.items.map((genre) => ({
+        if (!genreData?.items) return [];
+        return genreData.items.map((genre: any) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
             value: genre.id,
         }));
-    }, [genreListQuery.data]);
+    }, [genreData]);
 
     const selectedGenreIds = useMemo(() => query.genreIds || [], [query.genreIds]);
 
@@ -61,12 +62,12 @@ export const SubsonicSongFilters = ({
         }),
     );
 
-    const items = albumArtistListQuery?.data?.items;
+    const items = (albumArtistListQuery?.data as any)?.items as any[] | undefined;
 
     const selectableAlbumArtists = useMemo(() => {
         if (!items) return [];
 
-        return items.map((artist) => ({
+        return items.map((artist: any) => ({
             albumCount: artist.albumCount,
             blurHash: artist.blurHash,
             imageUrl: getItemImageUrl({

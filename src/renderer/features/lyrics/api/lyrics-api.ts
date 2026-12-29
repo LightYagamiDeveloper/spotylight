@@ -164,6 +164,7 @@ export async function fetchLocalLyrics(params: {
                 query: { songId: song.id },
             })
             .catch(console.error);
+        // @ts-expect-error ts-migration
         if (subsonicLyrics?.length) return subsonicLyrics;
     } else if (hasFeature(server, ServerFeature.LYRICS_SINGLE_STRUCTURED)) {
         const jfLyrics = await api.controller

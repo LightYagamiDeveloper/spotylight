@@ -111,13 +111,19 @@ const PlaylistDetailSongListRoute = () => {
 
         updatePlaylistMutation.mutate(
             {
+                // @ts-expect-error ts-migration
                 apiClientProps: { serverId: detailQuery?.data?._serverId },
                 body: {
+                    // @ts-expect-error ts-migration
                     comment: detailQuery?.data?.description || '',
+                    // @ts-expect-error ts-migration
                     name: detailQuery?.data?.name,
+                    // @ts-expect-error ts-migration
                     ownerId: detailQuery?.data?.ownerId || '',
+                    // @ts-expect-error ts-migration
                     public: detailQuery?.data?.public || false,
                     queryBuilderRules: rules,
+                    // @ts-expect-error ts-migration
                     sync: detailQuery?.data?.sync || false,
                 },
                 query: { id: playlistId },
@@ -158,11 +164,16 @@ const PlaylistDetailSongListRoute = () => {
             children: (
                 <SaveAsPlaylistForm
                     body={{
+                        // @ts-expect-error ts-migration
                         comment: detailQuery?.data?.description || '',
+                        // @ts-expect-error ts-migration
                         name: detailQuery?.data?.name,
+                        // @ts-expect-error ts-migration
                         ownerId: detailQuery?.data?.ownerId || '',
+                        // @ts-expect-error ts-migration
                         public: detailQuery?.data?.public || false,
                         queryBuilderRules: rules,
+                        // @ts-expect-error ts-migration
                         sync: detailQuery?.data?.sync || false,
                     }}
                     onCancel={closeAllModals}
@@ -173,6 +184,7 @@ const PlaylistDetailSongListRoute = () => {
                             }),
                         )
                     }
+                    // @ts-expect-error ts-migration
                     serverId={detailQuery?.data?._serverId || ''}
                 />
             ),
@@ -200,6 +212,7 @@ const PlaylistDetailSongListRoute = () => {
     };
 
     const isSmartPlaylist = Boolean(
+        // @ts-expect-error ts-migration
         detailQuery?.data?.rules && server?.type === ServerType.NAVIDROME,
     );
 

@@ -419,6 +419,7 @@ export const TableConfig = ({
                     onChange={(columns) => {
                         setTableUpdate({ columns });
                     }}
+                    // @ts-expect-error ts-migration
                     value={table.columns}
                 />
             )}

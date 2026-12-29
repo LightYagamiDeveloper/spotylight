@@ -164,6 +164,7 @@ export const AlbumListView = ({
                     return (
                         <AlbumListInfiniteTable
                             autoFitColumns={table.autoFitColumns}
+                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
@@ -181,6 +182,7 @@ export const AlbumListView = ({
                     return (
                         <AlbumListPaginatedTable
                             autoFitColumns={table.autoFitColumns}
+                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}

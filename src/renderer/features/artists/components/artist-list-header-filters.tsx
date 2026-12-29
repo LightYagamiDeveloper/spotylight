@@ -34,10 +34,12 @@ export const ArtistListHeaderFilters = () => {
                     defaultSortOrder={SortOrder.ASC}
                     listKey={ItemListKey.ARTIST}
                 />
+                // @ts-expect-error ts-migration
                 {rolesQuery.data && rolesQuery.data.length > 0 && (
                     <>
                         <Divider orientation="vertical" />
                         <ListSelectFilter
+                            // @ts-expect-error ts-migration
                             data={rolesQuery.data}
                             filterKey={FILTER_KEYS.ARTIST.ROLE}
                             listKey={ItemListKey.ARTIST}

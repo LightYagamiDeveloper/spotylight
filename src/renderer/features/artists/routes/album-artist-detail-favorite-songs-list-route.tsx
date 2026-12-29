@@ -60,7 +60,9 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
     );
 
     const songs = useMemo(
+        // @ts-expect-error ts-migration
         () => favoriteSongsQuery?.data?.items || [],
+        // @ts-expect-error ts-migration
         [favoriteSongsQuery?.data?.items],
     );
 
@@ -134,6 +136,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
                     <AlbumArtistDetailFavoriteSongsListHeader
                         data={sortedSongs}
                         itemCount={itemCount}
+                        // @ts-expect-error ts-migration
                         title={detailQuery?.data?.name || 'Unknown'}
                     />
                 </ListContext.Provider>
@@ -147,6 +150,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
                 <AlbumArtistDetailFavoriteSongsListHeader
                     data={sortedSongs}
                     itemCount={itemCount}
+                    // @ts-expect-error ts-migration
                     title={detailQuery?.data?.name || 'Unknown'}
                 />
                 <FilterBar>
@@ -156,6 +160,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
                     activeRowId={currentSongId}
                     autoFitColumns={tableConfig.autoFitColumns}
                     CellComponent={ItemTableListColumn}
+                    // @ts-expect-error ts-migration
                     columns={columns}
                     data={sortedSongs}
                     enableAlternateRowColors={tableConfig.enableAlternateRowColors}

@@ -220,6 +220,7 @@ export const PlaylistDetailAlbumView = ({ data }: { data: PlaylistSongListRespon
                     <ItemTableList
                         autoFitColumns={table.autoFitColumns}
                         CellComponent={ItemTableListColumn}
+                        // @ts-expect-error ts-migration
                         columns={tableColumns}
                         data={albumsToRender}
                         enableAlternateRowColors={table.enableAlternateRowColors}

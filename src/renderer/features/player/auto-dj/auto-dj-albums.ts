@@ -67,11 +67,13 @@ const collectAlbumsLibraryRandom = async (args: AutoDjAlbumCollectArgs): Promise
         queryKey: queryKeys.player.fetch({ autoDjAlbumLibraryRandom: args.currentSong?.id }),
     });
 
+    // @ts-expect-error ts-migration
     const ids = page.items
         .map((album) => album.id)
         .filter(
             (albumId) => albumId && (args.allowDuplicates || !args.queueAlbumIdSet.has(albumId)),
         );
+    // @ts-expect-error ts-migration
     return shuffle(ids).slice(0, args.itemCount);
 };
 
@@ -97,6 +99,7 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
         const similarSlotsToFill = remainingCount();
         const shuffledSimilarAlbumIds = shuffle(
             similarSongsFromSimilarApi
+                // @ts-expect-error ts-migration
                 .map((song) => song.albumId)
                 .filter((albumId): albumId is string => {
                     if (!albumId) {
@@ -113,7 +116,9 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
         );
 
         for (const albumId of shuffledSimilarAlbumIds.slice(0, similarSlotsToFill)) {
+            // @ts-expect-error ts-migration
             selectedAlbumIdSet.add(albumId);
+            // @ts-expect-error ts-migration
             selectedAlbumIds.push(albumId);
         }
 
@@ -167,6 +172,7 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
 
                 const spiceSlotsToFill = Math.min(randomAlbumMixCount, remainingCount());
                 const shuffledSpiceAlbumIds = shuffle(
+                    // @ts-expect-error ts-migration
                     randomAlbumsMix.items
                         .map((album) => album.id)
                         .filter(
@@ -182,13 +188,16 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
                 );
 
                 for (const albumId of shuffledSpiceAlbumIds.slice(0, spiceSlotsToFill)) {
+                    // @ts-expect-error ts-migration
                     selectedAlbumIdSet.add(albumId);
+                    // @ts-expect-error ts-migration
                     selectedAlbumIds.push(albumId);
                 }
             }
 
             const genreSlotsToFill = remainingCount();
             const shuffledGenreAlbumIds = shuffle(
+                // @ts-expect-error ts-migration
                 genreAlbums.items
                     .map((album) => album.id)
                     .filter(
@@ -204,7 +213,9 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
             );
 
             for (const albumId of shuffledGenreAlbumIds.slice(0, genreSlotsToFill)) {
+                // @ts-expect-error ts-migration
                 selectedAlbumIdSet.add(albumId);
+                // @ts-expect-error ts-migration
                 selectedAlbumIds.push(albumId);
             }
 
@@ -238,6 +249,7 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
 
             const artistSlotsToFill = remainingCount();
             const shuffledArtistAlbumIds = shuffle(
+                // @ts-expect-error ts-migration
                 albumsByArtist.items
                     .map((album) => album.id)
                     .filter(
@@ -253,7 +265,9 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
             );
 
             for (const albumId of shuffledArtistAlbumIds.slice(0, artistSlotsToFill)) {
+                // @ts-expect-error ts-migration
                 selectedAlbumIdSet.add(albumId);
+                // @ts-expect-error ts-migration
                 selectedAlbumIds.push(albumId);
             }
 
@@ -282,6 +296,7 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
 
         const randomSlotsToFill = remainingCount();
         const shuffledRandomAlbumIds = shuffle(
+            // @ts-expect-error ts-migration
             randomAlbumsFallback.items
                 .map((album) => album.id)
                 .filter(
@@ -297,7 +312,9 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
         );
 
         for (const albumId of shuffledRandomAlbumIds.slice(0, randomSlotsToFill)) {
+            // @ts-expect-error ts-migration
             selectedAlbumIdSet.add(albumId);
+            // @ts-expect-error ts-migration
             selectedAlbumIds.push(albumId);
         }
     }

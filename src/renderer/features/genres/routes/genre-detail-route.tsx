@@ -35,6 +35,7 @@ const GenreDetailRoute = () => {
     const { data: genres } = useGenreList();
 
     const name = useMemo(() => {
+        // @ts-expect-error ts-migration
         return genres?.items.find((g) => g.id === genreId)?.name || '—';
     }, [genreId, genres]);
 

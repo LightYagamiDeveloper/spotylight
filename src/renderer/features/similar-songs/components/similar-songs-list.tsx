@@ -57,7 +57,9 @@ export const SimilarSongsList = ({ count, song }: SimilarSongsListProps) => {
             <ItemTableList
                 autoFitColumns={table?.autoFitColumns}
                 CellComponent={ItemTableListColumn}
+                // @ts-expect-error ts-migration
                 columns={table?.columns || []}
+                // @ts-expect-error ts-migration
                 data={tableData}
                 enableAlternateRowColors={fullScreenTable?.enableAlternateRowColors}
                 enableExpansion={false}

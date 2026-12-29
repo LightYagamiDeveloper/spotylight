@@ -52,6 +52,7 @@ export const TagEditorSettings = () => {
         }),
         enabled: Boolean(serverId),
     });
+    const tagData = tagsQuery.data as any;
 
     const configuredKeys = Object.keys(tagConfigs).sort((a, b) => {
         const labelA = KNOWN_TAG_MAP.get(a)?.tagName ?? a;
@@ -112,9 +113,9 @@ export const TagEditorSettings = () => {
         .sort((a, b) => a.label.localeCompare(b.label));
 
     const autocompleteSourceOptions = useMemo(() => {
-        const excluded = new Set(tagsQuery.data?.excluded.song ?? []);
+        const excluded = new Set(tagData?.excluded?.song ?? []);
         const serverTagOptions =
-            tagsQuery.data?.tags
+            tagData?.tags
                 ?.filter((tag) => !excluded.has(tag.name))
                 .map((tag) => ({
                     label: NDSongQueryFieldsLabelMap[tag.name] ?? titleCase(tag.name),
@@ -134,7 +135,7 @@ export const TagEditorSettings = () => {
             },
             ...serverTagOptions,
         ];
-    }, [t, tagsQuery.data?.excluded.song, tagsQuery.data?.tags]);
+    }, [t, tagData?.excluded?.song, tagData?.tags]);
 
     const multiValueToggleData = [
         {

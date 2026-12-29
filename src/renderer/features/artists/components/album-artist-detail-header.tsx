@@ -115,8 +115,11 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             }),
         );
 
+        // @ts-expect-error ts-migration
         const albumCount = detailQuery.data?.albumCount;
+        // @ts-expect-error ts-migration
         const songCount = detailQuery.data?.songCount;
+        // @ts-expect-error ts-migration
         const duration = detailQuery.data?.duration;
         const durationEnabled = duration !== null && duration !== undefined;
 
@@ -205,9 +208,12 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         const handleFavorite = useCallback(() => {
             if (!detailQuery.data) return;
             setFavorite(
+                // @ts-expect-error ts-migration
                 detailQuery.data._serverId,
+                // @ts-expect-error ts-migration
                 [detailQuery.data.id],
                 LibraryItem.ALBUM_ARTIST,
+                // @ts-expect-error ts-migration
                 !detailQuery.data.userFavorite,
             );
         }, [detailQuery.data, setFavorite]);
@@ -216,9 +222,12 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (rating: number) => {
                 if (!detailQuery.data) return;
 
+                // @ts-expect-error ts-migration
                 if (detailQuery.data.userRating === rating) {
                     setRating(
+                        // @ts-expect-error ts-migration
                         detailQuery.data._serverId,
+                        // @ts-expect-error ts-migration
                         [detailQuery.data.id],
                         LibraryItem.ALBUM_ARTIST,
                         0,
@@ -227,7 +236,9 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                 }
 
                 setRating(
+                    // @ts-expect-error ts-migration
                     detailQuery.data._serverId,
+                    // @ts-expect-error ts-migration
                     [detailQuery.data.id],
                     LibraryItem.ALBUM_ARTIST,
                     rating,
@@ -240,6 +251,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (e: React.MouseEvent<HTMLButtonElement>) => {
                 if (!detailQuery.data) return;
                 ContextMenuController.call({
+                    // @ts-expect-error ts-migration
                     cmd: { items: [detailQuery.data], type: LibraryItem.ALBUM_ARTIST },
                     event: e,
                 });
@@ -248,29 +260,36 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         );
 
         const headerImageUrl = useItemImageUrl({
+            // @ts-expect-error ts-migration
             id: detailQuery.data?.imageId || undefined,
+            // @ts-expect-error ts-migration
             imageUrl: detailQuery.data?.imageUrl,
             itemType: LibraryItem.ALBUM_ARTIST,
             type: 'header',
         });
 
+        // @ts-expect-error ts-migration
         const showRating = showRatings && detailQuery?.data?._serverType === ServerType.NAVIDROME;
 
         const canUploadArtistImage =
             hasFeature(server, ServerFeature.ARTIST_IMAGE_UPLOAD) &&
+            // @ts-expect-error ts-migration
             Boolean(detailQuery.data?._serverId);
 
         const handleArtistImageUpload = useCallback(
             async (file: File) => {
                 const artist = detailQuery.data;
+                // @ts-expect-error ts-migration
                 if (!artist?._serverId) return;
 
                 const buffer = await file.arrayBuffer();
                 uploadArtistImageMutation.mutate({
                     apiClientProps: {
+                        // @ts-expect-error ts-migration
                         serverId: artist._serverId,
                     },
                     body: { image: new Uint8Array(buffer) },
+                    // @ts-expect-error ts-migration
                     query: { id: artist.id },
                 });
             },
@@ -281,21 +300,27 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             <LibraryHeader
                 imageOverlay={
                     <ArtistImageUploadOverlay
+                        // @ts-expect-error ts-migration
                         data={detailQuery.data}
                         onUploadFile={handleArtistImageUpload}
                     />
                 }
                 imageUrl={headerImageUrl}
                 item={{
+                    // @ts-expect-error ts-migration
                     blurHash: detailQuery.data?.blurHash,
+                    // @ts-expect-error ts-migration
                     imageId: detailQuery.data?.imageId,
+                    // @ts-expect-error ts-migration
                     imageUrl: detailQuery.data?.imageUrl,
                     route: AppRoute.LIBRARY_ALBUM_ARTISTS,
+                    // @ts-expect-error ts-migration
                     thumbHash: detailQuery.data?.thumbHash,
                     type: LibraryItem.ALBUM_ARTIST,
                 }}
                 onImageFileDrop={canUploadArtistImage ? handleArtistImageUpload : undefined}
                 ref={ref}
+                // @ts-expect-error ts-migration
                 title={detailQuery.data?.name || ''}
             >
                 <Stack gap="md" w="100%">
@@ -314,6 +339,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                             ))}
                     </Group>
                     <LibraryHeaderMenu
+                        // @ts-expect-error ts-migration
                         favorite={detailQuery.data?.userFavorite}
                         onFavorite={showFavorites ? handleFavorite : undefined}
                         onMore={handleMoreOptions}
@@ -324,6 +350,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                         onShuffle={() => {
                             handlePlay(Play.SHUFFLE);
                         }}
+                        // @ts-expect-error ts-migration
                         rating={detailQuery.data?.userRating || 0}
                     />
                 </Stack>

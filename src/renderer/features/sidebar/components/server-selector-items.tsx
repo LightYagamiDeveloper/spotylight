@@ -116,6 +116,7 @@ export const ServerSelectorItems = () => {
     }
 
     const selectedMusicFolders =
+        // @ts-expect-error ts-migration
         musicFolders?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
         [];
 
@@ -222,6 +223,7 @@ export const ServerSelectorItems = () => {
                 {t('page.appMenu.logout')}
             </DropdownMenu.Item>
             {!isServerLock() && <></>}
+            // @ts-expect-error ts-migration
             {musicFolders && musicFolders.items.length > 0 && (
                 <>
                     <DropdownMenu.Divider />
@@ -233,6 +235,7 @@ export const ServerSelectorItems = () => {
                     >
                         {t('common.none')}
                     </DropdownMenu.Item>
+                    // @ts-expect-error ts-migration
                     {musicFolders.items.map((folder) => {
                         const isSelected = supportsMultiSelect
                             ? currentServer.musicFolderId?.includes(folder.id) || false

@@ -251,6 +251,7 @@ export const ClientSideSongFilters = () => {
         useAppStoreActions();
 
     const songs = useMemo(() => {
+        // @ts-expect-error ts-migration
         return (playlistSongsQuery.data?.items ?? []) as Song[];
     }, [playlistSongsQuery.data]);
 

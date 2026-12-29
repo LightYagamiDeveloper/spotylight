@@ -70,15 +70,16 @@ export const NavidromeSongFilters = ({
         }),
     );
 
+    const genreData = genreListQuery?.data as any;
     const genreList = useMemo(() => {
-        if (!genreListQuery?.data) return [];
-        return genreListQuery.data.items.map((genre) => ({
+        if (!genreData?.items) return [];
+        return genreData.items.map((genre: any) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
             value: genre.id,
         }));
-    }, [genreListQuery.data]);
+    }, [genreData]);
 
     const albumArtistListQuery = useSuspenseQuery(
         artistsQueries.albumArtistList({
@@ -96,9 +97,9 @@ export const NavidromeSongFilters = ({
     );
 
     const selectableAlbumArtists = useMemo(() => {
-        if (!albumArtistListQuery?.data?.items) return [];
+        if (!(albumArtistListQuery?.data as any)?.items) return [];
 
-        return albumArtistListQuery?.data?.items?.map((artist) => ({
+        return (albumArtistListQuery?.data as any)?.items?.map((artist) => ({
             albumCount: artist.albumCount,
             blurHash: artist.blurHash,
             dominantColor: artist.dominantColor,
@@ -112,7 +113,7 @@ export const NavidromeSongFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [albumArtistListQuery.data?.items]);
+    }, [(albumArtistListQuery.data as any)?.items]);
 
     // Helper function to convert boolean/null to segment value
     const booleanToSegmentValue = (value: boolean | null | undefined): string => {

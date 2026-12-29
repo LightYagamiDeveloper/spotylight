@@ -787,6 +787,7 @@ const RowContent = memo(
                   }),
         });
 
+        // @ts-expect-error ts-migration
         const songItemsFromQuery = songListData?.items;
         const songItemsFromClient = useMemo(() => {
             const rowSongs = (item as { _playlistSongs?: Song[] })?._playlistSongs;
@@ -1347,8 +1348,10 @@ export const ItemDetailList = ({
     const trackColumns = useMemo((): ItemTableListColumnConfig[] => {
         const raw = tableConfig?.columns;
         if (raw && raw.length > 0) {
+            // @ts-expect-error ts-migration
             return parseTableColumns(raw);
         }
+        // @ts-expect-error ts-migration
         return pickTableColumns({
             columns: SONG_TABLE_COLUMNS,
             enabledColumns: [

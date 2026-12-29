@@ -124,19 +124,15 @@ export const useTagAutocompleteSuggestions = ({
         let serverNames: string[] = [];
 
         if (source === 'serverArtists') {
-            serverNames =
-                artistQuery.data?.items.map((artist) => artist.name).filter(Boolean) ?? [];
+            serverNames = (((artistQuery.data as any)?.items ?? []).map((artist: any) => artist?.name).filter(Boolean)) as string[];
         } else if (source === 'serverGenres') {
-            serverNames = genreQuery.data?.items.map((genre) => genre.name).filter(Boolean) ?? [];
+            serverNames = (((genreQuery.data as any)?.items ?? []).map((genre: any) => genre?.name).filter(Boolean)) as string[];
         } else if (serverTagName) {
-            const tag = tagListQuery.data?.tags?.find((item) => item.name === serverTagName);
-            serverNames =
-                tag?.options
-                    .map((option) => option.name)
-                    .filter(
-                        (name) => name && (!canSearch || name.toLowerCase().includes(searchLower)),
-                    )
-                    .slice(0, SUGGESTION_LIMIT) ?? [];
+            const tag = ((tagListQuery.data as any)?.tags ?? []).find((item: any) => item.name === serverTagName);
+            serverNames = (((tag?.options ?? []) as any[])
+                .map((option: any) => option?.name)
+                .filter((name: any) => name && (!canSearch || String(name).toLowerCase().includes(searchLower)))
+                .slice(0, SUGGESTION_LIMIT)) as string[];
         }
 
         if (source === 'serverArtists' || source === 'serverGenres' || serverTagName) {
@@ -154,15 +150,15 @@ export const useTagAutocompleteSuggestions = ({
 
         return nextGroups;
     }, [
-        artistQuery.data?.items,
+        (artistQuery.data as any)?.items,
         canSearch,
         customValues,
         debouncedSearch,
-        genreQuery.data?.items,
+        (genreQuery.data as any)?.items,
         serverTagName,
         source,
         t,
-        tagListQuery.data?.tags,
+        (tagListQuery.data as any)?.tags,
     ]);
 
     return { groups, isLoading };

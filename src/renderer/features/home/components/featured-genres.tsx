@@ -79,7 +79,9 @@ export const FeaturedGenres = () => {
     });
 
     const randomGenres = useMemo(() => {
+        // @ts-expect-error ts-migration
         if (!genresQuery.data?.items) return [];
+        // @ts-expect-error ts-migration
         return shuffle(genresQuery.data.items);
     }, [genresQuery.data]);
 

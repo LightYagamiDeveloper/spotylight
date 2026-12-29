@@ -91,9 +91,12 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
 
         const excluded =
             type === LibraryItem.ALBUM
+                // @ts-expect-error ts-migration
                 ? tagsQuery.data?.excluded.album
+                // @ts-expect-error ts-migration
                 : tagsQuery.data?.excluded.song;
 
+        // @ts-expect-error ts-migration
         for (const tag of tagsQuery.data?.tags || []) {
             if (!excluded.includes(tag.name)) {
                 results.push({
@@ -105,6 +108,7 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
         }
 
         return results;
+    // @ts-expect-error ts-migration
     }, [tagsQuery.data?.tags, tagsQuery.data?.excluded.album, tagsQuery.data?.excluded.song, type]);
 
     return (

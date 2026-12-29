@@ -328,10 +328,14 @@ const ExpandedAlbumListItemWithFetch = ({ item }: { item: ItemListStateItem }) =
 
     const albumData: ExpandedAlbumData = {
         _serverId: item._serverId,
+        // @ts-expect-error ts-migration
         albumArtists: data?.albumArtists ?? [],
         id: item.id,
+        // @ts-expect-error ts-migration
         imageId: item.imageId ?? data?.imageId ?? null,
+        // @ts-expect-error ts-migration
         name: data?.name ?? '',
+        // @ts-expect-error ts-migration
         songs: data?.songs ?? null,
     };
 

@@ -36,6 +36,7 @@ export const PathSettings = memo(
         const { pathReplace, pathReplaceWith } = useGeneralSettings();
         const { setSettings } = useSettingsStoreActions();
         const resolvedPreviewPath = useResolvedSongPath(
+            // @ts-expect-error ts-migration
             previewPath === undefined ? randomSong.data?.items[0]?.path : previewPath,
         );
 

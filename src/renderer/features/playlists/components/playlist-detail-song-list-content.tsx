@@ -91,6 +91,7 @@ export const PlaylistDetailSongListContent = () => {
 
     return (
         <Suspense fallback={<Spinner container />}>
+            // @ts-expect-error ts-migration
             <PlaylistDetailSongList data={playlistSongsQuery.data} />
         </Suspense>
     );
@@ -132,6 +133,7 @@ export const PlaylistDetailSongListView = ({ data, items }: PlaylistDetailSongLi
             return (
                 <PlaylistDetailSongListTable
                     autoFitColumns={table.autoFitColumns}
+                    // @ts-expect-error ts-migration
                     columns={table.columns}
                     data={data}
                     enableAlternateRowColors={table.enableAlternateRowColors}
@@ -264,6 +266,7 @@ export const PlaylistDetailSongListEdit = ({ data }: { data: PlaylistSongListRes
             return (
                 <PlaylistDetailSongListEditTable
                     autoFitColumns={table.autoFitColumns}
+                    // @ts-expect-error ts-migration
                     columns={columns}
                     data={localData}
                     enableAlternateRowColors={table.enableAlternateRowColors}

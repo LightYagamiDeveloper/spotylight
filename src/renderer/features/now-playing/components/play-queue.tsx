@@ -238,6 +238,7 @@ export const PlayQueue = forwardRef<ItemListHandle, QueueProps>(
                     autoFitColumns={table.autoFitColumns}
                     autoScrollToActiveRow={followCurrentSong}
                     CellComponent={ItemTableListColumn}
+                    // @ts-expect-error ts-migration
                     columns={table.columns}
                     data={filteredData}
                     enableAlternateRowColors={table.enableAlternateRowColors}

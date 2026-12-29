@@ -112,6 +112,7 @@ export const ArtistListView = ({
                     return (
                         <ArtistListInfiniteTable
                             autoFitColumns={table.autoFitColumns}
+                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
@@ -129,6 +130,7 @@ export const ArtistListView = ({
                     return (
                         <ArtistListPaginatedTable
                             autoFitColumns={table.autoFitColumns}
+                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}

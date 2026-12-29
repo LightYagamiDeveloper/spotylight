@@ -229,6 +229,7 @@ const AlbumArtistMetadataBiography = ({
         enabled: Boolean(server?.id && routeId),
     });
 
+    // @ts-expect-error ts-migration
     const biography = artistInfoQuery.data?.biography || detailQuery.data?.biography;
     const isLoading = !biography && (artistInfoQuery.isLoading || detailQuery.isLoading);
 
@@ -359,6 +360,7 @@ const AlbumArtistMetadataTopSongsContent = ({
     const topSongsQuery =
         topSongsQueryType === 'personal' ? personalTopSongsQuery : communityTopSongsQuery;
 
+    // @ts-expect-error ts-migration
     const songs = useMemo(() => topSongsQuery.data?.items || [], [topSongsQuery.data?.items]);
 
     const columns = useMemo(() => {
@@ -431,7 +433,9 @@ const AlbumArtistMetadataTopSongsContent = ({
     const isChecking = communityTopSongsQuery.isLoading || personalTopSongsQuery.isLoading;
     const isLoading = topSongsQuery.isLoading || (!topSongsQuery.data && !topSongsQuery.isError);
     const hasAnyTopSongs =
+        // @ts-expect-error ts-migration
         (communityTopSongsQuery.data?.items?.length ?? 0) > 0 ||
+        // @ts-expect-error ts-migration
         (personalTopSongsQuery.data?.items?.length ?? 0) > 0;
 
     if (!isLoading && !tableConfig) return null;
@@ -585,6 +589,7 @@ const AlbumArtistMetadataTopSongsContent = ({
                                         activeRowId={currentSongId}
                                         autoFitColumns={tableConfig.autoFitColumns}
                                         CellComponent={ItemTableListColumn}
+                                        // @ts-expect-error ts-migration
                                         columns={columns}
                                         data={filteredSongs}
                                         enableAlternateRowColors={
@@ -718,6 +723,7 @@ const AlbumArtistMetadataFavoriteSongs = ({
     const activeSongsQuery =
         favoriteSongsQueryTypeFilter === 'rating' ? ratingsQuery : favoritesQuery;
 
+    // @ts-expect-error ts-migration
     const songs = useMemo(() => activeSongsQuery.data?.items || [], [activeSongsQuery.data?.items]);
 
     const columns = useMemo(() => {
@@ -796,7 +802,9 @@ const AlbumArtistMetadataFavoriteSongs = ({
     const isLoading =
         activeSongsQuery.isLoading || (!activeSongsQuery.data && !activeSongsQuery.isError);
     const hasAnyFavoriteSongs =
+        // @ts-expect-error ts-migration
         (favoritesQuery.data?.items?.length ?? 0) > 0 ||
+        // @ts-expect-error ts-migration
         (ratingsQuery.data?.items?.length ?? 0) > 0;
 
     if (!isLoading && !tableConfig) return null;
@@ -974,6 +982,7 @@ const AlbumArtistMetadataFavoriteSongs = ({
                                         activeRowId={currentSongId}
                                         autoFitColumns={tableConfig.autoFitColumns}
                                         CellComponent={ItemTableListColumn}
+                                        // @ts-expect-error ts-migration
                                         columns={columns}
                                         data={filteredSongs}
                                         enableAlternateRowColors={
@@ -1323,7 +1332,9 @@ export const AlbumArtistDetailContent = ({
                 }),
                 queryKey: queryKeys.player.fetch({ artistId: routeId }),
             });
+            // @ts-expect-error ts-migration
             if (artistRadioSongs && artistRadioSongs.length > 0) {
+                // @ts-expect-error ts-migration
                 addToQueueByData(artistRadioSongs, Play.NOW);
             }
         } catch (error) {

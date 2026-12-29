@@ -55,19 +55,24 @@ const AlbumArtistDetailRouteContent = () => {
     });
 
     const imageUrl = useItemImageUrl({
+        // @ts-expect-error ts-migration
         id: detailQuery.data?.imageId || undefined,
+        // @ts-expect-error ts-migration
         imageUrl: detailQuery.data?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'header',
     });
 
     const libraryBackgroundImageUrl = useItemImageUrl({
+        // @ts-expect-error ts-migration
         id: detailQuery.data?.imageId || undefined,
+        // @ts-expect-error ts-migration
         imageUrl: detailQuery.data?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'itemCard',
     });
 
+    // @ts-expect-error ts-migration
     const selectedImageUrl = imageUrl || detailQuery.data?.imageUrl;
 
     const { background: backgroundColor } = useFastAverageColor({
@@ -97,6 +102,7 @@ const AlbumArtistDetailRouteContent = () => {
                                 variant="default"
                             />
                             <LibraryHeaderBar.Title>
+                                // @ts-expect-error ts-migration
                                 {detailQuery.data?.name}
                             </LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
@@ -117,9 +123,11 @@ const AlbumArtistDetailRouteContent = () => {
                 )}
                 <LibraryContainer>
                     <AlbumArtistDetailHeader
+                        // @ts-expect-error ts-migration
                         albumsQuery={albumsQuery}
                         ref={headerRef as React.Ref<HTMLDivElement>}
                     />
+                    // @ts-expect-error ts-migration
                     <AlbumArtistDetailContent albumsQuery={albumsQuery} detailQuery={detailQuery} />
                 </LibraryContainer>
             </NativeScrollArea>

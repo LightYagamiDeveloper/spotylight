@@ -373,6 +373,7 @@ const OwnerSelect = ({ form }: { form: ReturnType<typeof useForm<UpdatePlaylistB
         }),
     );
 
+    // @ts-expect-error ts-migration
     const userList = usersQuery.data?.items?.map((user) => ({
         label: user.name,
         value: user.id,

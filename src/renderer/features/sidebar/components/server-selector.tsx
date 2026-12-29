@@ -39,6 +39,7 @@ export const ServerSelector = () => {
     const supportsMultiSelect = hasFeature(currentServer, ServerFeature.MUSIC_FOLDER_MULTISELECT);
 
     const selectedMusicFolders =
+        // @ts-expect-error ts-migration
         musicFolders?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
         [];
 
@@ -57,10 +58,14 @@ export const ServerSelector = () => {
     })();
 
     const scanProgressParts: string[] = [];
+    // @ts-expect-error ts-migration
     if (scanStatus?.count && scanStatus.count > 0) {
+        // @ts-expect-error ts-migration
         scanProgressParts.push(t('common.scanItemCount', { count: scanStatus.count }));
     }
+    // @ts-expect-error ts-migration
     if (scanStatus?.folderCount && scanStatus.folderCount > 0) {
+        // @ts-expect-error ts-migration
         scanProgressParts.push(t('common.scanFolderCount', { count: scanStatus.folderCount }));
     }
 

@@ -96,7 +96,7 @@ const AlbumArtistTitle = () => {
         }),
     );
 
-    return <LibraryHeaderBar.Title>{albumArtist?.name || '—'}</LibraryHeaderBar.Title>;
+    const aa = albumArtist as any; return <LibraryHeaderBar.Title>{aa?.name || '—'}</LibraryHeaderBar.Title>;
 };
 
 const GenreTitle = () => {
@@ -104,9 +104,10 @@ const GenreTitle = () => {
 
     const { data: genre } = useGenreList();
 
+    const genreData = genre as any;
     const name = useMemo(() => {
-        return genre?.items.find((g) => g.id === id)?.name || '—';
-    }, [id, genre]);
+        return genreData?.items?.find((g: any) => g.id === id)?.name || '—';
+    }, [id, genreData]);
 
     return <LibraryHeaderBar.Title>{name || '—'}</LibraryHeaderBar.Title>;
 };

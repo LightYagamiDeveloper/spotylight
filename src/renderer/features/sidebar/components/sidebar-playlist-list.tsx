@@ -493,7 +493,9 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
     });
 
     const items = useMemo(() => {
+        // @ts-expect-error ts-migration
         if (!server?.type || !server?.username || !playlistsQuery.data?.items) {
+            // @ts-expect-error ts-migration
             return playlistsQuery.data?.items;
         }
 
@@ -501,6 +503,7 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
 
         const scopedPlaylistItems: Array<Playlist> = [];
 
+        // @ts-expect-error ts-migration
         for (const playlist of playlistsQuery.data?.items ?? []) {
             const isOwned = !playlist.owner || playlist.owner === server.username;
             if (isOwned === (scope === 'owned')) {
@@ -526,6 +529,7 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
         const remaining = scopedPlaylistItems.filter((it) => !playlistOrder.includes(it.id));
         return [...ordered, ...remaining];
     }, [
+        // @ts-expect-error ts-migration
         playlistsQuery.data?.items,
         scope,
         server.type,

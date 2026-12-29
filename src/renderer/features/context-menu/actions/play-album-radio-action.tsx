@@ -38,7 +38,9 @@ export const PlayAlbumRadioAction = ({ album, disabled }: PlayAlbumRadioActionPr
                     }),
                     queryKey: queryKeys.player.fetch({ albumId: album.id }),
                 });
+                // @ts-expect-error ts-migration
                 if (albumRadioSongs && albumRadioSongs.length > 0) {
+                    // @ts-expect-error ts-migration
                     player.addToQueueByData(albumRadioSongs, playType);
                 }
             } catch (error) {

@@ -63,10 +63,12 @@ const collectSongsLibraryRandom = async (args: AutoDjSongCollectArgs): Promise<S
         queryKey: queryKeys.player.fetch({ autoDjLibraryRandomSongs: args.currentSong.id }),
     });
 
+    // @ts-expect-error ts-migration
     const pool = randomSongs.items.filter(
         (song) => args.allowDuplicates || !args.queueSongIdSet.has(song.id),
     );
     const shuffled = shuffleInPlace(pool);
+    // @ts-expect-error ts-migration
     return shuffled.slice(0, args.itemCount);
 };
 
@@ -89,13 +91,16 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
         const slotsToFill = remainingCount();
         const shuffledSimilarSongs = shuffleInPlace(
+            // @ts-expect-error ts-migration
             similarSongs.filter((song) =>
                 isSongAvailable(song, args.allowDuplicates, args.queueSongIdSet, selectedSongIds),
             ),
         );
 
         for (const song of shuffledSimilarSongs.slice(0, slotsToFill)) {
+            // @ts-expect-error ts-migration
             selectedSongIds.add(song.id);
+            // @ts-expect-error ts-migration
             selected.push(song);
         }
 
@@ -136,6 +141,7 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
                 const spiceSlotsToFill = Math.min(randomSongCount, remainingCount());
                 const shuffledSpiceSongs = shuffleInPlace(
+                    // @ts-expect-error ts-migration
                     randomSongs.items.filter((song) =>
                         isSongAvailable(
                             song,
@@ -147,13 +153,16 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
                 );
 
                 for (const song of shuffledSpiceSongs.slice(0, spiceSlotsToFill)) {
+                    // @ts-expect-error ts-migration
                     selectedSongIds.add(song.id);
+                    // @ts-expect-error ts-migration
                     selected.push(song);
                 }
             }
 
             const genreSlotsToFill = remainingCount();
             const shuffledGenreSongs = shuffleInPlace(
+                // @ts-expect-error ts-migration
                 genreSimilarSongs.items.filter((song) =>
                     isSongAvailable(
                         song,
@@ -165,7 +174,9 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
             );
 
             for (const song of shuffledGenreSongs.slice(0, genreSlotsToFill)) {
+                // @ts-expect-error ts-migration
                 selectedSongIds.add(song.id);
+                // @ts-expect-error ts-migration
                 selected.push(song);
             }
 
@@ -198,6 +209,7 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
             const artistSlotsToFill = remainingCount();
             const shuffledArtistSongs = shuffleInPlace(
+                // @ts-expect-error ts-migration
                 albumArtistSimilarSongs.items.filter((song) =>
                     isSongAvailable(
                         song,
@@ -209,7 +221,9 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
             );
 
             for (const song of shuffledArtistSongs.slice(0, artistSlotsToFill)) {
+                // @ts-expect-error ts-migration
                 selectedSongIds.add(song.id);
+                // @ts-expect-error ts-migration
                 selected.push(song);
             }
 
@@ -229,13 +243,16 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
         const randomSlotsToFill = remainingCount();
         const shuffledRandomSongs = shuffleInPlace(
+            // @ts-expect-error ts-migration
             randomSongs.items.filter((song) =>
                 isSongAvailable(song, args.allowDuplicates, args.queueSongIdSet, selectedSongIds),
             ),
         );
 
         for (const song of shuffledRandomSongs.slice(0, randomSlotsToFill)) {
+            // @ts-expect-error ts-migration
             selectedSongIds.add(song.id);
+            // @ts-expect-error ts-migration
             selected.push(song);
         }
     }

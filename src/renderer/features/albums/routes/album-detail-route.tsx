@@ -35,6 +35,7 @@ const AlbumDetailRoute = () => {
 
     const imageUrl =
         useItemImageUrl({
+            // @ts-expect-error ts-migration
             id: detailQuery?.data?.imageId || undefined,
             itemType: LibraryItem.ALBUM,
             type: 'itemCard',
@@ -62,6 +63,7 @@ const AlbumDetailRoute = () => {
                                 itemType={LibraryItem.ALBUM}
                                 variant="default"
                             />
+                            // @ts-expect-error ts-migration
                             <LibraryHeaderBar.Title>{detailQuery.data.name}</LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),

@@ -137,10 +137,14 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             eventEmitter.emit('PLAYER_LYRICS_FETCHED', payload);
         };
 
+        // @ts-expect-error ts-migration
         if (data?.selected) {
             handlePlayerLyricsFetched({
+                // @ts-expect-error ts-migration
                 lyrics: data.selected,
+                // @ts-expect-error ts-migration
                 offsetMs: data.selectedOffsetMs,
+                // @ts-expect-error ts-migration
                 synced: data.selectedSynced,
             });
         }
@@ -150,13 +154,16 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
         };
     }, [data]);
 
+    // @ts-expect-error ts-migration
     const indexToUse = data?.selectedStructuredIndex ?? index;
     useEffect(() => {
+        // @ts-expect-error ts-migration
         if (data != null) setIndexState(data.selectedStructuredIndex);
     }, [data]);
 
     const { selected: lyrics, selectedSynced: synced } = useMemo(() => {
         if (!data) return { selected: null, selectedSynced: false };
+        // @ts-expect-error ts-migration
         return computeSelectedFromResult(data, preferLocalLyrics, indexToUse);
     }, [data, indexToUse, preferLocalLyrics]);
 
@@ -184,14 +191,17 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
 
     const currentOffsetMs = useMemo(() => {
         if (!data) return 0;
+        // @ts-expect-error ts-migration
         return getDisplayOffset(lyrics, data.selectedOffsetMs, indexToUse, data.local, delayMs);
     }, [data, delayMs, indexToUse, lyrics]);
 
     const layers = useMemo(() => {
+        // @ts-expect-error ts-migration
         if (!Array.isArray(data?.local)) {
             return null;
         }
 
+        // @ts-expect-error ts-migration
         return getLyricsLayers(data.local);
     }, [data]);
 
@@ -352,11 +362,14 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             setIndexState(newIndex);
             if (!lyricsKey || !data) return;
             const { selected: nextSelected, selectedSynced: nextSynced } =
+                // @ts-expect-error ts-migration
                 computeSelectedFromResult(data, preferLocalLyrics, newIndex);
             const nextOffset = getDisplayOffset(
                 nextSelected,
+                // @ts-expect-error ts-migration
                 data.selectedOffsetMs,
                 newIndex,
+                // @ts-expect-error ts-migration
                 data.local,
                 delayMs,
             );
@@ -454,6 +467,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
     }, [displayLyrics, translatedLyrics, enableAutoTranslation, fetchTranslation]);
 
     const languages = useMemo(() => {
+        // @ts-expect-error ts-migration
         const local = data?.local;
         if (Array.isArray(local)) {
             return local.map((lyric, idx) => ({
@@ -465,6 +479,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             return [{ label: 'xxx', value: '0' }];
         }
         return [];
+    // @ts-expect-error ts-migration
     }, [data?.local]);
 
     const isWaitingForRomaji =

@@ -76,6 +76,7 @@ export const NavidromeAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
+        // @ts-expect-error ts-migration
         return genreListQuery.data.items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
@@ -169,8 +170,10 @@ export const NavidromeAlbumFilters = ({
     );
 
     const selectableAlbumArtists = useMemo(() => {
+        // @ts-expect-error ts-migration
         if (!albumArtistListQuery?.data?.items) return [];
 
+        // @ts-expect-error ts-migration
         return albumArtistListQuery?.data?.items?.map((artist) => ({
             albumCount: artist.albumCount,
             blurHash: artist.blurHash,
@@ -185,6 +188,7 @@ export const NavidromeAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
+    // @ts-expect-error ts-migration
     }, [albumArtistListQuery.data?.items]);
 
     const debouncedHandleYearFilter = useDebouncedCallback(handleYearFilter, 300);

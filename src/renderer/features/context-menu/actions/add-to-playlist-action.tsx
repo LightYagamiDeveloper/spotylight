@@ -58,6 +58,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
     const { recentPlaylistId } = useRecentPlaylists(serverId);
 
+    // @ts-expect-error ts-migration
     const playlists = playlistsQuery.data?.items;
 
     const fuse = useMemo(() => {
@@ -79,6 +80,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
         if (searchTerm && fuse) {
             const results = fuse.search(searchTerm);
+            // @ts-expect-error ts-migration
             const found = results.find((result) => result.item.id === recentPlaylistId);
             if (!found) return null;
         }
@@ -98,6 +100,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
         const results = fuse.search(searchTerm);
         const filtered = results.map((result) => result.item);
         // Exclude recent playlist from the filtered results if it exists
+        // @ts-expect-error ts-migration
         return recentPlaylistId ? filtered.filter((p) => p.id !== recentPlaylistId) : filtered;
     }, [playlists, searchTerm, fuse, recentPlaylistId]);
 

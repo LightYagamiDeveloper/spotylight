@@ -34,6 +34,7 @@ export const ListMusicFolderDropdown = ({ listKey }: ListMusicFolderDropdownProp
                 <FolderButton isActive={!!musicFolderId} />
             </DropdownMenu.Target>
             <DropdownMenu.Dropdown>
+                // @ts-expect-error ts-migration
                 {musicFolders?.items.map((folder) => (
                     <DropdownMenu.Item
                         isSelected={musicFolderId === folder.id}

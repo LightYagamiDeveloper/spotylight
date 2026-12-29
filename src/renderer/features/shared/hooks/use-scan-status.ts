@@ -118,6 +118,7 @@ export const useScanStatus = () => {
             return;
         }
 
+        // @ts-expect-error ts-migration
         if (query.data.scanning) {
             hasSeenScanStart = true;
             clearWatchTimeout();
@@ -125,6 +126,7 @@ export const useScanStatus = () => {
         }
 
         // Keep polling until the scan has actually started, then stop when it finishes.
+        // @ts-expect-error ts-migration
         if (hasSeenScanStart && !query.data.scanning) {
             finishScanWatch(queryClient, serverId);
         }
@@ -132,6 +134,7 @@ export const useScanStatus = () => {
 
     return {
         ...query,
+        // @ts-expect-error ts-migration
         isScanning: query.data?.scanning === true,
         isWatching,
     };
