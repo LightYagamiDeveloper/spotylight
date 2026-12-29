@@ -39,8 +39,7 @@ export const ServerSelector = () => {
     const supportsMultiSelect = hasFeature(currentServer, ServerFeature.MUSIC_FOLDER_MULTISELECT);
 
     const selectedMusicFolders =
-        // @ts-expect-error ts-migration
-        musicFolders?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
+        (musicFolders as any)?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
         [];
 
     const musicFolderDisplayText = (() => {
@@ -58,15 +57,11 @@ export const ServerSelector = () => {
     })();
 
     const scanProgressParts: string[] = [];
-    // @ts-expect-error ts-migration
-    if (scanStatus?.count && scanStatus.count > 0) {
-        // @ts-expect-error ts-migration
-        scanProgressParts.push(t('common.scanItemCount', { count: scanStatus.count }));
+    if ((scanStatus as any)?.count && (scanStatus as any).count > 0) {
+        scanProgressParts.push(t('common.scanItemCount', { count: (scanStatus as any).count }));
     }
-    // @ts-expect-error ts-migration
-    if (scanStatus?.folderCount && scanStatus.folderCount > 0) {
-        // @ts-expect-error ts-migration
-        scanProgressParts.push(t('common.scanFolderCount', { count: scanStatus.folderCount }));
+    if ((scanStatus as any)?.folderCount && (scanStatus as any).folderCount > 0) {
+        scanProgressParts.push(t('common.scanFolderCount', { count: (scanStatus as any).folderCount }));
     }
 
     const scanStatusText =

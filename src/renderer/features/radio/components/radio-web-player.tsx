@@ -1,4 +1,3 @@
-// @ts-expect-error ts-migration
 import type ReactPlayer from 'react-player';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -83,7 +82,6 @@ export function RadioWebPlayer() {
     }, [volume, isMuted, webAudio, player1Source]);
 
     const handlePlayer1Start = useCallback(
-        // @ts-expect-error ts-migration
         async (player: ReactPlayer) => {
             if (!webAudio) return;
 

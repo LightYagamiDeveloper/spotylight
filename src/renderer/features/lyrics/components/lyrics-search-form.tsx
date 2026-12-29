@@ -140,7 +140,6 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
 
         const results: InternetProviderLyricSearchResponse[] = [];
         Object.keys(data).forEach((key) => {
-            // @ts-expect-error ts-migration
             (data[key as keyof typeof data] || []).forEach((result) => results.push(result));
         });
 
@@ -166,7 +165,6 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
         if (selectedResult && previewData) {
             const lyricsMetadata: FullLyricsMetadata = {
                 artist: selectedResult.artist,
-                // @ts-expect-error ts-migration
                 lyrics: previewData,
                 name: selectedResult.name,
                 offsetMs: null,

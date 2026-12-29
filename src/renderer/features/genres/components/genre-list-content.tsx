@@ -108,7 +108,6 @@ export const GenreListView = ({
                     return (
                         <GenreListInfiniteTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
@@ -126,7 +125,6 @@ export const GenreListView = ({
                     return (
                         <GenreListPaginatedTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}

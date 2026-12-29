@@ -118,24 +118,21 @@ export const useScanStatus = () => {
             return;
         }
 
-        // @ts-expect-error ts-migration
-        if (query.data.scanning) {
+        if (query.(data as any).scanning) {
             hasSeenScanStart = true;
             clearWatchTimeout();
             return;
         }
 
         // Keep polling until the scan has actually started, then stop when it finishes.
-        // @ts-expect-error ts-migration
-        if (hasSeenScanStart && !query.data.scanning) {
+        if (hasSeenScanStart && !query.(data as any).scanning) {
             finishScanWatch(queryClient, serverId);
         }
     }, [isWatching, query.data, query.isFetched, query.isFetching, queryClient, serverId]);
 
     return {
         ...query,
-        // @ts-expect-error ts-migration
-        isScanning: query.data?.scanning === true,
+        isScanning: query.(data as any)?.scanning === true,
         isWatching,
     };
 };

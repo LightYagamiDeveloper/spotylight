@@ -55,25 +55,20 @@ const AlbumArtistDetailRouteContent = () => {
     });
 
     const imageUrl = useItemImageUrl({
-        // @ts-expect-error ts-migration
-        id: detailQuery.data?.imageId || undefined,
-        // @ts-expect-error ts-migration
-        imageUrl: detailQuery.data?.imageUrl,
+        id: detailQuery.(data as any)?.imageId || undefined,
+        imageUrl: detailQuery.(data as any)?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'header',
     });
 
     const libraryBackgroundImageUrl = useItemImageUrl({
-        // @ts-expect-error ts-migration
-        id: detailQuery.data?.imageId || undefined,
-        // @ts-expect-error ts-migration
-        imageUrl: detailQuery.data?.imageUrl,
+        id: detailQuery.(data as any)?.imageId || undefined,
+        imageUrl: detailQuery.(data as any)?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'itemCard',
     });
 
-    // @ts-expect-error ts-migration
-    const selectedImageUrl = imageUrl || detailQuery.data?.imageUrl;
+    const selectedImageUrl = imageUrl || detailQuery.(data as any)?.imageUrl;
 
     const { background: backgroundColor } = useFastAverageColor({
         id: artistId,
@@ -102,8 +97,7 @@ const AlbumArtistDetailRouteContent = () => {
                                 variant="default"
                             />
                             <LibraryHeaderBar.Title>
-                                // @ts-expect-error ts-migration
-                                {detailQuery.data?.name}
+                                {detailQuery.(data as any)?.name}
                             </LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),
@@ -123,11 +117,9 @@ const AlbumArtistDetailRouteContent = () => {
                 )}
                 <LibraryContainer>
                     <AlbumArtistDetailHeader
-                        // @ts-expect-error ts-migration
                         albumsQuery={albumsQuery}
                         ref={headerRef as React.Ref<HTMLDivElement>}
                     />
-                    // @ts-expect-error ts-migration
                     <AlbumArtistDetailContent albumsQuery={albumsQuery} detailQuery={detailQuery} />
                 </LibraryContainer>
             </NativeScrollArea>

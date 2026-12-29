@@ -45,8 +45,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
     const topSongsQuery = useSuspenseQuery(
         artistsQueries.topSongs({
             query: {
-                // @ts-expect-error ts-migration
-                artist: detailQuery?.data?.name || '',
+                artist: detailQuery?.(data as any)?.name || '',
                 artistId: routeId,
                 type: topSongsQueryType,
             },
@@ -54,10 +53,8 @@ const AlbumArtistDetailTopSongsListRoute = () => {
         }),
     );
 
-    // @ts-expect-error ts-migration
-    const itemCount = topSongsQuery?.data?.items?.length || 0;
-    // @ts-expect-error ts-migration
-    const songs = useMemo(() => topSongsQuery?.data?.items || [], [topSongsQuery?.data?.items]);
+    const itemCount = topSongsQuery?.(data as any)?.items?.length || 0;
+    const songs = useMemo(() => topSongsQuery?.(data as any)?.items || [], [topSongsQuery?.(data as any)?.items]);
 
     const tableConfig = useSettingsStore((state) => state.lists[ItemListKey.SONG]?.table);
     const currentSong = usePlayerSong();
@@ -109,8 +106,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                     <AlbumArtistDetailTopSongsListHeader
                         data={songs}
                         itemCount={itemCount}
-                        // @ts-expect-error ts-migration
-                        title={detailQuery?.data?.name || 'Unknown'}
+                        title={detailQuery?.(data as any)?.name || 'Unknown'}
                     />
                 </ListContext.Provider>
             </AnimatedPage>
@@ -123,14 +119,12 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                 <AlbumArtistDetailTopSongsListHeader
                     data={songs}
                     itemCount={itemCount}
-                    // @ts-expect-error ts-migration
-                    title={detailQuery?.data?.name || 'Unknown'}
+                    title={detailQuery?.(data as any)?.name || 'Unknown'}
                 />
                 <ItemTableList
                     activeRowId={currentSongId}
                     autoFitColumns={tableConfig.autoFitColumns}
                     CellComponent={ItemTableListColumn}
-                    // @ts-expect-error ts-migration
                     columns={columns}
                     data={songs}
                     enableAlternateRowColors={tableConfig.enableAlternateRowColors}

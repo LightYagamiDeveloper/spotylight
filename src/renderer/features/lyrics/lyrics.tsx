@@ -137,15 +137,11 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             eventEmitter.emit('PLAYER_LYRICS_FETCHED', payload);
         };
 
-        // @ts-expect-error ts-migration
-        if (data?.selected) {
+        if ((data as any)?.selected) {
             handlePlayerLyricsFetched({
-                // @ts-expect-error ts-migration
-                lyrics: data.selected,
-                // @ts-expect-error ts-migration
-                offsetMs: data.selectedOffsetMs,
-                // @ts-expect-error ts-migration
-                synced: data.selectedSynced,
+                lyrics: (data as any).selected,
+                offsetMs: (data as any).selectedOffsetMs,
+                synced: (data as any).selectedSynced,
             });
         }
 
@@ -154,16 +150,13 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
         };
     }, [data]);
 
-    // @ts-expect-error ts-migration
-    const indexToUse = data?.selectedStructuredIndex ?? index;
+    const indexToUse = (data as any)?.selectedStructuredIndex ?? index;
     useEffect(() => {
-        // @ts-expect-error ts-migration
-        if (data != null) setIndexState(data.selectedStructuredIndex);
+        if (data != null) setIndexState((data as any).selectedStructuredIndex);
     }, [data]);
 
     const { selected: lyrics, selectedSynced: synced } = useMemo(() => {
         if (!data) return { selected: null, selectedSynced: false };
-        // @ts-expect-error ts-migration
         return computeSelectedFromResult(data, preferLocalLyrics, indexToUse);
     }, [data, indexToUse, preferLocalLyrics]);
 
@@ -191,18 +184,15 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
 
     const currentOffsetMs = useMemo(() => {
         if (!data) return 0;
-        // @ts-expect-error ts-migration
-        return getDisplayOffset(lyrics, data.selectedOffsetMs, indexToUse, data.local, delayMs);
+        return getDisplayOffset(lyrics, (data as any).selectedOffsetMs, indexToUse, (data as any).local, delayMs);
     }, [data, delayMs, indexToUse, lyrics]);
 
     const layers = useMemo(() => {
-        // @ts-expect-error ts-migration
-        if (!Array.isArray(data?.local)) {
+        if (!Array.isArray((data as any)?.local)) {
             return null;
         }
 
-        // @ts-expect-error ts-migration
-        return getLyricsLayers(data.local);
+        return getLyricsLayers((data as any).local);
     }, [data]);
 
     const overlayLayerToggles = useMemo(() => {
@@ -362,15 +352,12 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             setIndexState(newIndex);
             if (!lyricsKey || !data) return;
             const { selected: nextSelected, selectedSynced: nextSynced } =
-                // @ts-expect-error ts-migration
                 computeSelectedFromResult(data, preferLocalLyrics, newIndex);
             const nextOffset = getDisplayOffset(
                 nextSelected,
-                // @ts-expect-error ts-migration
-                data.selectedOffsetMs,
+                (data as any).selectedOffsetMs,
                 newIndex,
-                // @ts-expect-error ts-migration
-                data.local,
+                (data as any).local,
                 delayMs,
             );
             queryClient.setQueryData<LyricsQueryResult>(lyricsKey, (prev) =>
@@ -467,8 +454,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
     }, [displayLyrics, translatedLyrics, enableAutoTranslation, fetchTranslation]);
 
     const languages = useMemo(() => {
-        // @ts-expect-error ts-migration
-        const local = data?.local;
+        const local = (data as any)?.local;
         if (Array.isArray(local)) {
             return local.map((lyric, idx) => ({
                 label: formatStructuredLyricLabel(lyric),
@@ -479,8 +465,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             return [{ label: 'xxx', value: '0' }];
         }
         return [];
-    // @ts-expect-error ts-migration
-    }, [data?.local]);
+    }, [(data as any)?.local]);
 
     const isWaitingForRomaji =
         !!enableRomaji &&

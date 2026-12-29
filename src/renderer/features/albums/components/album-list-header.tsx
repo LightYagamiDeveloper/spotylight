@@ -80,8 +80,7 @@ const GenreTitle = () => {
     const { data: genres } = useGenreList();
 
     const name = useMemo(() => {
-        // @ts-expect-error ts-migration
-        return genres?.items.find((g) => g.id === id)?.name || '—';
+        return (genres as any)?.items.find((g) => g.id === id)?.name || '—';
     }, [id, genres]);
 
     return <LibraryHeaderBar.Title>{name}</LibraryHeaderBar.Title>;
@@ -98,8 +97,7 @@ const AlbumArtistTitle = () => {
         }),
     );
 
-    // @ts-expect-error ts-migration
-    return <LibraryHeaderBar.Title>{albumArtist?.name || '—'}</LibraryHeaderBar.Title>;
+    return <LibraryHeaderBar.Title>{(albumArtist as any)?.name || '—'}</LibraryHeaderBar.Title>;
 };
 
 const PlayButton = () => {

@@ -45,14 +45,11 @@ export const PlayTrackRadioAction = ({
                     queryKey: queryKeys.player.fetch({ similarSongs: song.id }),
                 });
 
-                // @ts-expect-error ts-migration
-                if (similarSongs && similarSongs.length > 0) {
+                if (similarSongs && (similarSongs as any).length > 0) {
                     // We need to skip the first song when adding to the queue as NEXT or LAST, otherwise you will have a duplicate song
                     const shouldSkipFirstSong =
                         skipFirstSong && (playType === Play.NEXT || playType === Play.LAST);
-                    // @ts-expect-error ts-migration
                     const queueSongs = shouldSkipFirstSong ? similarSongs : [song, ...similarSongs];
-                    // @ts-expect-error ts-migration
                     player.addToQueueByData(queueSongs, playType);
                 }
             } catch (error) {

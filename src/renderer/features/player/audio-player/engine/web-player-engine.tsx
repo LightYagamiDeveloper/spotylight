@@ -1,5 +1,4 @@
 import type { RefObject } from 'react';
-// @ts-expect-error ts-migration
 import type ReactPlayer from 'react-player';
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
@@ -11,12 +10,10 @@ import { PlayerStatus } from '/@/shared/types/types';
 
 export interface WebPlayerEngineHandle extends AudioPlayer {
     player1(): {
-        // @ts-expect-error ts-migration
         ref: null | ReactPlayer;
         setVolume: (volume: number) => void;
     };
     player2(): {
-        // @ts-expect-error ts-migration
         ref: null | ReactPlayer;
         setVolume: (volume: number) => void;
     };
@@ -32,9 +29,7 @@ interface WebPlayerEngineProps {
     onErrorPause: () => void;
     onProgressPlayer1: (e: PlayerOnProgressProps) => void;
     onProgressPlayer2: (e: PlayerOnProgressProps) => void;
-    // @ts-expect-error ts-migration
     onStartedPlayer1: (player: ReactPlayer) => void;
-    // @ts-expect-error ts-migration
     onStartedPlayer2: (player: ReactPlayer) => void;
     playerNum: number;
     playerRef: RefObject<null | WebPlayerEngineHandle>;
@@ -86,9 +81,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
         volume,
     } = props;
 
-    // @ts-expect-error ts-migration
     const player1Ref = useRef<null | ReactPlayer>(null);
-    // @ts-expect-error ts-migration
     const player2Ref = useRef<null | ReactPlayer>(null);
     const networkRetryCount1 = useRef(0);
     const networkRetryCount2 = useRef(0);
@@ -206,7 +199,6 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     };
 
     const handleOnError = (
-        // @ts-expect-error ts-migration
         playerRef: React.RefObject<null | ReactPlayer>,
         onEnded: () => void,
         onErrorPause: () => void,
@@ -309,7 +301,6 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     }, [preservesPitch]);
 
     const handleOnReadyPlayer1 = useCallback(
-        // @ts-expect-error ts-migration
         (player: ReactPlayer) => {
             const internal = player.getInternalPlayer();
             if (internal && internal instanceof HTMLAudioElement) {
@@ -321,7 +312,6 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     );
 
     const handleOnReadyPlayer2 = useCallback(
-        // @ts-expect-error ts-migration
         (player: ReactPlayer) => {
             const internal = player.getInternalPlayer();
             if (internal && internal instanceof HTMLAudioElement) {

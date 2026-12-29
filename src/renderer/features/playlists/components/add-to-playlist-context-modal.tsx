@@ -97,8 +97,7 @@ export const AddToPlaylistContextModal = ({
         const existingPlaylists = new Array<Playlist & { label: string; value: string }>();
         const playlistMap = new Map<string, string>();
 
-        // @ts-expect-error ts-migration
-        for (const playlist of playlistList.data?.items ?? []) {
+        for (const playlist of playlistList.(data as any)?.items ?? []) {
             existingPlaylists.push({ ...playlist, label: playlist.name, value: playlist.id });
             playlistMap.set(playlist.id, playlist.name);
         }

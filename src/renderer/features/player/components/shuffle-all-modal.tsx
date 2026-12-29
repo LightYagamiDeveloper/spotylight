@@ -154,8 +154,7 @@ export const ShuffleAllContextModal = () => {
 
             addToQueueByFetch(
                 server.id,
-                // @ts-expect-error ts-migration
-                data?.items.map((a) => a.id) ?? [],
+                (data as any)?.items.map((a) => a.id) ?? [],
                 LibraryItem.ALBUM,
                 playType,
             );
@@ -299,8 +298,7 @@ const GenreSelect = () => {
     const { setStore } = useShuffleAllStoreActions();
 
     const genreData = useMemo(
-        // @ts-expect-error ts-migration
-        () => genres?.items.map((genre) => ({ label: genre.name, value: genre.id })) ?? [],
+        () => (genres as any)?.items.map((genre) => ({ label: genre.name, value: genre.id })) ?? [],
         [genres],
     );
 
@@ -310,8 +308,7 @@ const GenreSelect = () => {
             data={genreData}
             label={t('form.shuffleAll.input_genre')}
             onChange={(id) => {
-                // @ts-expect-error ts-migration
-                const selected = genres?.items.find((g) => g.id === id);
+                const selected = (genres as any)?.items.find((g) => g.id === id);
                 setStore({
                     genre: selected ? { id: selected.id, name: selected.name } : undefined,
                 });

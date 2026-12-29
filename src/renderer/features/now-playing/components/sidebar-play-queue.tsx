@@ -440,8 +440,7 @@ const CombinedLyricsAndVisualizerPanel = () => {
             return lyricsData.length > 0 && !!lyricsData[0]?.lyrics;
         }
 
-        // @ts-expect-error ts-migration
-        const lyrics = lyricsData.selected?.lyrics;
+        const lyrics = (lyricsData as any).selected?.lyrics;
 
         if (Array.isArray(lyrics)) {
             return lyrics.length > 0;

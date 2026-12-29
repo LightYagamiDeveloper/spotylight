@@ -91,13 +91,10 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
 
         const excluded =
             type === LibraryItem.ALBUM
-                // @ts-expect-error ts-migration
-                ? tagsQuery.data?.excluded.album
-                // @ts-expect-error ts-migration
-                : tagsQuery.data?.excluded.song;
+                ? tagsQuery.(data as any)?.excluded.album
+                : tagsQuery.(data as any)?.excluded.song;
 
-        // @ts-expect-error ts-migration
-        for (const tag of tagsQuery.data?.tags || []) {
+        for (const tag of tagsQuery.(data as any)?.tags || []) {
             if (!excluded.includes(tag.name)) {
                 results.push({
                     label: NDSongQueryFieldsLabelMap[tag.name] ?? titleCase(tag.name),
@@ -108,8 +105,7 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
         }
 
         return results;
-    // @ts-expect-error ts-migration
-    }, [tagsQuery.data?.tags, tagsQuery.data?.excluded.album, tagsQuery.data?.excluded.song, type]);
+    }, [tagsQuery.(data as any)?.tags, tagsQuery.(data as any)?.excluded.album, tagsQuery.(data as any)?.excluded.song, type]);
 
     return (
         <>

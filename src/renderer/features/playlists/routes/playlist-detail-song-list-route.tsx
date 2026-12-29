@@ -111,20 +111,14 @@ const PlaylistDetailSongListRoute = () => {
 
         updatePlaylistMutation.mutate(
             {
-                // @ts-expect-error ts-migration
-                apiClientProps: { serverId: detailQuery?.data?._serverId },
+                apiClientProps: { serverId: detailQuery?.(data as any)?._serverId },
                 body: {
-                    // @ts-expect-error ts-migration
-                    comment: detailQuery?.data?.description || '',
-                    // @ts-expect-error ts-migration
-                    name: detailQuery?.data?.name,
-                    // @ts-expect-error ts-migration
-                    ownerId: detailQuery?.data?.ownerId || '',
-                    // @ts-expect-error ts-migration
-                    public: detailQuery?.data?.public || false,
+                    comment: detailQuery?.(data as any)?.description || '',
+                    name: detailQuery?.(data as any)?.name,
+                    ownerId: detailQuery?.(data as any)?.ownerId || '',
+                    public: detailQuery?.(data as any)?.public || false,
                     queryBuilderRules: rules,
-                    // @ts-expect-error ts-migration
-                    sync: detailQuery?.data?.sync || false,
+                    sync: detailQuery?.(data as any)?.sync || false,
                 },
                 query: { id: playlistId },
             },
@@ -164,17 +158,12 @@ const PlaylistDetailSongListRoute = () => {
             children: (
                 <SaveAsPlaylistForm
                     body={{
-                        // @ts-expect-error ts-migration
-                        comment: detailQuery?.data?.description || '',
-                        // @ts-expect-error ts-migration
-                        name: detailQuery?.data?.name,
-                        // @ts-expect-error ts-migration
-                        ownerId: detailQuery?.data?.ownerId || '',
-                        // @ts-expect-error ts-migration
-                        public: detailQuery?.data?.public || false,
+                        comment: detailQuery?.(data as any)?.description || '',
+                        name: detailQuery?.(data as any)?.name,
+                        ownerId: detailQuery?.(data as any)?.ownerId || '',
+                        public: detailQuery?.(data as any)?.public || false,
                         queryBuilderRules: rules,
-                        // @ts-expect-error ts-migration
-                        sync: detailQuery?.data?.sync || false,
+                        sync: detailQuery?.(data as any)?.sync || false,
                     }}
                     onCancel={closeAllModals}
                     onSuccess={(data) =>
@@ -184,8 +173,7 @@ const PlaylistDetailSongListRoute = () => {
                             }),
                         )
                     }
-                    // @ts-expect-error ts-migration
-                    serverId={detailQuery?.data?._serverId || ''}
+                    serverId={detailQuery?.(data as any)?._serverId || ''}
                 />
             ),
             title: t('common.saveAs'),
@@ -212,8 +200,7 @@ const PlaylistDetailSongListRoute = () => {
     };
 
     const isSmartPlaylist = Boolean(
-        // @ts-expect-error ts-migration
-        detailQuery?.data?.rules && server?.type === ServerType.NAVIDROME,
+        detailQuery?.(data as any)?.rules && server?.type === ServerType.NAVIDROME,
     );
 
     const playlistTarget = usePlaylistTarget();

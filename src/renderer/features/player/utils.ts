@@ -271,16 +271,12 @@ export const getSongsByFolder = async (args: {
             staleTime: 0,
         });
 
-        // @ts-expect-error ts-migration
-        if (folder.children?.songs) {
-            // @ts-expect-error ts-migration
-            folderSongs.push(...folder.children.songs);
+        if ((folder as any).children?.songs) {
+            folderSongs.push(...(folder as any).children.songs);
         }
 
-        // @ts-expect-error ts-migration
-        if (folder.children?.folders) {
-            // @ts-expect-error ts-migration
-            for (const subFolder of folder.children.folders) {
+        if ((folder as any).children?.folders) {
+            for (const subFolder of (folder as any).children.folders) {
                 const subFolderSongs = await collectSongsFromFolder(subFolder.id);
                 folderSongs.push(...subFolderSongs);
             }

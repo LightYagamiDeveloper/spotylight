@@ -72,10 +72,8 @@ export const FolderListInnerContent = () => {
     return (
         <>
             <ListWithSidebarContainer.SidebarPortal>
-                // @ts-expect-error ts-migration
                 <FolderTreeBrowser fetchFolder={fetchFolder} rootFolderQuery={rootFolderQuery} />
             </ListWithSidebarContainer.SidebarPortal>
-            // @ts-expect-error ts-migration
             <FolderListView folderQuery={currentFolderQuery} />
         </>
     );
@@ -179,7 +177,6 @@ export const FolderListView = ({ folderQuery }: FolderListViewProps) => {
                     activeRowId={currentSong?.id}
                     autoFitColumns={table.autoFitColumns}
                     CellComponent={ItemTableListColumn}
-                    // @ts-expect-error ts-migration
                     columns={table.columns}
                     data={allItems}
                     enableAlternateRowColors={table.enableAlternateRowColors}

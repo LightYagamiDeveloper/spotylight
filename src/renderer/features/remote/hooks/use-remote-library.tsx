@@ -166,7 +166,6 @@ export const useRemoteLibrary = () => {
                 // query, which isn't a reliable browse. Navidrome/Jellyfin
                 // both have real generic listings and work fine filterless.
                 if (server.type === ServerType.SUBSONIC && !searchTerm) {
-                    // @ts-expect-error ts-migration
                     const { items } = await queryClient.fetchQuery(
                         songsQueries.random({
                             query: { limit: pageSize, played: Played.All },
@@ -179,7 +178,6 @@ export const useRemoteLibrary = () => {
                     return;
                 }
 
-                // @ts-expect-error ts-migration
                 const { items } = await queryClient.fetchQuery(
                     songsQueries.list({
                         query: {
@@ -214,7 +212,6 @@ export const useRemoteLibrary = () => {
                 // Unlike songs, Subsonic's getAlbumList2 is a real generic
                 // listing even without a search term — no random-batch
                 // fallback needed here.
-                // @ts-expect-error ts-migration
                 const { items } = await queryClient.fetchQuery(
                     albumQueries.list({
                         query: {
@@ -246,7 +243,6 @@ export const useRemoteLibrary = () => {
 
             const pageSize = limit ?? DEFAULT_PAGE_SIZE;
             try {
-                // @ts-expect-error ts-migration
                 const { items } = await queryClient.fetchQuery(
                     playlistsQueries.list({
                         query: {
@@ -287,8 +283,7 @@ export const useRemoteLibrary = () => {
                     radioQueries.list({ query: undefined, serverId: server.id }),
                 );
                 const filtered = searchTerm
-                    // @ts-expect-error ts-migration
-                    ? stations.filter((station) =>
+                    ? (stations as any).filter((station) =>
                           station.name.toLowerCase().includes(searchTerm.toLowerCase()),
                       )
                     : stations;
@@ -388,9 +383,7 @@ export const useRemoteLibrary = () => {
                     queryKey: queryKeys.player.fetch({ similarSongs: song.id }),
                 });
 
-                // @ts-expect-error ts-migration
-                if (similarSongs && similarSongs.length > 0) {
-                    // @ts-expect-error ts-migration
+                if (similarSongs && (similarSongs as any).length > 0) {
                     addToQueueByData([song, ...similarSongs], playType, song.id, undefined, true);
                 }
                 ackOperation(requestId);
@@ -486,8 +479,7 @@ export const useRemoteLibrary = () => {
                 const stations = await queryClient.fetchQuery(
                     radioQueries.list({ query: undefined, serverId: server.id }),
                 );
-                // @ts-expect-error ts-migration
-                const station = stations.find((s) => s.id === id);
+                const station = (stations as any).find((s) => s.id === id);
                 if (!station) return;
 
                 useRadioStore.getState().actions.play(station.streamUrl, station.name, {

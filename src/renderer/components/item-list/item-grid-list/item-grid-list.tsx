@@ -16,7 +16,6 @@ import React, {
     useRef,
     useState,
 } from 'react';
-// @ts-expect-error ts-migration
 import AutoSizer from 'react-virtualized-auto-sizer';
 import {
     FixedSizeList,

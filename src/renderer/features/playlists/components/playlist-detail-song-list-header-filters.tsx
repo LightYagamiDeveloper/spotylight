@@ -133,7 +133,6 @@ export const PlaylistDetailSongListHeaderFilters = ({
 
         ContextMenuController.call({
             cmd: {
-                // @ts-expect-error ts-migration
                 items: [detailQuery.data],
                 type: LibraryItem.PLAYLIST,
             },

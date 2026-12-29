@@ -115,12 +115,9 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             }),
         );
 
-        // @ts-expect-error ts-migration
-        const albumCount = detailQuery.data?.albumCount;
-        // @ts-expect-error ts-migration
-        const songCount = detailQuery.data?.songCount;
-        // @ts-expect-error ts-migration
-        const duration = detailQuery.data?.duration;
+        const albumCount = detailQuery.(data as any)?.albumCount;
+        const songCount = detailQuery.(data as any)?.songCount;
+        const duration = detailQuery.(data as any)?.duration;
         const durationEnabled = duration !== null && duration !== undefined;
 
         const metadataItems = [
@@ -208,13 +205,10 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         const handleFavorite = useCallback(() => {
             if (!detailQuery.data) return;
             setFavorite(
-                // @ts-expect-error ts-migration
-                detailQuery.data._serverId,
-                // @ts-expect-error ts-migration
-                [detailQuery.data.id],
+                detailQuery.(data as any)._serverId,
+                [detailQuery.(data as any).id],
                 LibraryItem.ALBUM_ARTIST,
-                // @ts-expect-error ts-migration
-                !detailQuery.data.userFavorite,
+                !detailQuery.(data as any).userFavorite,
             );
         }, [detailQuery.data, setFavorite]);
 
@@ -222,13 +216,10 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (rating: number) => {
                 if (!detailQuery.data) return;
 
-                // @ts-expect-error ts-migration
-                if (detailQuery.data.userRating === rating) {
+                if (detailQuery.(data as any).userRating === rating) {
                     setRating(
-                        // @ts-expect-error ts-migration
-                        detailQuery.data._serverId,
-                        // @ts-expect-error ts-migration
-                        [detailQuery.data.id],
+                        detailQuery.(data as any)._serverId,
+                        [detailQuery.(data as any).id],
                         LibraryItem.ALBUM_ARTIST,
                         0,
                     );
@@ -236,10 +227,8 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                 }
 
                 setRating(
-                    // @ts-expect-error ts-migration
-                    detailQuery.data._serverId,
-                    // @ts-expect-error ts-migration
-                    [detailQuery.data.id],
+                    detailQuery.(data as any)._serverId,
+                    [detailQuery.(data as any).id],
                     LibraryItem.ALBUM_ARTIST,
                     rating,
                 );
@@ -251,7 +240,6 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (e: React.MouseEvent<HTMLButtonElement>) => {
                 if (!detailQuery.data) return;
                 ContextMenuController.call({
-                    // @ts-expect-error ts-migration
                     cmd: { items: [detailQuery.data], type: LibraryItem.ALBUM_ARTIST },
                     event: e,
                 });
@@ -260,37 +248,30 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         );
 
         const headerImageUrl = useItemImageUrl({
-            // @ts-expect-error ts-migration
-            id: detailQuery.data?.imageId || undefined,
-            // @ts-expect-error ts-migration
-            imageUrl: detailQuery.data?.imageUrl,
+            id: detailQuery.(data as any)?.imageId || undefined,
+            imageUrl: detailQuery.(data as any)?.imageUrl,
             itemType: LibraryItem.ALBUM_ARTIST,
             type: 'header',
         });
 
-        // @ts-expect-error ts-migration
-        const showRating = showRatings && detailQuery?.data?._serverType === ServerType.NAVIDROME;
+        const showRating = showRatings && detailQuery?.(data as any)?._serverType === ServerType.NAVIDROME;
 
         const canUploadArtistImage =
             hasFeature(server, ServerFeature.ARTIST_IMAGE_UPLOAD) &&
-            // @ts-expect-error ts-migration
-            Boolean(detailQuery.data?._serverId);
+            Boolean(detailQuery.(data as any)?._serverId);
 
         const handleArtistImageUpload = useCallback(
             async (file: File) => {
                 const artist = detailQuery.data;
-                // @ts-expect-error ts-migration
-                if (!artist?._serverId) return;
+                if (!(artist as any)?._serverId) return;
 
                 const buffer = await file.arrayBuffer();
                 uploadArtistImageMutation.mutate({
                     apiClientProps: {
-                        // @ts-expect-error ts-migration
-                        serverId: artist._serverId,
+                        serverId: (artist as any)._serverId,
                     },
                     body: { image: new Uint8Array(buffer) },
-                    // @ts-expect-error ts-migration
-                    query: { id: artist.id },
+                    query: { id: (artist as any).id },
                 });
             },
             [detailQuery.data, uploadArtistImageMutation],
@@ -300,28 +281,22 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             <LibraryHeader
                 imageOverlay={
                     <ArtistImageUploadOverlay
-                        // @ts-expect-error ts-migration
                         data={detailQuery.data}
                         onUploadFile={handleArtistImageUpload}
                     />
                 }
                 imageUrl={headerImageUrl}
                 item={{
-                    // @ts-expect-error ts-migration
-                    blurHash: detailQuery.data?.blurHash,
-                    // @ts-expect-error ts-migration
-                    imageId: detailQuery.data?.imageId,
-                    // @ts-expect-error ts-migration
-                    imageUrl: detailQuery.data?.imageUrl,
+                    blurHash: detailQuery.(data as any)?.blurHash,
+                    imageId: detailQuery.(data as any)?.imageId,
+                    imageUrl: detailQuery.(data as any)?.imageUrl,
                     route: AppRoute.LIBRARY_ALBUM_ARTISTS,
-                    // @ts-expect-error ts-migration
-                    thumbHash: detailQuery.data?.thumbHash,
+                    thumbHash: detailQuery.(data as any)?.thumbHash,
                     type: LibraryItem.ALBUM_ARTIST,
                 }}
                 onImageFileDrop={canUploadArtistImage ? handleArtistImageUpload : undefined}
                 ref={ref}
-                // @ts-expect-error ts-migration
-                title={detailQuery.data?.name || ''}
+                title={detailQuery.(data as any)?.name || ''}
             >
                 <Stack gap="md" w="100%">
                     <Group className={styles.metadataGroup}>
@@ -339,8 +314,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                             ))}
                     </Group>
                     <LibraryHeaderMenu
-                        // @ts-expect-error ts-migration
-                        favorite={detailQuery.data?.userFavorite}
+                        favorite={detailQuery.(data as any)?.userFavorite}
                         onFavorite={showFavorites ? handleFavorite : undefined}
                         onMore={handleMoreOptions}
                         onPlay={(type) => {
@@ -350,8 +324,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                         onShuffle={() => {
                             handlePlay(Play.SHUFFLE);
                         }}
-                        // @ts-expect-error ts-migration
-                        rating={detailQuery.data?.userRating || 0}
+                        rating={detailQuery.(data as any)?.userRating || 0}
                     />
                 </Stack>
             </LibraryHeader>

@@ -118,7 +118,6 @@ export const PlaylistListView = ({
                     return (
                         <PlaylistListInfiniteTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
@@ -136,7 +135,6 @@ export const PlaylistListView = ({
                     return (
                         <PlaylistListPaginatedTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-expect-error ts-migration
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}

@@ -43,9 +43,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
 
     const showRating =
         showRatings &&
-        // @ts-expect-error ts-migration
         ((detailQuery?.data as any)?._serverType === ServerType.NAVIDROME ||
-            // @ts-expect-error ts-migration
             (detailQuery?.data as any)?._serverType === ServerType.SUBSONIC);
 
     const { addToQueueByData, addToQueueByFetch } = usePlayer();
@@ -58,13 +56,10 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         ? () => {
               if (!(detailQuery?.data as any)) return;
               setFavorite(
-                  // @ts-expect-error ts-migration
-                  detailQuery.data._serverId,
-                  // @ts-expect-error ts-migration
-                  [detailQuery.data.id],
+                  detailQuery.(data as any)._serverId,
+                  [detailQuery.(data as any).id],
                   LibraryItem.ALBUM,
-                  // @ts-expect-error ts-migration
-                  !detailQuery.data.userFavorite,
+                  !detailQuery.(data as any).userFavorite,
               );
           }
         : undefined;
@@ -73,13 +68,10 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         ? (rating: number) => {
               if (!(detailQuery?.data as any)) return;
 
-              // @ts-expect-error ts-migration
-              if (detailQuery.data.userRating === rating) {
+              if (detailQuery.(data as any).userRating === rating) {
                   setRating(
-                      // @ts-expect-error ts-migration
-                      detailQuery.data._serverId,
-                      // @ts-expect-error ts-migration
-                      [detailQuery.data.id],
+                      detailQuery.(data as any)._serverId,
+                      [detailQuery.(data as any).id],
                       LibraryItem.ALBUM,
                       0,
                   );
@@ -87,10 +79,8 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
               }
 
               setRating(
-                  // @ts-expect-error ts-migration
-                  detailQuery.data._serverId,
-                  // @ts-expect-error ts-migration
-                  [detailQuery.data.id],
+                  detailQuery.(data as any)._serverId,
+                  [detailQuery.(data as any).id],
                   LibraryItem.ALBUM,
                   rating,
               );
@@ -105,7 +95,6 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
     const handleMoreOptions = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (!(detailQuery?.data as any)) return;
         ContextMenuController.call({
-            // @ts-expect-error ts-migration
             cmd: { items: [detailQuery.data], type: LibraryItem.ALBUM },
             event: e,
         });
@@ -125,9 +114,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
                 }),
                 queryKey: queryKeys.player.fetch({ albumId: albumId }),
             });
-            // @ts-expect-error ts-migration
-            if (albumRadioSongs && albumRadioSongs.length > 0) {
-                // @ts-expect-error ts-migration
+            if (albumRadioSongs && (albumRadioSongs as any).length > 0) {
                 addToQueueByData(albumRadioSongs, Play.NOW);
             }
         } catch (error) {
@@ -135,9 +122,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         }
     };
 
-    // @ts-expect-error ts-migration
     const releaseYear = (detailQuery?.data as any)?.releaseYear;
-    // @ts-expect-error ts-migration
     const releaseDate = (detailQuery?.data as any)?.releaseDate;
 
     const metadataItems = useMemo(() => {
@@ -148,44 +133,32 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         if (!album) return [];
 
         const originalDifferentFromRelease =
-            // @ts-expect-error ts-migration
             album.originalDate && album.originalDate !== album.releaseDate;
 
         const originalYearDifferentFromRelease =
-            // @ts-expect-error ts-migration
             album.originalYear &&
-            // @ts-expect-error ts-migration
             album.releaseYear != null &&
-            // @ts-expect-error ts-migration
             album.originalYear !== album.releaseYear;
 
-        // @ts-expect-error ts-migration
         const playCount = album?.playCount;
 
-        // @ts-expect-error ts-migration
         const trackYearRangeDifferent = album.trackYearRange?.max !== album.trackYearRange?.min;
 
-        // @ts-expect-error ts-migration
         if (album.trackYearRange && trackYearRangeDifferent) {
             items.push({
                 id: 'trackYearRange',
-                // @ts-expect-error ts-migration
                 value: `${album.trackYearRange.min}-${album.trackYearRange.max}`,
             });
         }
 
-        // @ts-expect-error ts-migration
         if (album.originalDate && originalDifferentFromRelease) {
             items.push({
                 id: 'originalDate',
-                // @ts-expect-error ts-migration
                 value: `${formatPartialIsoDateUTC(album.originalDate)}`,
             });
-        // @ts-expect-error ts-migration
         } else if (album.originalYear && originalYearDifferentFromRelease) {
             items.push({
                 id: 'originalYear',
-                // @ts-expect-error ts-migration
                 value: `${album.originalYear}`,
             });
         }
@@ -209,24 +182,19 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
             ...[
                 {
                     id: 'songCount',
-                    // @ts-expect-error ts-migration
                     value: t('entity.trackWithCount', { count: (detailQuery?.data as any)?.songCount || 0 }),
                 },
                 {
                     id: 'duration',
-                    // @ts-expect-error ts-migration
                     value: formatDurationString((detailQuery?.data as any)?.duration || 0),
                 },
                 {
                     id: 'explicitStatus',
-                    // @ts-expect-error ts-migration
                     value: (detailQuery?.data as any)?.explicitStatus,
                 },
                 {
                     id: 'size',
-                    // @ts-expect-error ts-migration
                     value: (detailQuery?.data as any)?.size
-                        // @ts-expect-error ts-migration
                         ? formatSizeString((detailQuery?.data as any)?.size)
                         : undefined,
                 },
@@ -245,9 +213,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
 
         if (!album) return null;
 
-        // @ts-expect-error ts-migration
         const releaseTypes = album.releaseType
-            // @ts-expect-error ts-migration
             ? normalizeReleaseTypes([album.releaseType], t)
             : null;
 
@@ -266,13 +232,11 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
                     >
                         {releaseTypeText}
                     </Text>
-                    // @ts-expect-error ts-migration
                     {album.version && (
                         <>
                             <Text fw={600} isMuted>
                                 <Separator />
                             </Text>
-                            // @ts-expect-error ts-migration
                             <Text>{album.version}</Text>
                         </>
                     )}
@@ -288,18 +252,13 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
             <LibraryHeader
                 item={{
                     children: headerItem,
-                    // @ts-expect-error ts-migration
                     dominantColor: (detailQuery?.data as any)?.dominantColor,
-                    // @ts-expect-error ts-migration
                     explicitStatus: (detailQuery?.data as any)?.explicitStatus ?? null,
-                    // @ts-expect-error ts-migration
                     imageId: (detailQuery?.data as any)?.imageId,
-                    // @ts-expect-error ts-migration
                     imageUrl: (detailQuery?.data as any)?.imageUrl,
                     route: AppRoute.LIBRARY_ALBUMS,
                     type: LibraryItem.ALBUM,
                 }}
-                // @ts-expect-error ts-migration
                 title={(detailQuery?.data as any)?.name || ''}
             >
                 <Stack gap="md" w="100%">
@@ -318,14 +277,11 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
                     </Group>
                     <Group className={styles.metadataGroup}>
                         <JoinedArtists
-                            // @ts-expect-error ts-migration
                             artistName={(detailQuery?.data as any)?.albumArtistName || ''}
-                            // @ts-expect-error ts-migration
                             artists={(detailQuery?.data as any)?.albumArtists || []}
                         />
                     </Group>
                     <LibraryHeaderMenu
-                        // @ts-expect-error ts-migration
                         favorite={(detailQuery?.data as any)?.userFavorite}
                         onAlbumRadio={handleAlbumRadio}
                         onFavorite={handleFavorite}
@@ -337,7 +293,6 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
                         onShuffle={() => {
                             handlePlay(Play.SHUFFLE);
                         }}
-                        // @ts-expect-error ts-migration
                         rating={(detailQuery?.data as any)?.userRating || 0}
                     />
                 </Stack>

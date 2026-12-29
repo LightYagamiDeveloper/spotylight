@@ -199,7 +199,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     deleteArtistImage: async (args: DeleteArtistImageArgs): Promise<DeleteArtistImageResponse> => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps as any).deleteArtistImage({
             params: {
                 id: query.id,
@@ -216,7 +215,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     deleteInternetRadioStation: async (args) => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps).deleteInternetRadioStation({
             params: {
                 id: query.id,
@@ -234,7 +232,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     ): Promise<DeleteInternetRadioStationImageResponse> => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps as any).deleteInternetRadioStationImage({
             params: {
                 id: query.id,
@@ -250,7 +247,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     deletePlaylist: async (args) => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps).deletePlaylist({
             params: {
                 id: query.id,
@@ -268,7 +264,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     ): Promise<DeletePlaylistImageResponse> => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps as any).deletePlaylistImage({
             params: {
                 id: query.id,
@@ -1124,7 +1119,6 @@ export const NavidromeController: InternalControllerEndpoint = {
     removeFromPlaylist: async (args) => {
         const { apiClientProps, query } = args;
 
-        // @ts-expect-error ts-migration
         const res = await ndApiClient(apiClientProps).removeFromPlaylist({
             params: {
                 id: query.id,
@@ -1197,7 +1191,6 @@ export const NavidromeController: InternalControllerEndpoint = {
                 .filter((id): id is string => id !== undefined && id !== null);
 
             if (existingPlaylistItemIds.length > 0) {
-                // @ts-expect-error ts-migration
                 const removeRes = await ndApiClient(apiClientProps).removeFromPlaylist({
                     params: {
                         id: query.id,

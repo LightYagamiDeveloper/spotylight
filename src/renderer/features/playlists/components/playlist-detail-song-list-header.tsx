@@ -114,20 +114,16 @@ export const PlaylistDetailSongListHeader = ({
         placeholderData: location.state?.item,
     });
 
-    // @ts-expect-error ts-migration
-    const playlistDuration = detailQuery?.data?.duration;
-    // @ts-expect-error ts-migration
-    const playlistDescription = detailQuery?.data?.description?.trim();
+    const playlistDuration = detailQuery?.(data as any)?.duration;
+    const playlistDescription = detailQuery?.(data as any)?.description?.trim();
     const foldersEnabled = useSidebarPlaylistFolders();
     const folderSeparator = useSidebarPlaylistFolderSeparator();
     const playlistDisplayName = useMemo(() => {
-        // @ts-expect-error ts-migration
-        const name = detailQuery?.data?.name;
+        const name = detailQuery?.(data as any)?.name;
         if (!name) return '';
         if (!foldersEnabled) return name;
         return getPlaylistLeafName(name, folderSeparator);
-    // @ts-expect-error ts-migration
-    }, [detailQuery?.data?.name, folderSeparator, foldersEnabled]);
+    }, [detailQuery?.(data as any)?.name, folderSeparator, foldersEnabled]);
 
     const [collapsed] = useLocalStorage<boolean>({
         defaultValue: false,
@@ -143,32 +139,27 @@ export const PlaylistDetailSongListHeader = ({
 
     const canUploadPlaylistImage =
         hasFeature(server, ServerFeature.PLAYLIST_IMAGE_UPLOAD) &&
-        // @ts-expect-error ts-migration
-        Boolean(detailQuery?.data?._serverId);
+        Boolean(detailQuery?.(data as any)?._serverId);
 
     const handlePlaylistImageUpload = useCallback(
         async (file: File) => {
             const playlist = detailQuery?.data;
-            // @ts-expect-error ts-migration
-            if (!playlist?._serverId) return;
+            if (!(playlist as any)?._serverId) return;
 
             const buffer = await file.arrayBuffer();
             uploadPlaylistImageMutation.mutate({
                 apiClientProps: {
-                    // @ts-expect-error ts-migration
-                    serverId: playlist._serverId,
+                    serverId: (playlist as any)._serverId,
                 },
                 body: { image: new Uint8Array(buffer) },
-                // @ts-expect-error ts-migration
-                query: { id: playlist.id },
+                query: { id: (playlist as any).id },
             });
         },
         [detailQuery?.data, uploadPlaylistImageMutation],
     );
 
     const imageUrl = useItemImageUrl({
-        // @ts-expect-error ts-migration
-        id: detailQuery?.data?.imageId || undefined,
+        id: detailQuery?.(data as any)?.imageId || undefined,
         itemType: LibraryItem.PLAYLIST,
         type: 'header',
     });
@@ -206,24 +197,18 @@ export const PlaylistDetailSongListHeader = ({
                     compact
                     imageOverlay={
                         <ImageUploadOverlay
-                            // @ts-expect-error ts-migration
                             data={detailQuery?.data}
                             onUploadFile={handlePlaylistImageUpload}
                         />
                     }
                     imageUrl={imageUrl}
                     item={{
-                        // @ts-expect-error ts-migration
-                        blurHash: detailQuery?.data?.blurHash,
-                        // @ts-expect-error ts-migration
-                        dominantColor: detailQuery?.data?.dominantColor,
-                        // @ts-expect-error ts-migration
-                        imageId: detailQuery?.data?.imageId,
-                        // @ts-expect-error ts-migration
-                        imageUrl: detailQuery?.data?.imageUrl,
+                        blurHash: detailQuery?.(data as any)?.blurHash,
+                        dominantColor: detailQuery?.(data as any)?.dominantColor,
+                        imageId: detailQuery?.(data as any)?.imageId,
+                        imageUrl: detailQuery?.(data as any)?.imageUrl,
                         route: AppRoute.PLAYLISTS,
-                        // @ts-expect-error ts-migration
-                        thumbHash: detailQuery?.data?.thumbHash,
+                        thumbHash: detailQuery?.(data as any)?.thumbHash,
                         type: LibraryItem.PLAYLIST,
                     }}
                     onImageFileDrop={canUploadPlaylistImage ? handlePlaylistImageUpload : undefined}

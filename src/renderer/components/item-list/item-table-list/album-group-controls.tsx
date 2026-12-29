@@ -46,8 +46,7 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
     const isMutatingRating = useIsMutatingRating();
 
     const album = detailQuery.data;
-    // @ts-expect-error ts-migration
-    const showRating = showRatingsSetting && isRatingSupported(serverType ?? album?._serverType);
+    const showRating = showRatingsSetting && isRatingSupported(serverType ?? (album as any)?._serverType);
 
     const handleFavorite = useCallback(
         (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -55,8 +54,7 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
             event.preventDefault();
             if (!album) return;
 
-            // @ts-expect-error ts-migration
-            setFavorite(album._serverId, [album.id], LibraryItem.ALBUM, !album.userFavorite);
+            setFavorite((album as any)._serverId, [(album as any).id], LibraryItem.ALBUM, !(album as any).userFavorite);
         },
         [album, setFavorite],
     );
@@ -65,15 +63,12 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
         (rating: number) => {
             if (!album) return;
 
-            // @ts-expect-error ts-migration
-            if (album.userRating === rating) {
-                // @ts-expect-error ts-migration
-                setRating(album._serverId, [album.id], LibraryItem.ALBUM, 0);
+            if ((album as any).userRating === rating) {
+                setRating((album as any)._serverId, [(album as any).id], LibraryItem.ALBUM, 0);
                 return;
             }
 
-            // @ts-expect-error ts-migration
-            setRating(album._serverId, [album.id], LibraryItem.ALBUM, rating);
+            setRating((album as any)._serverId, [(album as any).id], LibraryItem.ALBUM, rating);
         },
         [album, setRating],
     );
@@ -90,10 +85,8 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
                     disabled={isMutatingFavorite}
                     icon="favorite"
                     iconProps={{
-                        // @ts-expect-error ts-migration
-                        color: album.userFavorite ? 'primary' : 'muted',
-                        // @ts-expect-error ts-migration
-                        fill: album.userFavorite ? 'primary' : undefined,
+                        color: (album as any).userFavorite ? 'primary' : 'muted',
+                        fill: (album as any).userFavorite ? 'primary' : undefined,
                         size: 'xs',
                     }}
                     onClick={handleFavorite}
@@ -111,8 +104,7 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
                     onChange={handleRating}
                     readOnly={isMutatingRating}
                     size="xs"
-                    // @ts-expect-error ts-migration
-                    value={album.userRating || 0}
+                    value={(album as any).userRating || 0}
                 />
             )}
         </div>

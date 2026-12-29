@@ -59,8 +59,7 @@ export const SubsonicAlbumFilters = ({
         }),
     );
 
-    // @ts-expect-error ts-migration
-    const items = albumArtistListQuery?.data?.items;
+    const items = albumArtistListQuery?.(data as any)?.items;
 
     const selectableAlbumArtists = useMemo(() => {
         if (!items) return [];
@@ -116,8 +115,7 @@ export const SubsonicAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
-        // @ts-expect-error ts-migration
-        return genreListQuery.data.items.map((genre) => ({
+        return genreListQuery.(data as any).items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,

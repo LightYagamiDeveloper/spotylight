@@ -1,5 +1,4 @@
 import type { Dispatch } from 'react';
-// @ts-expect-error ts-migration
 import type ReactPlayer from 'react-player';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -533,7 +532,6 @@ export function WebPlayer() {
     const player2Url = useSongUrl(player2, num === 2, transcode);
 
     const applyPendingSeekIfNeeded = useCallback(
-        // @ts-expect-error ts-migration
         (reactPlayer: ReactPlayer, activeSlot: 1 | 2) => {
             if (pendingLocalSeekRef.current <= 0) return;
             if (activeSlot !== num) return;
@@ -549,7 +547,6 @@ export function WebPlayer() {
     );
 
     const handlePlayer1Start = useCallback(
-        // @ts-expect-error ts-migration
         async (reactPlayer: ReactPlayer) => {
             applyPendingSeekIfNeeded(reactPlayer, 1);
             if (!webAudio || player1Source) return;
@@ -573,7 +570,6 @@ export function WebPlayer() {
     );
 
     const handlePlayer2Start = useCallback(
-        // @ts-expect-error ts-migration
         async (reactPlayer: ReactPlayer) => {
             applyPendingSeekIfNeeded(reactPlayer, 2);
             if (!webAudio || player2Source) return;
@@ -633,7 +629,6 @@ function crossfadeHandler(args: {
     crossfadeDuration: number;
     crossfadeStyle: CrossfadeStyle;
     currentPlayer: {
-        // @ts-expect-error ts-migration
         ref: null | ReactPlayer;
         setVolume: (volume: number) => void;
     };
@@ -643,7 +638,6 @@ function crossfadeHandler(args: {
     hasNextSong: boolean;
     isTransitioning: boolean | string;
     nextPlayer: {
-        // @ts-expect-error ts-migration
         ref: null | ReactPlayer;
         setVolume: (volume: number) => void;
     };
@@ -767,7 +761,6 @@ function gaplessHandler(args: {
     isFlac: boolean;
     isTransitioning: boolean | string;
     nextPlayer: {
-        // @ts-expect-error ts-migration
         ref: null | ReactPlayer;
         setVolume: (volume: number) => void;
     };
@@ -864,7 +857,6 @@ function getCrossfadeEasing(style: CrossfadeStyle): {
     }
 }
 
-// @ts-expect-error ts-migration
 function getDuration(ref: null | ReactPlayer | undefined) {
     return ref?.getInternalPlayer()?.duration || 0;
 }

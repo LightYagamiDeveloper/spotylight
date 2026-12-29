@@ -199,8 +199,7 @@ export const PlaylistQueryBuilder = forwardRef(
         const playlistData = useMemo(() => {
             if (!playlists) return [];
 
-            // @ts-expect-error ts-migration
-            return playlists.items
+            return (playlists as any).items
                 .filter((p) => !playlistId || p.id !== playlistId)
                 .map((p) => ({
                     label: p.name,
