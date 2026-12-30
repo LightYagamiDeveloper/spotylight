@@ -37,7 +37,7 @@ export const useAuthStore = createWithEqualityFn<AuthSlice>()(
                     },
                     deleteServer: (id) => {
                         set((state) => {
-                            delete state.serverList[id];
+                            Reflect.deleteProperty(state.serverList, id);
 
                             if (state.currentServer?.id === id) {
                                 state.currentServer = null;

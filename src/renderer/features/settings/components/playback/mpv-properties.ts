@@ -36,9 +36,11 @@ export const getMpvProperties = (settings: SettingsState['playback']['mpvPropert
         'replaygain-preamp': settings.replayGainPreampDB || 0,
     };
 
-    Object.keys(properties).forEach((key) =>
-        properties[key] === undefined ? delete properties[key] : {},
-    );
+    Object.keys(properties).forEach((key) => {
+        if (properties[key] === undefined) {
+            Reflect.deleteProperty(properties, key);
+        }
+    });
 
     return properties;
 };

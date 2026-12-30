@@ -69,7 +69,7 @@ function normalizeProperties(
     );
     for (const key of Object.keys(normalized)) {
         if (key === key.toUpperCase() && coveredByUpperCase.has(key)) {
-            delete normalized[key];
+            Reflect.deleteProperty(normalized, key);
         }
     }
     return normalized;

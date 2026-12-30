@@ -1781,7 +1781,7 @@ ipcMain.handle('dlna-group-remove-member', async (_event, deviceId: string) => {
         if (groupMembers.length === 1 && connectedDevice) {
             currentCoordinatorId = connectedDevice.id;
         }
-        delete groupMemberVolumes[deviceId];
+        Reflect.deleteProperty(groupMemberVolumes, deviceId);
         dlnaLog(`Removed ${device.name} from group`);
         sendGroupStateToRenderer();
         return { success: true };

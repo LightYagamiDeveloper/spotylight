@@ -375,7 +375,7 @@ export const EqSettings = memo(() => {
 
     const handleDeleteEqPreset = (name: string) => {
         const updated = { ...customEqPresets };
-        delete updated[name];
+        Reflect.deleteProperty(updated, name);
         setCustomEqPresets(updated);
         saveCustomPresets(LS_EQ_PRESETS, updated);
     };

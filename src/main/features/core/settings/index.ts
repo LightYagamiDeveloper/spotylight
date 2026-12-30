@@ -173,7 +173,7 @@ ipcMain.handle('password-get', (_event, server: string): null | string => {
 ipcMain.on('password-remove', (_event, server: string) => {
     const passwords = store.get('server', {}) as Record<string, string>;
     if (server in passwords) {
-        delete passwords[server];
+        Reflect.deleteProperty(passwords, server);
     }
     store.set({ server: passwords });
     log.info('Password removed', { serverId: server });

@@ -104,7 +104,7 @@ export const TagEditorSettings = () => {
 
     const removeField = (key: string) => {
         const rest = { ...tagConfigs };
-        delete rest[key];
+        Reflect.deleteProperty(rest, key);
         setTagConfigs(rest);
     };
 

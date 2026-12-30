@@ -56,10 +56,10 @@ export const useRadioStore = createWithEqualityFn<RadioStoreSlice>()(
                     deleteStation: (serverId, stationId) => {
                         set((state) => {
                             if (state.stations[serverId]) {
-                                delete state.stations[serverId][stationId];
+                                Reflect.deleteProperty(state.stations[serverId], stationId);
                                 // Clean up empty server entries
                                 if (Object.keys(state.stations[serverId]).length === 0) {
-                                    delete state.stations[serverId];
+                                    Reflect.deleteProperty(state.stations, serverId);
                                 }
                             }
                         });

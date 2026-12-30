@@ -348,7 +348,7 @@ export const useMetadataEditor = ({ browser, songs: songsProp, utils }: UseMetad
     const handleRevertField = useCallback((key: string) => {
         setEditedFields((prev) => {
             const next = { ...prev };
-            delete next[key];
+            Reflect.deleteProperty(next, key);
             return next;
         });
         setRemovedKeys((prev) => {
@@ -520,7 +520,7 @@ export const useMetadataEditor = ({ browser, songs: songsProp, utils }: UseMetad
                         tags[key] = value;
                     }
                     for (const key of removedKeyList) {
-                        delete tags[key];
+                        Reflect.deleteProperty(tags, key);
                     }
                     nextFileTags[path] = tags;
                 }
@@ -559,7 +559,7 @@ export const useMetadataEditor = ({ browser, songs: songsProp, utils }: UseMetad
                     setArtworkDisplayUrl(toArtworkDataUrl(nextArtwork));
                 } else if (artworkOp?.type === 'clear') {
                     for (const path of paths) {
-                        delete nextFileArtwork[path];
+                        Reflect.deleteProperty(nextFileArtwork, path);
                     }
                     setFileArtwork(nextFileArtwork);
                     const remaining = Object.values(nextFileArtwork);
