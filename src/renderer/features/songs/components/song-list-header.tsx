@@ -96,7 +96,8 @@ const AlbumArtistTitle = () => {
         }),
     );
 
-    const aa = albumArtist as any; return <LibraryHeaderBar.Title>{aa?.name || '—'}</LibraryHeaderBar.Title>;
+    const aa = albumArtist as any;
+    return <LibraryHeaderBar.Title>{aa?.name || '—'}</LibraryHeaderBar.Title>;
 };
 
 const GenreTitle = () => {

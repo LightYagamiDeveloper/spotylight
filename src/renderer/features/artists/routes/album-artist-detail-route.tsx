@@ -120,7 +120,10 @@ const AlbumArtistDetailRouteContent = () => {
                         albumsQuery={albumsQuery as any}
                         ref={headerRef as React.Ref<HTMLDivElement>}
                     />
-                    <AlbumArtistDetailContent albumsQuery={albumsQuery as any} detailQuery={detailQuery as any} />
+                    <AlbumArtistDetailContent
+                        albumsQuery={albumsQuery as any}
+                        detailQuery={detailQuery as any}
+                    />
                 </LibraryContainer>
             </NativeScrollArea>
         </AnimatedPage>

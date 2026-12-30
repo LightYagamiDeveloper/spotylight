@@ -50,7 +50,9 @@ export const PlayTrackRadioAction = ({
                     // We need to skip the first song when adding to the queue as NEXT or LAST, otherwise you will have a duplicate song
                     const shouldSkipFirstSong =
                         skipFirstSong && (playType === Play.NEXT || playType === Play.LAST);
-                    const queueSongs = shouldSkipFirstSong ? similarSongsList : [song, ...similarSongsList];
+                    const queueSongs = shouldSkipFirstSong
+                        ? similarSongsList
+                        : [song, ...similarSongsList];
                     player.addToQueueByData(queueSongs as any, playType);
                 }
             } catch (error) {

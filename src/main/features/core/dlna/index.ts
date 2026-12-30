@@ -1901,7 +1901,9 @@ ipcMain.on(
             if (shouldMuteTrick) {
                 try {
                     await setMute(device, true);
-                    await Promise.all(groupMembers.map((m) => setMute(m, true).catch(() => undefined)));
+                    await Promise.all(
+                        groupMembers.map((m) => setMute(m, true).catch(() => undefined)),
+                    );
                 } catch {
                     // Pass
                 }

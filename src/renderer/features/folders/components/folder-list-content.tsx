@@ -72,7 +72,10 @@ export const FolderListInnerContent = () => {
     return (
         <>
             <ListWithSidebarContainer.SidebarPortal>
-                <FolderTreeBrowser fetchFolder={fetchFolder as any} rootFolderQuery={rootFolderQuery as any} />
+                <FolderTreeBrowser
+                    fetchFolder={fetchFolder as any}
+                    rootFolderQuery={rootFolderQuery as any}
+                />
             </ListWithSidebarContainer.SidebarPortal>
             <FolderListView folderQuery={currentFolderQuery as any} />
         </>

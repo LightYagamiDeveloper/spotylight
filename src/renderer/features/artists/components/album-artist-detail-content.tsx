@@ -229,7 +229,8 @@ const AlbumArtistMetadataBiography = ({
         enabled: Boolean(server?.id && routeId),
     });
 
-    const biography = (artistInfoQuery.data as any)?.biography || (detailQuery.data as any)?.biography;
+    const biography =
+        (artistInfoQuery.data as any)?.biography || (detailQuery.data as any)?.biography;
     const isLoading = !biography && (artistInfoQuery.isLoading || detailQuery.isLoading);
 
     const sanitizedBiography = biography ? sanitize(biography) : '';
@@ -359,7 +360,10 @@ const AlbumArtistMetadataTopSongsContent = ({
     const topSongsQuery =
         topSongsQueryType === 'personal' ? personalTopSongsQuery : communityTopSongsQuery;
 
-    const songs = useMemo(() => (topSongsQuery.data as any)?.items || [], [(topSongsQuery.data as any)?.items]);
+    const songs = useMemo(
+        () => (topSongsQuery.data as any)?.items || [],
+        [(topSongsQuery.data as any)?.items],
+    );
 
     const columns = useMemo(() => {
         return tableConfig?.columns || [];
@@ -718,7 +722,10 @@ const AlbumArtistMetadataFavoriteSongs = ({
     const activeSongsQuery =
         favoriteSongsQueryTypeFilter === 'rating' ? ratingsQuery : favoritesQuery;
 
-    const songs = useMemo(() => (activeSongsQuery.data as any)?.items || [], [(activeSongsQuery.data as any)?.items]);
+    const songs = useMemo(
+        () => (activeSongsQuery.data as any)?.items || [],
+        [(activeSongsQuery.data as any)?.items],
+    );
 
     const columns = useMemo(() => {
         return tableConfig?.columns || [];

@@ -1,5 +1,8 @@
 import type { Dispatch } from 'react';
-type ReactPlayerRef = { getInternalPlayer: () => HTMLMediaElement | null | undefined; seekTo: (amount: number, type?: 'fraction' | 'seconds') => void; };
+type ReactPlayerRef = {
+    getInternalPlayer: () => HTMLMediaElement | null | undefined;
+    seekTo: (amount: number, type?: 'fraction' | 'seconds') => void;
+};
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

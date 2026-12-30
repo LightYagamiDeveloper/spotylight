@@ -9,7 +9,7 @@ const SANITIZE_OPTIONS: Config = {
 
 const containsUnsafeUrl = (value: string): boolean => {
     const pattern = /url\(["']/gi;
-    let match: null | RegExpExecArray = null;
+    let match: null | RegExpExecArray;
     while ((match = pattern.exec(value)) !== null) {
         const target = value.slice(match.index + match[0].length);
         if (!target.toLowerCase().startsWith('data:')) {

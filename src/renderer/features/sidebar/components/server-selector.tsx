@@ -39,8 +39,9 @@ export const ServerSelector = () => {
     const supportsMultiSelect = hasFeature(currentServer, ServerFeature.MUSIC_FOLDER_MULTISELECT);
 
     const selectedMusicFolders =
-        (musicFolders as any)?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
-        [];
+        (musicFolders as any)?.items.filter((folder) =>
+            currentServer.musicFolderId?.includes(folder.id),
+        ) || [];
 
     const musicFolderDisplayText = (() => {
         if (selectedMusicFolders.length === 0) {
@@ -61,7 +62,9 @@ export const ServerSelector = () => {
         scanProgressParts.push(t('common.scanItemCount', { count: (scanStatus as any).count }));
     }
     if ((scanStatus as any)?.folderCount && (scanStatus as any).folderCount > 0) {
-        scanProgressParts.push(t('common.scanFolderCount', { count: (scanStatus as any).folderCount }));
+        scanProgressParts.push(
+            t('common.scanFolderCount', { count: (scanStatus as any).folderCount }),
+        );
     }
 
     const scanStatusText =

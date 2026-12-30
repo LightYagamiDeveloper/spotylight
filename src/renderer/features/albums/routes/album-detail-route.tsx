@@ -62,7 +62,9 @@ const AlbumDetailRoute = () => {
                                 itemType={LibraryItem.ALBUM}
                                 variant="default"
                             />
-                            <LibraryHeaderBar.Title>{(detailQuery.data as any).name}</LibraryHeaderBar.Title>
+                            <LibraryHeaderBar.Title>
+                                {(detailQuery.data as any).name}
+                            </LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),
                     offset: 200,

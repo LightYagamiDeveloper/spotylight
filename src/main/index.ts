@@ -230,7 +230,6 @@ function configureAndGetUpdater(): UpdaterInstance {
         log.info('Release channel not configured, setting default channel');
         const defaultChannel = isAlphaVersion ? 'alpha' : isBetaVersion ? 'beta' : 'latest';
         store.set('release_channel', defaultChannel);
-        releaseChannel = defaultChannel;
     }
 
     const effectiveChannel = store.get('release_channel') as string;

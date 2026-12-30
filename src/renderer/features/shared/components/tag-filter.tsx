@@ -90,9 +90,14 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
             [];
         const data = tagsQuery.data as any;
         const excluded: string[] =
-            type === LibraryItem.ALBUM ? (data?.excluded?.album ?? []) : (data?.excluded?.song ?? []);
+            type === LibraryItem.ALBUM
+                ? (data?.excluded?.album ?? [])
+                : (data?.excluded?.song ?? []);
 
-        for (const tag of (data?.tags ?? []) as Array<{ name: string; options: { id: string; name: string }[] }>) {
+        for (const tag of (data?.tags ?? []) as Array<{
+            name: string;
+            options: { id: string; name: string }[];
+        }>) {
             if (!excluded.includes(tag.name)) {
                 results.push({
                     label: NDSongQueryFieldsLabelMap[tag.name] ?? titleCase(tag.name),

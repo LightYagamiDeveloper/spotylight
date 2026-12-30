@@ -506,12 +506,12 @@ export const AlbumDetailContent = () => {
     const { externalLinks, lastFM, listenBrainz, musicBrainz, nativeSpotify, qobuz, spotify } =
         useExternalLinks();
 
-        const comment = (detailQuery?.data as any)?.comment;
+    const comment = (detailQuery?.data as any)?.comment;
 
-        const releaseYear = (detailQuery?.data as any)?.releaseYear;
-        const labels = (detailQuery?.data as any)?.recordLabels;
+    const releaseYear = (detailQuery?.data as any)?.releaseYear;
+    const labels = (detailQuery?.data as any)?.recordLabels;
 
-        const mbzId = (detailQuery?.data as any)?.mbzId;
+    const mbzId = (detailQuery?.data as any)?.mbzId;
 
     return (
         <div className={styles.contentContainer}>
@@ -523,21 +523,24 @@ export const AlbumDetailContent = () => {
                 )}
                 <div className={styles.contentLayout}>
                     <div className={styles.songsColumn}>
-                        {((detailQuery?.data as any) as any)?.songs && ((detailQuery?.data as any) as any)?.songs.length > 0 && (
-                                <AlbumDetailSongsTable songs={((detailQuery?.data as any) as any)?.songs} />
-                        )}
+                        {(detailQuery?.data as any as any)?.songs &&
+                            (detailQuery?.data as any as any)?.songs.length > 0 && (
+                                <AlbumDetailSongsTable
+                                    songs={(detailQuery?.data as any as any)?.songs}
+                                />
+                            )}
                     </div>
                     <div className={styles.metadataColumn}>
-                        <AlbumMetadataGenres genres={((detailQuery?.data as any) as any)?.genres} />
-                        <AlbumMetadataTags album={(detailQuery?.data as any)} />
+                        <AlbumMetadataGenres genres={(detailQuery?.data as any as any)?.genres} />
+                        <AlbumMetadataTags album={detailQuery?.data as any} />
                         <AlbumMetadataExternalLinks
-                                albumArtist={((detailQuery?.data as any) as any)?.albumArtistName}
-                                albumName={((detailQuery?.data as any) as any)?.name}
+                            albumArtist={(detailQuery?.data as any as any)?.albumArtistName}
+                            albumName={(detailQuery?.data as any as any)?.name}
                             externalLinks={externalLinks}
                             lastFM={lastFM}
                             listenBrainz={listenBrainz}
                             mbzId={mbzId || undefined}
-                                mbzReleaseGroupId={((detailQuery?.data as any) as any)?.mbzReleaseGroupId}
+                            mbzReleaseGroupId={(detailQuery?.data as any as any)?.mbzReleaseGroupId}
                             musicBrainz={musicBrainz}
                             nativeSpotify={nativeSpotify}
                             qobuz={qobuz}
@@ -554,7 +557,7 @@ export const AlbumDetailContent = () => {
                         ))}
                     </Stack>
                 )}
-                <AlbumDetailCarousels data={(detailQuery?.data as any)} />
+                <AlbumDetailCarousels data={detailQuery?.data as any} />
             </div>
         </div>
     );

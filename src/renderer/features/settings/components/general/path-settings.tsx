@@ -35,7 +35,7 @@ export const PathSettings = memo(
 
         const { pathReplace, pathReplaceWith } = useGeneralSettings();
         const { setSettings } = useSettingsStoreActions();
-        const randomSongData = randomSong.data as { items?: Array<{ path?: string }> } | undefined;
+        const randomSongData = randomSong.data as undefined | { items?: Array<{ path?: string }> };
         const resolvedPreviewPath = useResolvedSongPath(
             previewPath === undefined ? randomSongData?.items?.[0]?.path : previewPath,
         );

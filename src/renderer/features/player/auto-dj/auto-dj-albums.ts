@@ -70,7 +70,9 @@ const collectAlbumsLibraryRandom = async (args: AutoDjAlbumCollectArgs): Promise
     const ids = ((page as any).items as Array<{ id?: string }>)
         .map((album) => album.id)
         .filter(
-            (albumId): albumId is string => Boolean(albumId) && (args.allowDuplicates || !args.queueAlbumIdSet.has(albumId as string)),
+            (albumId): albumId is string =>
+                Boolean(albumId) &&
+                (args.allowDuplicates || !args.queueAlbumIdSet.has(albumId as string)),
         );
     return shuffle(ids).slice(0, args.itemCount);
 };

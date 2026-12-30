@@ -46,7 +46,8 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
     const isMutatingRating = useIsMutatingRating();
 
     const album = detailQuery.data;
-    const showRating = showRatingsSetting && isRatingSupported(serverType ?? (album as any)?._serverType);
+    const showRating =
+        showRatingsSetting && isRatingSupported(serverType ?? (album as any)?._serverType);
 
     const handleFavorite = useCallback(
         (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -54,7 +55,12 @@ export const AlbumGroupControls = ({ albumId, serverId, serverType }: AlbumGroup
             event.preventDefault();
             if (!album) return;
 
-            setFavorite((album as any)._serverId, [(album as any).id], LibraryItem.ALBUM, !(album as any).userFavorite);
+            setFavorite(
+                (album as any)._serverId,
+                [(album as any).id],
+                LibraryItem.ALBUM,
+                !(album as any).userFavorite,
+            );
         },
         [album, setFavorite],
     );

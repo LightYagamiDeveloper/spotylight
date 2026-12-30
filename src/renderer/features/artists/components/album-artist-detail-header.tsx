@@ -254,7 +254,8 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             type: 'header',
         });
 
-        const showRating = showRatings && (detailQuery?.data as any)?._serverType === ServerType.NAVIDROME;
+        const showRating =
+            showRatings && (detailQuery?.data as any)?._serverType === ServerType.NAVIDROME;
 
         const canUploadArtistImage =
             hasFeature(server, ServerFeature.ARTIST_IMAGE_UPLOAD) &&

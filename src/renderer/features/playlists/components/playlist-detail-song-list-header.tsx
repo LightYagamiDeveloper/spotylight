@@ -197,7 +197,7 @@ export const PlaylistDetailSongListHeader = ({
                     compact
                     imageOverlay={
                         <ImageUploadOverlay
-                            data={(detailQuery?.data as any)}
+                            data={detailQuery?.data as any}
                             onUploadFile={handlePlaylistImageUpload}
                         />
                     }

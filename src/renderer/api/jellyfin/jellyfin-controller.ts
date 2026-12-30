@@ -351,8 +351,7 @@ export const JellyfinController: InternalControllerEndpoint = {
                 const res = await jfApiClient({
                     server: null,
                     url: normalizedUrl,
-                }).quickConnectInitiate({
-                });
+                }).quickConnectInitiate({});
 
                 if (res.status !== 200 || !res.body.Secret || !res.body.Code) {
                     throw new Error('Quick Connect is not active on this server');

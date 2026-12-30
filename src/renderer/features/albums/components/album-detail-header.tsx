@@ -95,7 +95,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
     const handleMoreOptions = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (!(detailQuery?.data as any)) return;
         ContextMenuController.call({
-            cmd: { items: [(detailQuery.data as any)], type: LibraryItem.ALBUM },
+            cmd: { items: [detailQuery.data as any], type: LibraryItem.ALBUM },
             event: e,
         });
     };
@@ -128,7 +128,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
     const metadataItems = useMemo(() => {
         const items: Array<{ id: string; value: React.ReactNode | string | undefined }> = [];
 
-        const album = (detailQuery?.data as any);
+        const album = detailQuery?.data as any;
 
         if (!album) return [];
 
@@ -182,7 +182,9 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
             ...[
                 {
                     id: 'songCount',
-                    value: t('entity.trackWithCount', { count: (detailQuery?.data as any)?.songCount || 0 }),
+                    value: t('entity.trackWithCount', {
+                        count: (detailQuery?.data as any)?.songCount || 0,
+                    }),
                 },
                 {
                     id: 'duration',
@@ -206,10 +208,10 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         );
 
         return items.filter((item) => !!item.value);
-    }, [(detailQuery?.data as any), releaseDate, releaseYear, t]);
+    }, [detailQuery?.data as any, releaseDate, releaseYear, t]);
 
     const headerItem = useMemo(() => {
-        const album = (detailQuery?.data as any);
+        const album = detailQuery?.data as any;
 
         if (!album) return null;
 
@@ -245,7 +247,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         }
 
         return null;
-    }, [(detailQuery?.data as any), t]);
+    }, [detailQuery?.data as any, t]);
 
     return (
         <Stack ref={ref}>

@@ -184,7 +184,13 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
 
     const currentOffsetMs = useMemo(() => {
         if (!data) return 0;
-        return getDisplayOffset(lyrics, (data as any).selectedOffsetMs, indexToUse, (data as any).local, delayMs);
+        return getDisplayOffset(
+            lyrics,
+            (data as any).selectedOffsetMs,
+            indexToUse,
+            (data as any).local,
+            delayMs,
+        );
     }, [data, delayMs, indexToUse, lyrics]);
 
     const layers = useMemo(() => {

@@ -116,8 +116,9 @@ export const ServerSelectorItems = () => {
     }
 
     const selectedMusicFolders =
-        (musicFolders as any)?.items.filter((folder) => currentServer.musicFolderId?.includes(folder.id)) ||
-        [];
+        (musicFolders as any)?.items.filter((folder) =>
+            currentServer.musicFolderId?.includes(folder.id),
+        ) || [];
 
     const handleManageServersModal = () => {
         openModal({

@@ -1,13 +1,4 @@
 import type { RefObject } from 'react';
-type ReactPlayerRef = { getInternalPlayer: () => HTMLMediaElement | null | undefined; seekTo: (amount: number, type?: 'fraction' | 'seconds') => void; };
-
-import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
-
-import { AudioPlayer, PlayerOnProgressProps } from '/@/renderer/features/player/audio-player/types';
-import { convertToLogVolume } from '/@/renderer/features/player/audio-player/utils/player-utils';
-import { logger } from '/@/renderer/utils/logger';
-import { PlayerStatus } from '/@/shared/types/types';
-
 export interface WebPlayerEngineHandle extends AudioPlayer {
     player1(): {
         ref: null | ReactPlayerRef;
@@ -18,6 +9,18 @@ export interface WebPlayerEngineHandle extends AudioPlayer {
         setVolume: (volume: number) => void;
     };
 }
+
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+
+import { AudioPlayer, PlayerOnProgressProps } from '/@/renderer/features/player/audio-player/types';
+import { convertToLogVolume } from '/@/renderer/features/player/audio-player/utils/player-utils';
+import { logger } from '/@/renderer/utils/logger';
+import { PlayerStatus } from '/@/shared/types/types';
+
+type ReactPlayerRef = {
+    getInternalPlayer: () => HTMLMediaElement | null | undefined;
+    seekTo: (amount: number, type?: 'fraction' | 'seconds') => void;
+};
 
 interface WebPlayerEngineProps {
     isMuted: boolean;

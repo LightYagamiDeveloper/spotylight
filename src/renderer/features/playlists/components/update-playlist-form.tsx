@@ -373,7 +373,8 @@ const OwnerSelect = ({ form }: { form: ReturnType<typeof useForm<UpdatePlaylistB
         }),
     );
 
-    const usersData = usersQuery.data as { items?: Array<{ id: string; name: string }> } | undefined;
+    const usersData = usersQuery.data as
+        undefined | { items?: Array<{ id: string; name: string }> };
     const userList = usersData?.items?.map((user) => ({
         label: user.name,
         value: user.id,

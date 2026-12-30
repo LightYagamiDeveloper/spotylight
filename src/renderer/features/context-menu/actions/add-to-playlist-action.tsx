@@ -98,7 +98,9 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
         const results = fuse.search(searchTerm);
         const filtered = results.map((result) => result.item);
         // Exclude recent playlist from the filtered results if it exists
-        return recentPlaylistId ? filtered.filter((p) => (p as any).id !== recentPlaylistId) : filtered;
+        return recentPlaylistId
+            ? filtered.filter((p) => (p as any).id !== recentPlaylistId)
+            : filtered;
     }, [playlists, searchTerm, fuse, recentPlaylistId]);
 
     const getSongsByAlbum = useCallback(

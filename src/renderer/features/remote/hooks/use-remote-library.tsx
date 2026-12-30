@@ -387,9 +387,15 @@ export const useRemoteLibrary = () => {
                     queryKey: queryKeys.player.fetch({ similarSongs: song.id }),
                 });
 
-                const similarSongsList = (similarSongs as unknown[] | null | undefined) ?? [];
+                const similarSongsList = (similarSongs as null | undefined | unknown[]) ?? [];
                 if (similarSongsList.length > 0) {
-                    addToQueueByData([song, ...similarSongsList] as never[], playType, song.id, undefined, true);
+                    addToQueueByData(
+                        [song, ...similarSongsList] as never[],
+                        playType,
+                        song.id,
+                        undefined,
+                        true,
+                    );
                 }
                 ackOperation(requestId);
             } catch {

@@ -140,7 +140,6 @@ export const SongListView = ({
                     return (
                         <SongListInfiniteTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-ignore
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
@@ -157,7 +156,6 @@ export const SongListView = ({
                     return (
                         <SongListPaginatedTable
                             autoFitColumns={table.autoFitColumns}
-                            // @ts-ignore
                             columns={table.columns}
                             enableAlternateRowColors={table.enableAlternateRowColors}
                             enableHeader={table.enableHeader}
