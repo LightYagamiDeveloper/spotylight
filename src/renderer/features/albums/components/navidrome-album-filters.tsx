@@ -76,7 +76,7 @@ export const NavidromeAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
-        return genreListQuery.data.items.map((genre) => ({
+        return (genreListQuery.data as any).items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
@@ -185,7 +185,7 @@ export const NavidromeAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [albumArtistListQuery.data?.items]);
+    }, [(albumArtistListQuery.data as any)?.items]);
 
     const debouncedHandleYearFilter = useDebouncedCallback(handleYearFilter, 300);
 

@@ -69,7 +69,7 @@ export const JellyfinAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
-        return genreListQuery.data.items.map((genre) => ({
+        return (genreListQuery.data as any).items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
@@ -184,7 +184,7 @@ export const JellyfinAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [albumArtistListQuery.data?.items]);
+    }, [(albumArtistListQuery.data as any)?.items]);
 
     const handleAlbumArtistFilter = useCallback(
         (e: null | string[]) => {

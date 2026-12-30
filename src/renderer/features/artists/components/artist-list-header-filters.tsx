@@ -34,7 +34,7 @@ export const ArtistListHeaderFilters = () => {
                     defaultSortOrder={SortOrder.ASC}
                     listKey={ItemListKey.ARTIST}
                 />
-                {rolesQuery.data && rolesQuery.data.length > 0 && (
+                {rolesQuery.data && (rolesQuery.data as any).length > 0 && (
                     <>
                         <Divider orientation="vertical" />
                         <ListSelectFilter

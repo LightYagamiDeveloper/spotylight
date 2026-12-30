@@ -58,7 +58,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
     const { recentPlaylistId } = useRecentPlaylists(serverId);
 
-    const playlists = playlistsQuery.data?.items;
+    const playlists = (playlistsQuery.data as any)?.items;
 
     const fuse = useMemo(() => {
         if (!playlists) return null;

@@ -229,7 +229,7 @@ const AlbumArtistMetadataBiography = ({
         enabled: Boolean(server?.id && routeId),
     });
 
-    const biography = artistInfoQuery.data?.biography || detailQuery.data?.biography;
+    const biography = (artistInfoQuery.data as any)?.biography || (detailQuery.data as any)?.biography;
     const isLoading = !biography && (artistInfoQuery.isLoading || detailQuery.isLoading);
 
     const sanitizedBiography = biography ? sanitize(biography) : '';
@@ -359,7 +359,7 @@ const AlbumArtistMetadataTopSongsContent = ({
     const topSongsQuery =
         topSongsQueryType === 'personal' ? personalTopSongsQuery : communityTopSongsQuery;
 
-    const songs = useMemo(() => topSongsQuery.data?.items || [], [topSongsQuery.data?.items]);
+    const songs = useMemo(() => (topSongsQuery.data as any)?.items || [], [(topSongsQuery.data as any)?.items]);
 
     const columns = useMemo(() => {
         return tableConfig?.columns || [];
@@ -431,8 +431,8 @@ const AlbumArtistMetadataTopSongsContent = ({
     const isChecking = communityTopSongsQuery.isLoading || personalTopSongsQuery.isLoading;
     const isLoading = topSongsQuery.isLoading || (!topSongsQuery.data && !topSongsQuery.isError);
     const hasAnyTopSongs =
-        (communityTopSongsQuery.data?.items?.length ?? 0) > 0 ||
-        (personalTopSongsQuery.data?.items?.length ?? 0) > 0;
+        ((communityTopSongsQuery.data as any)?.items?.length ?? 0) > 0 ||
+        ((personalTopSongsQuery.data as any)?.items?.length ?? 0) > 0;
 
     if (!isLoading && !tableConfig) return null;
     if (!isChecking && !hasAnyTopSongs) return null;
@@ -718,7 +718,7 @@ const AlbumArtistMetadataFavoriteSongs = ({
     const activeSongsQuery =
         favoriteSongsQueryTypeFilter === 'rating' ? ratingsQuery : favoritesQuery;
 
-    const songs = useMemo(() => activeSongsQuery.data?.items || [], [activeSongsQuery.data?.items]);
+    const songs = useMemo(() => (activeSongsQuery.data as any)?.items || [], [(activeSongsQuery.data as any)?.items]);
 
     const columns = useMemo(() => {
         return tableConfig?.columns || [];
@@ -796,8 +796,8 @@ const AlbumArtistMetadataFavoriteSongs = ({
     const isLoading =
         activeSongsQuery.isLoading || (!activeSongsQuery.data && !activeSongsQuery.isError);
     const hasAnyFavoriteSongs =
-        (favoritesQuery.data?.items?.length ?? 0) > 0 ||
-        (ratingsQuery.data?.items?.length ?? 0) > 0;
+        ((favoritesQuery.data as any)?.items?.length ?? 0) > 0 ||
+        ((ratingsQuery.data as any)?.items?.length ?? 0) > 0;
 
     if (!isLoading && !tableConfig) return null;
     if (!isChecking && !hasAnyFavoriteSongs) return null;

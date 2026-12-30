@@ -56,10 +56,10 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         ? () => {
               if (!(detailQuery?.data as any)) return;
               setFavorite(
-                  detailQuery.data._serverId,
-                  [detailQuery.data.id],
+                  (detailQuery.data as any)._serverId,
+                  [(detailQuery.data as any).id],
                   LibraryItem.ALBUM,
-                  !detailQuery.data.userFavorite,
+                  !(detailQuery.data as any).userFavorite,
               );
           }
         : undefined;
@@ -68,10 +68,10 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         ? (rating: number) => {
               if (!(detailQuery?.data as any)) return;
 
-              if (detailQuery.data.userRating === rating) {
+              if ((detailQuery.data as any).userRating === rating) {
                   setRating(
-                      detailQuery.data._serverId,
-                      [detailQuery.data.id],
+                      (detailQuery.data as any)._serverId,
+                      [(detailQuery.data as any).id],
                       LibraryItem.ALBUM,
                       0,
                   );
@@ -79,8 +79,8 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
               }
 
               setRating(
-                  detailQuery.data._serverId,
-                  [detailQuery.data.id],
+                  (detailQuery.data as any)._serverId,
+                  [(detailQuery.data as any).id],
                   LibraryItem.ALBUM,
                   rating,
               );

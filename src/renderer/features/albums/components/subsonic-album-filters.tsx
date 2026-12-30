@@ -115,7 +115,7 @@ export const SubsonicAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
-        return genreListQuery.data.items.map((genre) => ({
+        return (genreListQuery.data as any).items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
