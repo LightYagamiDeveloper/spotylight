@@ -163,16 +163,20 @@ export async function fetchLocalLyrics(params: {
                 apiClientProps: { serverId, signal },
                 query: { songId: song.id },
             })
-            .catch(console.error);
-        if (subsonicLyrics?.length) return subsonicLyrics;
+            .catch((err: unknown) => {
+                console.error(err);
+                return null;
+            });
+        if (subsonicLyrics && subsonicLyrics.length > 0) return subsonicLyrics;
     } else if (hasFeature(server, ServerFeature.LYRICS_SINGLE_STRUCTURED)) {
         const jfLyrics = await api.controller
             .getLyrics({
                 apiClientProps: { serverId, signal },
                 query: { songId: song.id },
             })
-            .catch((err) => {
+            .catch((err: unknown) => {
                 console.error(err);
+                return null;
             });
         if (jfLyrics) {
             return {

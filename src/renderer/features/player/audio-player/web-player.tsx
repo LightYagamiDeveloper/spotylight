@@ -1,5 +1,5 @@
 import type { Dispatch } from 'react';
-import type ReactPlayer from 'react-player';
+type ReactPlayerRef = { getInternalPlayer: () => HTMLMediaElement | null | undefined; seekTo: (amount: number, type?: 'fraction' | 'seconds') => void; };
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -532,7 +532,7 @@ export function WebPlayer() {
     const player2Url = useSongUrl(player2, num === 2, transcode);
 
     const applyPendingSeekIfNeeded = useCallback(
-        (reactPlayer: ReactPlayer, activeSlot: 1 | 2) => {
+        (reactPlayer: ReactPlayerRef, activeSlot: 1 | 2) => {
             if (pendingLocalSeekRef.current <= 0) return;
             if (activeSlot !== num) return;
             const seekTo = pendingLocalSeekRef.current;
@@ -547,7 +547,7 @@ export function WebPlayer() {
     );
 
     const handlePlayer1Start = useCallback(
-        async (reactPlayer: ReactPlayer) => {
+        async (reactPlayer: ReactPlayerRef) => {
             applyPendingSeekIfNeeded(reactPlayer, 1);
             if (!webAudio || player1Source) return;
             if (player1Url) {
@@ -570,7 +570,7 @@ export function WebPlayer() {
     );
 
     const handlePlayer2Start = useCallback(
-        async (reactPlayer: ReactPlayer) => {
+        async (reactPlayer: ReactPlayerRef) => {
             applyPendingSeekIfNeeded(reactPlayer, 2);
             if (!webAudio || player2Source) return;
             if (player2Url) {
@@ -629,7 +629,7 @@ function crossfadeHandler(args: {
     crossfadeDuration: number;
     crossfadeStyle: CrossfadeStyle;
     currentPlayer: {
-        ref: null | ReactPlayer;
+        ref: null | ReactPlayerRef;
         setVolume: (volume: number) => void;
     };
     currentPlayerNum: number;
@@ -638,7 +638,7 @@ function crossfadeHandler(args: {
     hasNextSong: boolean;
     isTransitioning: boolean | string;
     nextPlayer: {
-        ref: null | ReactPlayer;
+        ref: null | ReactPlayerRef;
         setVolume: (volume: number) => void;
     };
     playerNum: number;
@@ -761,7 +761,7 @@ function gaplessHandler(args: {
     isFlac: boolean;
     isTransitioning: boolean | string;
     nextPlayer: {
-        ref: null | ReactPlayer;
+        ref: null | ReactPlayerRef;
         setVolume: (volume: number) => void;
     };
     setIsTransitioning: Dispatch<boolean | string>;
@@ -857,7 +857,7 @@ function getCrossfadeEasing(style: CrossfadeStyle): {
     }
 }
 
-function getDuration(ref: null | ReactPlayer | undefined) {
+function getDuration(ref: null | ReactPlayerRef | undefined) {
     return ref?.getInternalPlayer()?.duration || 0;
 }
 

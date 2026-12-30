@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import type ReactPlayer from 'react-player';
+type ReactPlayerRef = { getInternalPlayer: () => HTMLMediaElement | null | undefined; seekTo: (amount: number, type?: 'fraction' | 'seconds') => void; };
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
@@ -10,11 +10,11 @@ import { PlayerStatus } from '/@/shared/types/types';
 
 export interface WebPlayerEngineHandle extends AudioPlayer {
     player1(): {
-        ref: null | ReactPlayer;
+        ref: null | ReactPlayerRef;
         setVolume: (volume: number) => void;
     };
     player2(): {
-        ref: null | ReactPlayer;
+        ref: null | ReactPlayerRef;
         setVolume: (volume: number) => void;
     };
 }
@@ -29,8 +29,8 @@ interface WebPlayerEngineProps {
     onErrorPause: () => void;
     onProgressPlayer1: (e: PlayerOnProgressProps) => void;
     onProgressPlayer2: (e: PlayerOnProgressProps) => void;
-    onStartedPlayer1: (player: ReactPlayer) => void;
-    onStartedPlayer2: (player: ReactPlayer) => void;
+    onStartedPlayer1: (player: ReactPlayerRef) => void;
+    onStartedPlayer2: (player: ReactPlayerRef) => void;
     playerNum: number;
     playerRef: RefObject<null | WebPlayerEngineHandle>;
     playerStatus: PlayerStatus;
@@ -81,21 +81,21 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
         volume,
     } = props;
 
-    const player1Ref = useRef<null | ReactPlayer>(null);
-    const player2Ref = useRef<null | ReactPlayer>(null);
+    const player1Ref = useRef<null | ReactPlayerRef>(null);
+    const player2Ref = useRef<null | ReactPlayerRef>(null);
     const networkRetryCount1 = useRef(0);
     const networkRetryCount2 = useRef(0);
-    const [ReactPlayerComponent, setReactPlayerComponent] = useState<any>(null);
+    const [ReactPlayerRefComponent, setReactPlayerRefComponent] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         let isMounted = true;
 
-        const loadReactPlayer = async () => {
+        const loadReactPlayerRef = async () => {
             try {
                 const module = await import('react-player');
                 if (isMounted) {
-                    setReactPlayerComponent(() => module.default);
+                    setReactPlayerRefComponent(() => module.default);
                     setIsLoading(false);
                 }
             } catch (error) {
@@ -104,7 +104,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
             }
         };
 
-        loadReactPlayer();
+        loadReactPlayerRef();
 
         return () => {
             isMounted = false;
@@ -199,7 +199,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     };
 
     const handleOnError = (
-        playerRef: React.RefObject<null | ReactPlayer>,
+        playerRef: React.RefObject<null | ReactPlayerRef>,
         onEnded: () => void,
         onErrorPause: () => void,
         networkRetryCountRef: React.RefObject<number>,
@@ -301,7 +301,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     }, [preservesPitch]);
 
     const handleOnReadyPlayer1 = useCallback(
-        (player: ReactPlayer) => {
+        (player: ReactPlayerRef) => {
             const internal = player.getInternalPlayer();
             if (internal && internal instanceof HTMLAudioElement) {
                 internal.preservesPitch = preservesPitch;
@@ -312,7 +312,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
     );
 
     const handleOnReadyPlayer2 = useCallback(
-        (player: ReactPlayer) => {
+        (player: ReactPlayerRef) => {
             const internal = player.getInternalPlayer();
             if (internal && internal instanceof HTMLAudioElement) {
                 internal.preservesPitch = preservesPitch;
@@ -322,13 +322,13 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
         [onStartedPlayer2, preservesPitch],
     );
 
-    if (isLoading || !ReactPlayerComponent) {
+    if (isLoading || !ReactPlayerRefComponent) {
         return <div id="web-player-engine" style={{ display: 'none' }} />;
     }
 
     return (
         <div id="web-player-engine" style={{ display: 'none' }}>
-            <ReactPlayerComponent
+            <ReactPlayerRefComponent
                 config={{
                     file: { attributes: { crossOrigin: 'anonymous' }, forceAudio: true },
                 }}
@@ -362,7 +362,7 @@ export const WebPlayerEngine = (props: WebPlayerEngineProps) => {
                 volume={volume1}
                 width={0}
             />
-            <ReactPlayerComponent
+            <ReactPlayerRefComponent
                 config={{
                     file: { attributes: { crossOrigin: 'anonymous' }, forceAudio: true },
                 }}

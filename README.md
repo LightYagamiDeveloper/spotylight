@@ -128,7 +128,7 @@ Richiede le dipendenze installate (`pnpm install`) e un Node.js con supporto nat
 
 ## Struttura
 
-```
+```text
 src/
   main/      processo principale Electron (finestra, menu, logger)
   preload/   bridge IPC: player MPV, testi, temi, MPRIS, Discord RPC

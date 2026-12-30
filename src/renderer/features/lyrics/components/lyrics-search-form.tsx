@@ -140,7 +140,7 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
 
         const results: InternetProviderLyricSearchResponse[] = [];
         Object.keys(data).forEach((key) => {
-            (data[key as keyof typeof data] || []).forEach((result) => results.push(result));
+            ((data as any)[key] || []).forEach((result: InternetProviderLyricSearchResponse) => results.push(result));
         });
 
         const scoredResults = orderBy(results, ['score'], ['asc']);
@@ -165,7 +165,7 @@ export const LyricsSearchForm = ({ artist, name, onSearchOverride }: LyricSearch
         if (selectedResult && previewData) {
             const lyricsMetadata: FullLyricsMetadata = {
                 artist: selectedResult.artist,
-                lyrics: previewData,
+                lyrics: previewData as unknown as FullLyricsMetadata['lyrics'],
                 name: selectedResult.name,
                 offsetMs: null,
                 remote: true,

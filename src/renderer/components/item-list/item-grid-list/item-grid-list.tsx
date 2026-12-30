@@ -16,7 +16,7 @@ import React, {
     useRef,
     useState,
 } from 'react';
-import AutoSizer from 'react-virtualized-auto-sizer';
+import { AutoSizer } from 'react-virtualized-auto-sizer';
 import {
     FixedSizeList,
     ListChildComponentProps,

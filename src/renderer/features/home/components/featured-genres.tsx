@@ -79,8 +79,9 @@ export const FeaturedGenres = () => {
     });
 
     const randomGenres = useMemo(() => {
-        if (!genresQuery.data?.items) return [];
-        return shuffle(genresQuery.data.items);
+        const data = genresQuery.data as { items?: unknown[] } | undefined;
+        if (!data?.items) return [];
+        return shuffle(data.items as any[]);
     }, [genresQuery.data]);
 
     const genresToShow = useMemo(() => {

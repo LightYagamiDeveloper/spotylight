@@ -157,7 +157,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
 
     const { selected: lyrics, selectedSynced: synced } = useMemo(() => {
         if (!data) return { selected: null, selectedSynced: false };
-        return computeSelectedFromResult(data, preferLocalLyrics, indexToUse);
+        return computeSelectedFromResult(data as any, preferLocalLyrics, indexToUse);
     }, [data, indexToUse, preferLocalLyrics]);
 
     const { data: furiganaConvertedLyrics } = useFuriganaLyrics(lyrics?.lyrics, !!enableFurigana);
@@ -352,7 +352,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             setIndexState(newIndex);
             if (!lyricsKey || !data) return;
             const { selected: nextSelected, selectedSynced: nextSynced } =
-                computeSelectedFromResult(data, preferLocalLyrics, newIndex);
+                computeSelectedFromResult(data as any, preferLocalLyrics, newIndex);
             const nextOffset = getDisplayOffset(
                 nextSelected,
                 (data as any).selectedOffsetMs,
