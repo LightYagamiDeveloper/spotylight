@@ -95,7 +95,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
     const handleMoreOptions = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (!(detailQuery?.data as any)) return;
         ContextMenuController.call({
-            cmd: { items: [detailQuery.data], type: LibraryItem.ALBUM },
+            cmd: { items: [(detailQuery.data as any)], type: LibraryItem.ALBUM },
             event: e,
         });
     };
@@ -115,7 +115,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
                 queryKey: queryKeys.player.fetch({ albumId: albumId }),
             });
             if (albumRadioSongs && (albumRadioSongs as any).length > 0) {
-                addToQueueByData(albumRadioSongs, Play.NOW);
+                addToQueueByData(albumRadioSongs as any, Play.NOW);
             }
         } catch (error) {
             console.error('Failed to load album radio:', error);

@@ -812,8 +812,8 @@ const BaseItemGridList = ({
             {...animationProps.fadeIn}
             transition={{ duration: enableEntranceAnimation ? 0.5 : 0, ease: 'anticipate' }}
         >
-            <AutoSizer>
-                {({ height, width }) => (
+            <AutoSizer
+                renderProp={({ height, width }) => (
                     <VirtualizedGridList
                         _tableMetaVersion={tableMetaVersion}
                         controls={controls}
@@ -841,7 +841,7 @@ const BaseItemGridList = ({
                         width={width}
                     />
                 )}
-            </AutoSizer>
+            />
         </motion.div>
     );
 };

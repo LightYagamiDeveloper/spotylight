@@ -267,7 +267,6 @@ export const JellyfinController: InternalControllerEndpoint = {
 
         for (const chunk of chunks) {
             const res = await jfApiClient(apiClientProps).addToPlaylist({
-                body: null,
                 params: {
                     id: query.id,
                 },
@@ -353,7 +352,6 @@ export const JellyfinController: InternalControllerEndpoint = {
                     server: null,
                     url: normalizedUrl,
                 }).quickConnectInitiate({
-                    body: null,
                 });
 
                 if (res.status !== 200 || !res.body.Secret || !res.body.Code) {
@@ -1819,7 +1817,6 @@ export const JellyfinController: InternalControllerEndpoint = {
         await Promise.all(
             query.ids.map((id) =>
                 jfApiClient(apiClientProps).refreshItem({
-                    body: null,
                     params: { id },
                     query: { MetadataRefreshMode: 'FullRefresh' },
                 }),
@@ -1939,7 +1936,6 @@ export const JellyfinController: InternalControllerEndpoint = {
 
             for (const chunk of chunks) {
                 const addRes = await jfApiClient(apiClientProps).addToPlaylist({
-                    body: null,
                     params: {
                         id: query.id,
                     },
@@ -2183,7 +2179,6 @@ export const JellyfinController: InternalControllerEndpoint = {
         await Promise.all(
             musicFolderIds.map((id) =>
                 jfApiClient(apiClientProps).refreshItem({
-                    body: null,
                     params: { id },
                     query: {
                         ImageRefreshMode: 'Default',
