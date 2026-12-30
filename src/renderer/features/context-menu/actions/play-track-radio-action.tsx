@@ -45,12 +45,13 @@ export const PlayTrackRadioAction = ({
                     queryKey: queryKeys.player.fetch({ similarSongs: song.id }),
                 });
 
-                if (similarSongs && (similarSongs as any).length > 0) {
+                const similarSongsList = ((similarSongs as any[]) || []) as any[];
+                if (similarSongsList.length > 0) {
                     // We need to skip the first song when adding to the queue as NEXT or LAST, otherwise you will have a duplicate song
                     const shouldSkipFirstSong =
                         skipFirstSong && (playType === Play.NEXT || playType === Play.LAST);
-                    const queueSongs = shouldSkipFirstSong ? similarSongs : [song, ...similarSongs];
-                    player.addToQueueByData(queueSongs, playType);
+                    const queueSongs = shouldSkipFirstSong ? similarSongsList : [song, ...similarSongsList];
+                    player.addToQueueByData(queueSongs as any, playType);
                 }
             } catch (error) {
                 console.error('Failed to load track radio:', error);

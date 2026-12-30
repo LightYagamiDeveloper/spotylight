@@ -39,7 +39,7 @@ export const PlayAlbumRadioAction = ({ album, disabled }: PlayAlbumRadioActionPr
                     queryKey: queryKeys.player.fetch({ albumId: album.id }),
                 });
                 if (albumRadioSongs && (albumRadioSongs as any).length > 0) {
-                    player.addToQueueByData(albumRadioSongs, playType);
+                    player.addToQueueByData(albumRadioSongs as any, playType);
                 }
             } catch (error) {
                 console.error('Failed to load album radio:', error);

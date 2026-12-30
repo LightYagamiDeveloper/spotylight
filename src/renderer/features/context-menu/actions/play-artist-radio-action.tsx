@@ -39,7 +39,7 @@ export const PlayArtistRadioAction = ({ artist, disabled }: PlayArtistRadioActio
                     queryKey: queryKeys.player.fetch({ artistId: artist.id }),
                 });
                 if (artistRadioSongs && (artistRadioSongs as any).length > 0) {
-                    player.addToQueueByData(artistRadioSongs, playType);
+                    player.addToQueueByData(artistRadioSongs as any, playType);
                 }
             } catch (error) {
                 console.error('Failed to load track radio:', error);

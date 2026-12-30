@@ -35,7 +35,7 @@ const AlbumDetailRoute = () => {
 
     const imageUrl =
         useItemImageUrl({
-            id: detailQuery?.data?.imageId || undefined,
+            id: (detailQuery?.data as any)?.imageId || undefined,
             itemType: LibraryItem.ALBUM,
             type: 'itemCard',
         }) || '';

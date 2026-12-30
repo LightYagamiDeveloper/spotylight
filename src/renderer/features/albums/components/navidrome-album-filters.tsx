@@ -169,9 +169,10 @@ export const NavidromeAlbumFilters = ({
     );
 
     const selectableAlbumArtists = useMemo(() => {
-        if (!albumArtistListQuery?.data?.items) return [];
+        const items = (albumArtistListQuery?.data as any)?.items as any[] | undefined;
+        if (!items) return [];
 
-        return albumArtistListQuery?.data?.items?.map((artist) => ({
+        return items.map((artist) => ({
             albumCount: artist.albumCount,
             blurHash: artist.blurHash,
             dominantColor: artist.dominantColor,

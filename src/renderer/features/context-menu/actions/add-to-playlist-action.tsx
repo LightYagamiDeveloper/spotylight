@@ -79,7 +79,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
         if (searchTerm && fuse) {
             const results = fuse.search(searchTerm);
-            const found = results.find((result) => result.item.id === recentPlaylistId);
+            const found = results.find((result) => (result.item as any).id === recentPlaylistId);
             if (!found) return null;
         }
 

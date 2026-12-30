@@ -240,7 +240,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (e: React.MouseEvent<HTMLButtonElement>) => {
                 if (!detailQuery.data) return;
                 ContextMenuController.call({
-                    cmd: { items: [detailQuery.data], type: LibraryItem.ALBUM_ARTIST },
+                    cmd: { items: [detailQuery.data as any], type: LibraryItem.ALBUM_ARTIST },
                     event: e,
                 });
             },
@@ -254,7 +254,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             type: 'header',
         });
 
-        const showRating = showRatings && detailQuery?.data?._serverType === ServerType.NAVIDROME;
+        const showRating = showRatings && (detailQuery?.data as any)?._serverType === ServerType.NAVIDROME;
 
         const canUploadArtistImage =
             hasFeature(server, ServerFeature.ARTIST_IMAGE_UPLOAD) &&
@@ -281,7 +281,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             <LibraryHeader
                 imageOverlay={
                     <ArtistImageUploadOverlay
-                        data={detailQuery.data}
+                        data={detailQuery.data as any}
                         onUploadFile={handleArtistImageUpload}
                     />
                 }

@@ -38,7 +38,7 @@ export const ArtistListHeaderFilters = () => {
                     <>
                         <Divider orientation="vertical" />
                         <ListSelectFilter
-                            data={rolesQuery.data}
+                            data={rolesQuery.data as any}
                             filterKey={FILTER_KEYS.ARTIST.ROLE}
                             listKey={ItemListKey.ARTIST}
                         />

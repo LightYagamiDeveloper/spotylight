@@ -59,7 +59,7 @@ export const SubsonicAlbumFilters = ({
         }),
     );
 
-    const items = albumArtistListQuery?.data?.items;
+    const items = (albumArtistListQuery?.data as any)?.items as any[] | undefined;
 
     const selectableAlbumArtists = useMemo(() => {
         if (!items) return [];
