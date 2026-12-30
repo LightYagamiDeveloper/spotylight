@@ -148,12 +148,12 @@ export function RadioWebPlayer() {
             loopPlayer1={false}
             loopPlayer2={false}
             onEndedPlayer1={onEndedPlayer1}
-            onEndedPlayer2={() => {}}
-            onErrorPause={() => {}}
+            onEndedPlayer2={() => undefined}
+            onErrorPause={() => undefined}
             onProgressPlayer1={onProgressPlayer1}
-            onProgressPlayer2={() => {}}
+            onProgressPlayer2={() => undefined}
             onStartedPlayer1={handlePlayer1Start}
-            onStartedPlayer2={() => {}}
+            onStartedPlayer2={() => undefined}
             playerNum={1}
             playerRef={playerRef}
             playerStatus={playerStatus}

@@ -279,11 +279,11 @@ export const useAppTracker = () => {
                 logger.debug('Analytics sent', { properties, todayUTC });
 
                 trackAppViewMutation(undefined, {
-                    onError: () => {},
+                    onError: () => undefined,
                 });
 
                 trackAppMutation(properties, {
-                    onError: () => {},
+                    onError: () => undefined,
                     onSettled: () => {
                         appTrackerInFlight = false;
                     },
@@ -332,7 +332,7 @@ const appTrackerMutation = mutationOptions({
         }
     },
     mutationKey: ['analytics', 'settings-tracker'],
-    onSuccess: () => {},
+    onSuccess: () => undefined,
     retry: false,
     throwOnError: false,
 });
@@ -353,7 +353,7 @@ const appViewMutation = mutationOptions({
         }
     },
     mutationKey: ['analytics', 'app-view'],
-    onSuccess: () => {},
+    onSuccess: () => undefined,
     retry: false,
     throwOnError: false,
 });

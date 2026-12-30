@@ -15,7 +15,7 @@ export const useFullscreenToggle = () => {
         const toggleFullscreen = () => {
             // Already fullscreen: back out, regardless of what was fullscreened.
             if (document.fullscreenElement) {
-                document.exitFullscreen().catch(() => {});
+                document.exitFullscreen().catch(() => undefined);
                 return;
             }
 
@@ -29,7 +29,7 @@ export const useFullscreenToggle = () => {
             // Anything else -> normal whole-window fullscreen.
             const target = visualizerTarget ?? document.documentElement;
 
-            target.requestFullscreen().catch(() => {});
+            target.requestFullscreen().catch(() => undefined);
         };
 
         const handleKeyDown = (event: KeyboardEvent) => {

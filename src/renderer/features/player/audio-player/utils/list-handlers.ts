@@ -27,7 +27,7 @@ export const gaplessHandler = (args: {
         return nextPlayerRef.current
             .getInternalPlayer()
             ?.play()
-            .catch(() => {});
+            .catch(() => undefined);
     }
 
     return null;
@@ -69,7 +69,7 @@ export const crossfadeHandler = (args: {
             return nextPlayerRef.current
                 .getInternalPlayer()
                 ?.play()
-                .catch(() => {});
+                .catch(() => undefined);
         }
         return null;
     }

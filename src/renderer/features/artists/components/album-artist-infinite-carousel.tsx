@@ -80,9 +80,9 @@ const BaseAlbumArtistInfiniteCarousel = (props: AlbumArtistCarouselProps & { row
         }));
     }, [albumArtists, controls, excludeIds, rows]);
 
-    const handleNextPage = useCallback(() => {}, []);
+    const handleNextPage = useCallback(() => undefined, []);
 
-    const handlePrevPage = useCallback(() => {}, []);
+    const handlePrevPage = useCallback(() => undefined, []);
 
     const handleRefresh = useCallback(() => {
         refetch();

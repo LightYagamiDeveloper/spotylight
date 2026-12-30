@@ -420,8 +420,8 @@ const GridCarouselSkeleton = (props: GridCarouselSkeletonProps) => {
             enableRefresh={enableRefresh}
             hasNextPage={false}
             isFetchingNextPage={false}
-            onNextPage={() => {}}
-            onPrevPage={() => {}}
+            onNextPage={() => undefined}
+            onPrevPage={() => undefined}
             placeholderItemType={placeholderItemType}
             placeholderRows={placeholderRows}
             rowCount={rowCount}

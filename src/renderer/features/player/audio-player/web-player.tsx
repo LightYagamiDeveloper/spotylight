@@ -817,7 +817,7 @@ function gaplessHandler(args: {
         return nextPlayer.ref
             ?.getInternalPlayer()
             ?.play()
-            .catch(() => {});
+            .catch(() => undefined);
     }
 
     return null;

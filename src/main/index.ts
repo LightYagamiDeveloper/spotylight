@@ -970,8 +970,8 @@ const getMenuAccelerator = (
 };
 
 const HOTKEY_ACTIONS: Record<BindingActions, () => void> = {
-    [BindingActions.GLOBAL_SEARCH]: () => {},
-    [BindingActions.LOCAL_SEARCH]: () => {},
+    [BindingActions.GLOBAL_SEARCH]: () => undefined,
+    [BindingActions.LOCAL_SEARCH]: () => undefined,
     [BindingActions.MUTE]: () => getMainWindow()?.webContents.send('renderer-player-volume-mute'),
     [BindingActions.NEXT]: () => getMainWindow()?.webContents.send('renderer-player-next'),
     [BindingActions.NEXT_ALBUM]: () =>
@@ -990,8 +990,8 @@ const HOTKEY_ACTIONS: Record<BindingActions, () => void> = {
     [BindingActions.SKIP_FORWARD]: () =>
         getMainWindow()?.webContents.send('renderer-player-skip-forward'),
     [BindingActions.STOP]: () => getMainWindow()?.webContents.send('renderer-player-stop'),
-    [BindingActions.TOGGLE_FULLSCREEN_PLAYER]: () => {},
-    [BindingActions.TOGGLE_QUEUE]: () => {},
+    [BindingActions.TOGGLE_FULLSCREEN_PLAYER]: () => undefined,
+    [BindingActions.TOGGLE_QUEUE]: () => undefined,
     [BindingActions.TOGGLE_REPEAT]: () =>
         getMainWindow()?.webContents.send('renderer-player-toggle-repeat'),
     [BindingActions.VOLUME_DOWN]: () =>

@@ -206,7 +206,7 @@ export const useItemTableListStore = (): ItemTableListStoreContextValue | null =
 export const useActiveRowSubscription = <T,>(selector: (activeRowId: null | string) => T): T => {
     const store = useItemTableListStore()?.activeRowStore ?? null;
 
-    return useSyncExternalStore(store?.subscribe.bind(store) || (() => () => {}), () =>
+    return useSyncExternalStore(store?.subscribe.bind(store) || (() => () => undefined), () =>
         selector(store?.getActiveRowId() ?? null),
     );
 };

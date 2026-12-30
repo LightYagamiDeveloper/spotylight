@@ -51,7 +51,7 @@ export function useVisualizerSystemAudio(options: {
         }
 
         if (isVisualizerOnlyContext(w)) {
-            void w.context.close().catch(() => {});
+            void w.context.close().catch(() => undefined);
             setWebAudio(undefined);
             webAudioRef.current = undefined;
             return;

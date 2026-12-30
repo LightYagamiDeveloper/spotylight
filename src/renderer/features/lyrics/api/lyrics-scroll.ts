@@ -40,7 +40,7 @@ export const animateScrollTop = (
     if (!smooth || Math.abs(delta) <= INSTANT_SCROLL_THRESHOLD_PX) {
         element.scrollTop = targetTop;
         onComplete?.();
-        return () => {};
+        return () => undefined;
     }
 
     const durationMs = computeScrollDurationMs(delta);

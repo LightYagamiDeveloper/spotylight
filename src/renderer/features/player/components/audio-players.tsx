@@ -292,7 +292,7 @@ const AudioPlayersContent = ({
         });
 
         return () => {
-            void context.close().catch(() => {});
+            void context.close().catch(() => undefined);
             setWebAudio?.(undefined);
         };
 
@@ -306,7 +306,7 @@ const AudioPlayersContent = ({
         if (ctx.state === 'running') return undefined;
 
         const unlock = () => {
-            ctx.resume().catch(() => {});
+            ctx.resume().catch(() => undefined);
         };
 
         document.addEventListener('pointerdown', unlock, { capture: true, once: true });

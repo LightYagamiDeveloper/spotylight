@@ -806,7 +806,7 @@ function handleTopologyNotify(xml: string): void {
                                     }
                                 }
                             })
-                            .catch(() => {});
+                            .catch(() => undefined);
                     }
                 } catch {
                     // Skip members with unparseable locations
@@ -934,7 +934,7 @@ function refreshTopology() {
                 });
             },
         );
-        req.on('error', () => {});
+        req.on('error', () => undefined);
         req.write(body);
         req.end();
     } catch {
@@ -1245,7 +1245,7 @@ function startPositionPolling() {
                             );
                             trackLoadedAt = Date.now();
                             lastPlayCommandAt = Date.now();
-                            play(connectedDevice).catch(() => {});
+                            play(connectedDevice).catch(() => undefined);
                         } else {
                             dlnaLog('Stream failed to resume after 4 attempts, giving up');
                             hasStartedPlaying = false;
@@ -1283,7 +1283,7 @@ function startPositionPolling() {
                     if (isStuck && lastCommandedUri && lastCommandedUri !== lastFinishedUri) {
                         if (lastKnownTransportState !== 'TRANSITIONING') {
                             dlnaLog('Stream startup slow/stuck in STOPPED. Kicking device...');
-                            play(connectedDevice).catch(() => {});
+                            play(connectedDevice).catch(() => undefined);
                             trackLoadedAt = Date.now();
                         }
                     }
@@ -1901,13 +1901,13 @@ ipcMain.on(
             if (shouldMuteTrick) {
                 try {
                     await setMute(device, true);
-                    await Promise.all(groupMembers.map((m) => setMute(m, true).catch(() => {})));
+                    await Promise.all(groupMembers.map((m) => setMute(m, true).catch(() => undefined)));
                 } catch {
                     // Pass
                 }
                 if (lastLoadedFromUri) {
                     lastStopCommandAt = Date.now();
-                    await stop(device).catch(() => {});
+                    await stop(device).catch(() => undefined);
                 }
             }
             await setAVTransportURI(device, lanUrl, metadata);
@@ -1940,9 +1940,9 @@ ipcMain.on(
                             }
                         }
                     }
-                    await setMute(device, !!data.isMuted).catch(() => {});
+                    await setMute(device, !!data.isMuted).catch(() => undefined);
                     await Promise.all(
-                        groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => {})),
+                        groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => undefined)),
                     );
                 }
             } else {
@@ -1950,7 +1950,7 @@ ipcMain.on(
                 if (shouldMuteTrick) {
                     await waitForNextUriIdle();
                     lastPlayCommandAt = Date.now();
-                    await play(device).catch(() => {});
+                    await play(device).catch(() => undefined);
                     await waitForTransportState(device, ['PLAYING'], 4000);
                     await new Promise((r) => setTimeout(r, 1200));
                     let targetSeek = data.seekTo!;
@@ -1969,19 +1969,19 @@ ipcMain.on(
                             }
                         }
                     }
-                    await pause(device).catch(() => {});
-                    await setMute(device, !!data.isMuted).catch(() => {});
+                    await pause(device).catch(() => undefined);
+                    await setMute(device, !!data.isMuted).catch(() => undefined);
                     await Promise.all(
-                        groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => {})),
+                        groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => undefined)),
                     );
                 }
             }
         } catch (err) {
             dlnaLog(`Failed to load ${data.metadata.title}`, err);
             if (data.seekTo !== undefined) {
-                await setMute(device, !!data.isMuted).catch(() => {});
+                await setMute(device, !!data.isMuted).catch(() => undefined);
                 await Promise.all(
-                    groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => {})),
+                    groupMembers.map((m) => setMute(m, !!data.isMuted).catch(() => undefined)),
                 );
             }
         } finally {
@@ -2063,7 +2063,7 @@ ipcMain.on('dlna-pause', async () => {
         dlnaLog('Failed to pause', err);
         if (err?.message?.includes('701') || err?.message?.includes('500')) {
             setTimeout(() => {
-                if (isPausedIntentionally) pause(connectedDevice!).catch(() => {});
+                if (isPausedIntentionally) pause(connectedDevice!).catch(() => undefined);
             }, 1500);
         }
     }

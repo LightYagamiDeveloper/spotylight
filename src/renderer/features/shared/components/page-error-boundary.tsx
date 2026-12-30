@@ -89,7 +89,7 @@ export const PageErrorBoundary = ({ children }: PageErrorBoundaryProps) => {
                     console.error('Page error boundary caught an error:', error, errorInfo);
                 }
             }}
-            onReset={() => {}}
+            onReset={() => undefined}
         >
             {children}
         </ErrorBoundary>

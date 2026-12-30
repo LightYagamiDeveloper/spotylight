@@ -345,7 +345,7 @@ export const useItemListStateSubscription = <T>(
     const store = internalState ? ((internalState as any).__store as ItemListStateStore) : null;
 
     return useSyncExternalStore(
-        store?.subscribe.bind(store) || (() => () => {}), // Return no-op unsubscribe if no store
+        store?.subscribe.bind(store) || (() => () => undefined), // Return no-op unsubscribe if no store
         () => selector(store?.getState() || null),
     );
 };

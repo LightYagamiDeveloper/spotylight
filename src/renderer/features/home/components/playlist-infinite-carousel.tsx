@@ -62,9 +62,9 @@ const BasePlaylistInfiniteCarousel = (props: PlaylistCarouselProps & { rows: Dat
         }));
     }, [playlists, controls, props.rows]);
 
-    const handleNextPage = useCallback(() => {}, []);
+    const handleNextPage = useCallback(() => undefined, []);
 
-    const handlePrevPage = useCallback(() => {}, []);
+    const handlePrevPage = useCallback(() => undefined, []);
 
     const handleRefresh = useCallback(() => {
         refetch();

@@ -176,7 +176,7 @@ export const ApplicationSettings = memo(() => {
             };
         }
 
-        return () => {};
+        return () => undefined;
     }, [onFontError]);
 
     useEffect(() => {

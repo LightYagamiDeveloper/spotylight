@@ -86,7 +86,7 @@ export function useConfirmedSend() {
             // go, but noisy. Callers that do await/catch this same promise
             // (the action sheets) are unaffected: a promise can carry any
             // number of independent .then/.catch subscribers.
-            promise.catch(() => {});
+            promise.catch(() => undefined);
 
             return promise;
         },

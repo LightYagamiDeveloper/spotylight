@@ -257,7 +257,7 @@ export const HotkeyManagerSettings = memo(() => {
                                                 onBlur={() => {
                                                     setSelected(null);
                                                 }}
-                                                onChange={() => {}}
+                                                onChange={() => undefined}
                                                 onKeyDownCapture={(e) => {
                                                     if (selected !== (binding as BindingActions))
                                                         return;

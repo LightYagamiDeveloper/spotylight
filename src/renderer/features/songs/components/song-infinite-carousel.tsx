@@ -97,9 +97,9 @@ const BaseSongInfiniteCarousel = (props: SongCarouselProps & { rows: DataRow[] }
         }));
     }, [songs, controls, excludeIds, rows]);
 
-    const handleNextPage = useCallback(() => {}, []);
+    const handleNextPage = useCallback(() => undefined, []);
 
-    const handlePrevPage = useCallback(() => {}, []);
+    const handlePrevPage = useCallback(() => undefined, []);
 
     const handleRefresh = useCallback(() => {
         refetch();

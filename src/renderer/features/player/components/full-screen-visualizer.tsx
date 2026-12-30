@@ -110,7 +110,7 @@ export const FullScreenVisualizer = () => {
     useEffect(() => {
         return () => {
             if (document.fullscreenElement) {
-                document.exitFullscreen().catch(() => {});
+                document.exitFullscreen().catch(() => undefined);
             }
         };
     }, []);

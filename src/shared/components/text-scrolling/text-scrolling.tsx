@@ -128,7 +128,7 @@ export const BaseTextScrolling = ({ children, gap, pause, speed, ...rest }: Text
                     },
                 );
 
-                await animation.finished.catch(() => {});
+                await animation.finished.catch(() => undefined);
             }
         };
 

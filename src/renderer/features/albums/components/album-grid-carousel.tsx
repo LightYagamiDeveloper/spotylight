@@ -42,8 +42,8 @@ export function AlbumGridCarousel(props: AlbumGridCarouselProps) {
         }));
     }, [data, excludeIds, controls, rows]);
 
-    const handleNextPage = () => {};
-    const handlePrevPage = () => {};
+    const handleNextPage = () => undefined;
+    const handlePrevPage = () => undefined;
 
     if (cards.length === 0) {
         return null;

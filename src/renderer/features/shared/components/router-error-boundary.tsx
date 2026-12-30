@@ -95,7 +95,7 @@ export const RouterErrorBoundary = ({ children }: RouterErrorBoundaryProps) => {
                     console.error('Root error boundary caught an error:', error, errorInfo);
                 }
             }}
-            onReset={() => {}}
+            onReset={() => undefined}
         >
             {children}
         </ErrorBoundary>

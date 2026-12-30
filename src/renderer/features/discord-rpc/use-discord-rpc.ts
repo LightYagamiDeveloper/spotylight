@@ -396,7 +396,7 @@ export const useDiscordRpc = () => {
     }, []);
 
     const emitActivityUpdateRef = useRef<(next: ActivityState, trigger: ActivityTrigger) => void>(
-        () => {},
+        () => undefined,
     );
 
     const resetRefreshInterval = useCallback(() => {

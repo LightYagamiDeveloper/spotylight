@@ -264,7 +264,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
                                 title: t('error.genericError'),
                             });
                         },
-                        onSuccess: () => {},
+                        onSuccess: () => undefined,
                     },
                 );
 

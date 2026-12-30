@@ -56,7 +56,7 @@ function createSocketForInterface(
                 `\r\n`,
         );
         const send = () => {
-            socket.send(message, 0, message.length, SSDP_PORT, SSDP_ADDRESS, () => {});
+            socket.send(message, 0, message.length, SSDP_PORT, SSDP_ADDRESS, () => undefined);
         };
         socket.once('error', (error) => {
             log.error(`[DLNA] SSDP discovery socket failed on ${localAddress}`, error);

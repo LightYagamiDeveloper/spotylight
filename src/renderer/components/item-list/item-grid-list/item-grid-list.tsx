@@ -831,8 +831,8 @@ const BaseItemGridList = ({
                         itemCount={resolvedItemCount}
                         itemType={itemType}
                         onRangeChanged={onRangeChanged}
-                        onScroll={onScroll ?? (() => {})}
-                        onScrollEnd={onScrollEnd ?? (() => {})}
+                        onScroll={onScroll ?? (() => undefined)}
+                        onScrollEnd={onScrollEnd ?? (() => undefined)}
                         outerRef={outerRef}
                         ref={listRef}
                         rows={rows}

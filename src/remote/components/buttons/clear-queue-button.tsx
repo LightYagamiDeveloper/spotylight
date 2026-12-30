@@ -14,7 +14,7 @@ export const ClearQueueButton = () => {
             leftSection={<Icon icon="delete" />}
             loading={isPending}
             onClick={() => {
-                run('clear-queue', confirmedSend({ event: 'clear-queue' }), () => {});
+                run('clear-queue', confirmedSend({ event: 'clear-queue' }), () => undefined);
             }}
             variant="default"
         >

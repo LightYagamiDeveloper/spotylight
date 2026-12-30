@@ -375,7 +375,7 @@ export const MpvPlayerEngine = (props: MpvPlayerEngineProps) => {
             onPlayerPlay: () => {
                 replaceMpvQueue(transcode);
             },
-            onQueueCleared: () => {},
+            onQueueCleared: () => undefined,
             onQueueRestored: () => {
                 replaceMpvQueue(transcode);
             },

@@ -57,8 +57,8 @@ export function AlbumArtistGridCarousel(props: AlbumArtistGridCarouselProps) {
         );
     }
 
-    const handleNextPage = () => {};
-    const handlePrevPage = () => {};
+    const handleNextPage = () => undefined;
+    const handlePrevPage = () => undefined;
 
     if (cards.length === 0) {
         return null;
