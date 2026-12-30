@@ -103,7 +103,7 @@ export const JellyfinSongFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [(albumArtistListQuery.data as any)?.items]);
+    }, [albumArtistListQuery.data]);
 
     const selectedArtistIds = useMemo(() => query.artistIds || [], [query.artistIds]);
 

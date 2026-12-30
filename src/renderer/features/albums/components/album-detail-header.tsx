@@ -208,7 +208,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         );
 
         return items.filter((item) => !!item.value);
-    }, [detailQuery?.data as any, releaseDate, releaseYear, t]);
+    }, [detailQuery?.data, releaseDate, releaseYear, t]);
 
     const headerItem = useMemo(() => {
         const album = detailQuery?.data as any;
@@ -247,7 +247,7 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
         }
 
         return null;
-    }, [detailQuery?.data as any, t]);
+    }, [detailQuery?.data, t]);
 
     return (
         <Stack ref={ref}>

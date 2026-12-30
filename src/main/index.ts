@@ -218,7 +218,7 @@ async function checkAllChannelsAndGetBest(): Promise<{
 function configureAndGetUpdater(): UpdaterInstance {
     const isBetaVersion = packageJson.version.includes('-beta');
     const isAlphaVersion = packageJson.version.includes('-alpha');
-    let releaseChannel = store.get('release_channel');
+    const releaseChannel = store.get('release_channel');
     const isNotConfigured = !releaseChannel;
 
     log.info('Release channel:', releaseChannel);

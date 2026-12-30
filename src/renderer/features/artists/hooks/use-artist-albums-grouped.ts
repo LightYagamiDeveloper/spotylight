@@ -104,7 +104,7 @@ export const groupAlbumsByReleaseType = (
 
             const normalizedTypes = getNormalizedReleaseTypes(album);
 
-            let matchedType: null | string = null;
+            let matchedType: null | string;
 
             if (normalizedTypes.includes('album')) {
                 matchedType = 'album';

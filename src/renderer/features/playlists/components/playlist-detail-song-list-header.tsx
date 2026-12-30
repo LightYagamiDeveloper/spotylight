@@ -123,7 +123,7 @@ export const PlaylistDetailSongListHeader = ({
         if (!name) return '';
         if (!foldersEnabled) return name;
         return getPlaylistLeafName(name, folderSeparator);
-    }, [(detailQuery?.data as any)?.name, folderSeparator, foldersEnabled]);
+    }, [detailQuery?.data, folderSeparator, foldersEnabled]);
 
     const [collapsed] = useLocalStorage<boolean>({
         defaultValue: false,

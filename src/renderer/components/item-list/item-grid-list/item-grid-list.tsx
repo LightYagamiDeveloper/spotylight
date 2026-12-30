@@ -259,7 +259,7 @@ const createThrottledSetTableMeta = (
         const is3xl = width >= 1920;
         const is4xl = width >= 2560;
 
-        let dynamicItemsPerRow = 2;
+        let dynamicItemsPerRow: number;
 
         if (is4xl) {
             dynamicItemsPerRow = 10;

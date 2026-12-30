@@ -360,10 +360,7 @@ const AlbumArtistMetadataTopSongsContent = ({
     const topSongsQuery =
         topSongsQueryType === 'personal' ? personalTopSongsQuery : communityTopSongsQuery;
 
-    const songs = useMemo(
-        () => (topSongsQuery.data as any)?.items || [],
-        [(topSongsQuery.data as any)?.items],
-    );
+    const songs = useMemo(() => (topSongsQuery.data as any)?.items || [], [topSongsQuery.data]);
 
     const columns = useMemo(() => {
         return tableConfig?.columns || [];
@@ -724,7 +721,7 @@ const AlbumArtistMetadataFavoriteSongs = ({
 
     const songs = useMemo(
         () => (activeSongsQuery.data as any)?.items || [],
-        [(activeSongsQuery.data as any)?.items],
+        [activeSongsQuery.data],
     );
 
     const columns = useMemo(() => {

@@ -113,7 +113,7 @@ export const NavidromeSongFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [(albumArtistListQuery.data as any)?.items]);
+    }, [albumArtistListQuery.data]);
 
     // Helper function to convert boolean/null to segment value
     const booleanToSegmentValue = (value: boolean | null | undefined): string => {

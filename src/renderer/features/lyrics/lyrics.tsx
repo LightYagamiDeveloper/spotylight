@@ -471,7 +471,7 @@ export const Lyrics = ({ fadeOutNoLyricsMessage = true, settingsKey = 'default' 
             return [{ label: 'xxx', value: '0' }];
         }
         return [];
-    }, [(data as any)?.local]);
+    }, [data]);
 
     const isWaitingForRomaji =
         !!enableRomaji &&

@@ -186,7 +186,7 @@ export const NavidromeAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [(albumArtistListQuery.data as any)?.items]);
+    }, [albumArtistListQuery.data]);
 
     const debouncedHandleYearFilter = useDebouncedCallback(handleYearFilter, 300);
 

@@ -61,7 +61,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
 
     const songs = useMemo(
         () => (favoriteSongsQuery?.data as any)?.items || [],
-        [(favoriteSongsQuery?.data as any)?.items],
+        [favoriteSongsQuery?.data],
     );
 
     const albumArtistDetailFavoriteSongsSort = useAppStore(

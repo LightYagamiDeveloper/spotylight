@@ -54,10 +54,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
     );
 
     const itemCount = (topSongsQuery?.data as any)?.items?.length || 0;
-    const songs = useMemo(
-        () => (topSongsQuery?.data as any)?.items || [],
-        [(topSongsQuery?.data as any)?.items],
-    );
+    const songs = useMemo(() => (topSongsQuery?.data as any)?.items || [], [topSongsQuery?.data]);
 
     const tableConfig = useSettingsStore((state) => state.lists[ItemListKey.SONG]?.table);
     const currentSong = usePlayerSong();

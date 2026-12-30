@@ -185,7 +185,7 @@ export const JellyfinAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [(albumArtistListQuery.data as any)?.items]);
+    }, [albumArtistListQuery.data]);
 
     const handleAlbumArtistFilter = useCallback(
         (e: null | string[]) => {
