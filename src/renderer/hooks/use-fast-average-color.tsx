@@ -26,9 +26,9 @@ export const getFastAverageColor = async (args: {
                     resolve(background.rgb);
                     fac.destroy();
                 })
-                .catch((error) => {
+                .catch((error: unknown) => {
                     fac.destroy();
-                    reject(error);
+                    reject(error instanceof Error ? error : new Error(String(error)));
                 });
         });
     });

@@ -38,8 +38,8 @@ const pageTrackerMutation = mutationOptions({
         try {
             trackPageView(routePattern);
             return Promise.resolve();
-        } catch (error) {
-            return Promise.reject(error);
+        } catch (error: unknown) {
+            return Promise.reject(error instanceof Error ? error : new Error(String(error)));
         }
     },
     mutationKey: ['analytics', 'page-tracker'],

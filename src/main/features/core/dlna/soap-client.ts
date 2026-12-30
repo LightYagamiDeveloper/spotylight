@@ -503,9 +503,9 @@ async function soapRequest(
                 }
             });
         });
-        request.on('error', (err) => {
+        request.on('error', (err: unknown) => {
             clearTimeout(timer);
-            reject(err);
+            reject(err instanceof Error ? err : new Error(String(err)));
         });
         request.write(soapBody);
         request.end();
