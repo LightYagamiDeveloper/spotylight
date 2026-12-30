@@ -432,9 +432,12 @@ async function ensureEventServer(): Promise<void> {
             try {
                 const qs = new URLSearchParams(req.url.split('?')[1] ?? '');
                 const filePath = qs.get('path');
-                const resolvedPath = filePath ? path.resolve(filePath) : '';
                 const tmpRoot = path.resolve(os.tmpdir());
+                const safeName = filePath ? path.basename(filePath) : '';
+                const resolvedPath = safeName ? path.resolve(tmpRoot, safeName) : '';
                 if (
+                    !filePath ||
+                    safeName !== path.basename(filePath) ||
                     !resolvedPath ||
                     !resolvedPath.startsWith(tmpRoot + path.sep) ||
                     !servedTempFiles.has(resolvedPath)
@@ -2244,8 +2247,13 @@ ipcMain.handle(
         const safeUrlId = createHash('md5').update(data.url).digest('hex').substring(0, 16);
         const pp = data.preservePitch ? '1' : '0';
         const fileName = `dlna-speed-${safeUrlId}-s${data.speed}-p${pp}.mp3`;
-        const filePath = path.join(os.tmpdir(), fileName);
-        if (servedTempFiles.has(path.resolve(filePath)) && existsSync(filePath)) {
+        const safeFileName = path.basename(fileName);
+        const tmpRoot = path.resolve(os.tmpdir());
+        const filePath = path.resolve(tmpRoot, safeFileName);
+        if (!filePath.startsWith(tmpRoot + path.sep)) {
+            return null;
+        }
+        if (servedTempFiles.has(filePath) && existsSync(filePath)) {
             return true;
         }
         currentTranscodeFile = filePath;
@@ -2292,11 +2300,12 @@ ipcMain.handle(
             });
             ffmpeg.on('close', (code) => {
                 if (currentFfmpegProcess === ffmpeg) currentFfmpegProcess = null;
+                const resolvedFilePath = path.resolve(filePath);
                 if (code === 0) {
-                    servedTempFiles.add(path.resolve(filePath));
+                    servedTempFiles.add(resolvedFilePath);
                     dlnaLog('Transcode finished successfully');
                 } else {
-                    servedTempFiles.delete(path.resolve(filePath));
+                    servedTempFiles.delete(resolvedFilePath);
                     dlnaLog(`FFmpeg exited with code ${code}`);
                 }
             });
@@ -2322,10 +2331,15 @@ ipcMain.handle(
         const safeUrlId = createHash('md5').update(data.url).digest('hex').substring(0, 16);
         const pp = data.preservePitch ? '1' : '0';
         const fileName = `dlna-speed-${safeUrlId}-s${data.speed}-p${pp}.mp3`;
-        const filePath = path.join(os.tmpdir(), fileName);
+        const safeFileName = path.basename(fileName);
+        const tmpRoot = path.resolve(os.tmpdir());
+        const filePath = path.resolve(tmpRoot, safeFileName);
+        if (!filePath.startsWith(tmpRoot + path.sep)) {
+            return null;
+        }
         try {
             await fsPromises.access(filePath);
-            if (!servedTempFiles.has(path.resolve(filePath))) return null;
+            if (!servedTempFiles.has(filePath)) return null;
             return `http://${lanIp}:${eventServerPort}/serve-temp?path=${encodeURIComponent(filePath)}`;
         } catch {
             return null;

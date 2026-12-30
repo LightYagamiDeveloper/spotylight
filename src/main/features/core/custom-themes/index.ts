@@ -117,14 +117,25 @@ const readJsonFile = async (filePath: string): Promise<RawCustomTheme> => {
 // to absolute paths, and drops anything that tries to escape the themes
 // folder (e.g. `../../etc/passwd`) so theme files can't be used to read
 // arbitrary files off disk.
+const isSafeThemeRelativePath = (value: string): boolean => {
+    if (path.isAbsolute(value)) return false;
+    const normalized = path.normalize(value);
+    return !normalized.startsWith('..') && !normalized.includes(`..${path.sep}`);
+};
+
 const resolveStylesheetPaths = (themeDir: string, stylesheets?: string[]): string[] => {
     if (!stylesheets || !Array.isArray(stylesheets)) return [];
 
     const resolved: string[] = [];
     for (const relativePath of stylesheets) {
         if (typeof relativePath !== 'string' || !relativePath.trim()) continue;
+        if (!isSafeThemeRelativePath(relativePath)) {
+            log.warn(`Skipping invalid stylesheet path: ${relativePath} (from ${themeDir})`);
+            continue;
+        }
 
-        const absolutePath = path.resolve(themeDir, relativePath);
+        const baseDir = path.resolve(themeDir);
+        const absolutePath = path.resolve(baseDir, path.normalize(relativePath));
         const relativeToThemes = path.relative(themesPath, absolutePath);
         const escapesThemesDir =
             relativeToThemes.startsWith('..') || path.isAbsolute(relativeToThemes);
@@ -263,7 +274,18 @@ const loadThemesFromDisk = async (): Promise<CustomTheme[]> => {
     await Promise.all(
         jsonFiles.map(async (entry) => {
             const id = idFromFilename(entry.name);
-            const filePath = path.join(themesPath, entry.name);
+            const safeName = path.basename(entry.name);
+            if (safeName !== entry.name) {
+                parseErrors.set(id, 'Invalid theme filename');
+                return;
+            }
+            const baseDir = path.resolve(themesPath);
+            const filePath = path.resolve(baseDir, safeName);
+            const relativeToThemes = path.relative(baseDir, filePath);
+            if (relativeToThemes.startsWith('..') || path.isAbsolute(relativeToThemes)) {
+                parseErrors.set(id, 'Invalid theme path');
+                return;
+            }
 
             try {
                 const raw = await readJsonFile(filePath);

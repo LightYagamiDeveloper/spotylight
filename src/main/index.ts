@@ -427,7 +427,12 @@ const RESOURCES_PATH = app.isPackaged
     : path.join(__dirname, '../../assets');
 
 const getAssetPath = (...paths: string[]): string => {
-    return path.join(RESOURCES_PATH, ...paths);
+    const baseDir = path.resolve(RESOURCES_PATH);
+    const resolved = path.resolve(baseDir, ...paths);
+    if (resolved !== baseDir && !resolved.startsWith(baseDir + path.sep)) {
+        throw new Error('Invalid asset path');
+    }
+    return resolved;
 };
 
 export const getMainWindow = () => {

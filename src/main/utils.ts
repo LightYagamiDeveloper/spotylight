@@ -4,6 +4,13 @@ import { URL } from 'url';
 
 export let resolveHtmlPath: (htmlFileName: string) => string;
 
+const isSafeRelativePath = (value: string): boolean => {
+    if (!value) return false;
+    if (path.isAbsolute(value)) return false;
+    const normalized = path.normalize(value);
+    return !normalized.startsWith('..') && !normalized.includes(`..${path.sep}`);
+};
+
 if (process.env.NODE_ENV === 'development') {
     const port = process.env.PORT || 4343;
     resolveHtmlPath = (htmlFileName: string) => {
@@ -13,8 +20,11 @@ if (process.env.NODE_ENV === 'development') {
     };
 } else {
     resolveHtmlPath = (htmlFileName: string) => {
+        if (!isSafeRelativePath(htmlFileName)) {
+            throw new Error('Invalid html file path');
+        }
         const rendererDir = path.resolve(__dirname, '../renderer');
-        const resolved = path.resolve(rendererDir, htmlFileName);
+        const resolved = path.resolve(rendererDir, path.normalize(htmlFileName));
         const relative = path.relative(rendererDir, resolved);
         const insideRenderer =
             resolved === rendererDir || resolved.startsWith(rendererDir + path.sep);

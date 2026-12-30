@@ -249,12 +249,19 @@ async function serveFile(
     extension: keyof MimeType,
     res: ServerResponse,
 ): Promise<void> {
+    if (!/^[A-Za-z0-9._-]+$/.test(file)) {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'text/plain');
+        res.end('Bad request');
+        return;
+    }
     const fileName = `${file}.${extension}`;
     const remoteDir = app.isPackaged
         ? resolve(__dirname, '../remote')
         : resolve(__dirname, '../../out/remote');
-    const path = resolve(remoteDir, fileName);
-    if (path !== remoteDir && !path.startsWith(remoteDir + sep)) {
+    const baseDir = resolve(remoteDir);
+    const path = resolve(baseDir, fileName);
+    if (path !== baseDir && !path.startsWith(baseDir + sep)) {
         res.statusCode = 403;
         res.setHeader('Content-Type', 'text/plain');
         res.end('Forbidden');
