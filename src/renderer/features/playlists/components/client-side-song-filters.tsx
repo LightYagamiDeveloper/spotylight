@@ -251,7 +251,8 @@ export const ClientSideSongFilters = () => {
         useAppStoreActions();
 
     const songs = useMemo(() => {
-        return (playlistSongsQuery.(data as any)?.items ?? []) as Song[];
+        const data = playlistSongsQuery.data as { items?: Song[] } | undefined;
+        return (data?.items ?? []) as Song[];
     }, [playlistSongsQuery.data]);
 
     const filteredSongs = useMemo(

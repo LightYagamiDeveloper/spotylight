@@ -115,9 +115,9 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             }),
         );
 
-        const albumCount = detailQuery.(data as any)?.albumCount;
-        const songCount = detailQuery.(data as any)?.songCount;
-        const duration = detailQuery.(data as any)?.duration;
+        const albumCount = detailQuery.data?.albumCount;
+        const songCount = detailQuery.data?.songCount;
+        const duration = detailQuery.data?.duration;
         const durationEnabled = duration !== null && duration !== undefined;
 
         const metadataItems = [
@@ -205,10 +205,10 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         const handleFavorite = useCallback(() => {
             if (!detailQuery.data) return;
             setFavorite(
-                detailQuery.(data as any)._serverId,
-                [detailQuery.(data as any).id],
+                detailQuery.data._serverId,
+                [detailQuery.data.id],
                 LibraryItem.ALBUM_ARTIST,
-                !detailQuery.(data as any).userFavorite,
+                !detailQuery.data.userFavorite,
             );
         }, [detailQuery.data, setFavorite]);
 
@@ -216,10 +216,10 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
             (rating: number) => {
                 if (!detailQuery.data) return;
 
-                if (detailQuery.(data as any).userRating === rating) {
+                if (detailQuery.data.userRating === rating) {
                     setRating(
-                        detailQuery.(data as any)._serverId,
-                        [detailQuery.(data as any).id],
+                        detailQuery.data._serverId,
+                        [detailQuery.data.id],
                         LibraryItem.ALBUM_ARTIST,
                         0,
                     );
@@ -227,8 +227,8 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                 }
 
                 setRating(
-                    detailQuery.(data as any)._serverId,
-                    [detailQuery.(data as any).id],
+                    detailQuery.data._serverId,
+                    [detailQuery.data.id],
                     LibraryItem.ALBUM_ARTIST,
                     rating,
                 );
@@ -248,17 +248,17 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
         );
 
         const headerImageUrl = useItemImageUrl({
-            id: detailQuery.(data as any)?.imageId || undefined,
-            imageUrl: detailQuery.(data as any)?.imageUrl,
+            id: detailQuery.data?.imageId || undefined,
+            imageUrl: detailQuery.data?.imageUrl,
             itemType: LibraryItem.ALBUM_ARTIST,
             type: 'header',
         });
 
-        const showRating = showRatings && detailQuery?.(data as any)?._serverType === ServerType.NAVIDROME;
+        const showRating = showRatings && detailQuery?.data?._serverType === ServerType.NAVIDROME;
 
         const canUploadArtistImage =
             hasFeature(server, ServerFeature.ARTIST_IMAGE_UPLOAD) &&
-            Boolean(detailQuery.(data as any)?._serverId);
+            Boolean(detailQuery.data?._serverId);
 
         const handleArtistImageUpload = useCallback(
             async (file: File) => {
@@ -287,16 +287,16 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                 }
                 imageUrl={headerImageUrl}
                 item={{
-                    blurHash: detailQuery.(data as any)?.blurHash,
-                    imageId: detailQuery.(data as any)?.imageId,
-                    imageUrl: detailQuery.(data as any)?.imageUrl,
+                    blurHash: detailQuery.data?.blurHash,
+                    imageId: detailQuery.data?.imageId,
+                    imageUrl: detailQuery.data?.imageUrl,
                     route: AppRoute.LIBRARY_ALBUM_ARTISTS,
-                    thumbHash: detailQuery.(data as any)?.thumbHash,
+                    thumbHash: detailQuery.data?.thumbHash,
                     type: LibraryItem.ALBUM_ARTIST,
                 }}
                 onImageFileDrop={canUploadArtistImage ? handleArtistImageUpload : undefined}
                 ref={ref}
-                title={detailQuery.(data as any)?.name || ''}
+                title={detailQuery.data?.name || ''}
             >
                 <Stack gap="md" w="100%">
                     <Group className={styles.metadataGroup}>
@@ -314,7 +314,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                             ))}
                     </Group>
                     <LibraryHeaderMenu
-                        favorite={detailQuery.(data as any)?.userFavorite}
+                        favorite={detailQuery.data?.userFavorite}
                         onFavorite={showFavorites ? handleFavorite : undefined}
                         onMore={handleMoreOptions}
                         onPlay={(type) => {
@@ -324,7 +324,7 @@ export const AlbumArtistDetailHeader = forwardRef<HTMLDivElement, AlbumArtistDet
                         onShuffle={() => {
                             handlePlay(Play.SHUFFLE);
                         }}
-                        rating={detailQuery.(data as any)?.userRating || 0}
+                        rating={detailQuery.data?.userRating || 0}
                     />
                 </Stack>
             </LibraryHeader>

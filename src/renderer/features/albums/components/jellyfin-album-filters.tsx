@@ -69,7 +69,7 @@ export const JellyfinAlbumFilters = ({
 
     const genreList = useMemo(() => {
         if (!genreListQuery?.data) return [];
-        return genreListQuery.(data as any).items.map((genre) => ({
+        return genreListQuery.data.items.map((genre) => ({
             albumCount: genre.albumCount,
             label: genre.name,
             songCount: genre.songCount,
@@ -168,9 +168,9 @@ export const JellyfinAlbumFilters = ({
     );
 
     const selectableAlbumArtists = useMemo(() => {
-        if (!albumArtistListQuery?.(data as any)?.items) return [];
+        if (!albumArtistListQuery?.data?.items) return [];
 
-        return albumArtistListQuery?.(data as any)?.items?.map((artist) => ({
+        return albumArtistListQuery?.data?.items?.map((artist) => ({
             albumCount: artist.albumCount,
             blurHash: artist.blurHash,
             dominantColor: artist.dominantColor,
@@ -184,7 +184,7 @@ export const JellyfinAlbumFilters = ({
             thumbHash: artist.thumbHash,
             value: artist.id,
         }));
-    }, [albumArtistListQuery.(data as any)?.items]);
+    }, [albumArtistListQuery.data?.items]);
 
     const handleAlbumArtistFilter = useCallback(
         (e: null | string[]) => {

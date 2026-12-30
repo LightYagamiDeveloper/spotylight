@@ -117,22 +117,22 @@ export const useScanStatus = () => {
         if (!isWatching || !query.isFetched || query.isFetching || !query.data || !serverId) {
             return;
         }
-
-        if (query.(data as any).scanning) {
+        const data = query.data as any;
+        if (data.scanning) {
             hasSeenScanStart = true;
             clearWatchTimeout();
             return;
         }
 
         // Keep polling until the scan has actually started, then stop when it finishes.
-        if (hasSeenScanStart && !query.(data as any).scanning) {
+        if (hasSeenScanStart && !data.scanning) {
             finishScanWatch(queryClient, serverId);
         }
     }, [isWatching, query.data, query.isFetched, query.isFetching, queryClient, serverId]);
 
     return {
         ...query,
-        isScanning: query.(data as any)?.scanning === true,
+        isScanning: (query.data as any)?.scanning === true,
         isWatching,
     };
 };

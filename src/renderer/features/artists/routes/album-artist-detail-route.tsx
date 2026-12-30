@@ -55,20 +55,20 @@ const AlbumArtistDetailRouteContent = () => {
     });
 
     const imageUrl = useItemImageUrl({
-        id: detailQuery.(data as any)?.imageId || undefined,
-        imageUrl: detailQuery.(data as any)?.imageUrl,
+        id: detailQuery.data?.imageId || undefined,
+        imageUrl: detailQuery.data?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'header',
     });
 
     const libraryBackgroundImageUrl = useItemImageUrl({
-        id: detailQuery.(data as any)?.imageId || undefined,
-        imageUrl: detailQuery.(data as any)?.imageUrl,
+        id: detailQuery.data?.imageId || undefined,
+        imageUrl: detailQuery.data?.imageUrl,
         itemType: LibraryItem.ALBUM_ARTIST,
         type: 'itemCard',
     });
 
-    const selectedImageUrl = imageUrl || detailQuery.(data as any)?.imageUrl;
+    const selectedImageUrl = imageUrl || detailQuery.data?.imageUrl;
 
     const { background: backgroundColor } = useFastAverageColor({
         id: artistId,
@@ -97,7 +97,7 @@ const AlbumArtistDetailRouteContent = () => {
                                 variant="default"
                             />
                             <LibraryHeaderBar.Title>
-                                {detailQuery.(data as any)?.name}
+                                {detailQuery.data?.name}
                             </LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),

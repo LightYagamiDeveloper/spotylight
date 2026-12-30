@@ -133,7 +133,7 @@ export const PlaylistDetailSongListHeaderFilters = ({
 
         ContextMenuController.call({
             cmd: {
-                items: [detailQuery.data],
+                items: [detailQuery.data as any],
                 type: LibraryItem.PLAYLIST,
             },
             event,

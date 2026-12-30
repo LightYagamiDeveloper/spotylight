@@ -91,7 +91,7 @@ export const PlaylistDetailSongListContent = () => {
 
     return (
         <Suspense fallback={<Spinner container />}>
-            <PlaylistDetailSongList data={playlistSongsQuery.data} />
+            <PlaylistDetailSongList data={playlistSongsQuery.data as any} />
         </Suspense>
     );
 };

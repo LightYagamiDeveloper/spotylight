@@ -60,8 +60,8 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
     );
 
     const songs = useMemo(
-        () => favoriteSongsQuery?.(data as any)?.items || [],
-        [favoriteSongsQuery?.(data as any)?.items],
+        () => favoriteSongsQuery?.data?.items || [],
+        [favoriteSongsQuery?.data?.items],
     );
 
     const albumArtistDetailFavoriteSongsSort = useAppStore(
@@ -134,7 +134,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
                     <AlbumArtistDetailFavoriteSongsListHeader
                         data={sortedSongs}
                         itemCount={itemCount}
-                        title={detailQuery?.(data as any)?.name || 'Unknown'}
+                        title={detailQuery?.data?.name || 'Unknown'}
                     />
                 </ListContext.Provider>
             </AnimatedPage>
@@ -147,7 +147,7 @@ const AlbumArtistDetailFavoriteSongsListRoute = () => {
                 <AlbumArtistDetailFavoriteSongsListHeader
                     data={sortedSongs}
                     itemCount={itemCount}
-                    title={detailQuery?.(data as any)?.name || 'Unknown'}
+                    title={detailQuery?.data?.name || 'Unknown'}
                 />
                 <FilterBar>
                     <AlbumArtistDetailFavoriteSongsListHeaderFilters />

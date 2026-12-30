@@ -493,15 +493,16 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
     });
 
     const items = useMemo(() => {
-        if (!server?.type || !server?.username || !playlistsQuery.(data as any)?.items) {
-            return playlistsQuery.(data as any)?.items;
+        const playlistItems = (playlistsQuery.data as any)?.items as Playlist[] | undefined;
+        if (!server?.type || !server?.username || !playlistItems) {
+            return playlistItems;
         }
 
         const regex = filterRegex ? compileFilterRegex(filterRegex) : null;
 
         const scopedPlaylistItems: Array<Playlist> = [];
 
-        for (const playlist of playlistsQuery.(data as any)?.items ?? []) {
+        for (const playlist of playlistItems ?? []) {
             const isOwned = !playlist.owner || playlist.owner === server.username;
             if (isOwned === (scope === 'owned')) {
                 // Filter out playlists that match the regex
@@ -526,7 +527,7 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
         const remaining = scopedPlaylistItems.filter((it) => !playlistOrder.includes(it.id));
         return [...ordered, ...remaining];
     }, [
-        playlistsQuery.(data as any)?.items,
+        playlistsQuery.data,
         scope,
         server.type,
         server.username,

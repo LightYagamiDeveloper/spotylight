@@ -114,16 +114,16 @@ export const PlaylistDetailSongListHeader = ({
         placeholderData: location.state?.item,
     });
 
-    const playlistDuration = detailQuery?.(data as any)?.duration;
-    const playlistDescription = detailQuery?.(data as any)?.description?.trim();
+    const playlistDuration = (detailQuery?.data as any)?.duration;
+    const playlistDescription = (detailQuery?.data as any)?.description?.trim();
     const foldersEnabled = useSidebarPlaylistFolders();
     const folderSeparator = useSidebarPlaylistFolderSeparator();
     const playlistDisplayName = useMemo(() => {
-        const name = detailQuery?.(data as any)?.name;
+        const name = (detailQuery?.data as any)?.name;
         if (!name) return '';
         if (!foldersEnabled) return name;
         return getPlaylistLeafName(name, folderSeparator);
-    }, [detailQuery?.(data as any)?.name, folderSeparator, foldersEnabled]);
+    }, [(detailQuery?.data as any)?.name, folderSeparator, foldersEnabled]);
 
     const [collapsed] = useLocalStorage<boolean>({
         defaultValue: false,
@@ -139,7 +139,7 @@ export const PlaylistDetailSongListHeader = ({
 
     const canUploadPlaylistImage =
         hasFeature(server, ServerFeature.PLAYLIST_IMAGE_UPLOAD) &&
-        Boolean(detailQuery?.(data as any)?._serverId);
+        Boolean((detailQuery?.data as any)?._serverId);
 
     const handlePlaylistImageUpload = useCallback(
         async (file: File) => {
@@ -159,7 +159,7 @@ export const PlaylistDetailSongListHeader = ({
     );
 
     const imageUrl = useItemImageUrl({
-        id: detailQuery?.(data as any)?.imageId || undefined,
+        id: (detailQuery?.data as any)?.imageId || undefined,
         itemType: LibraryItem.PLAYLIST,
         type: 'header',
     });
@@ -197,18 +197,18 @@ export const PlaylistDetailSongListHeader = ({
                     compact
                     imageOverlay={
                         <ImageUploadOverlay
-                            data={detailQuery?.data}
+                            data={(detailQuery?.data as any)}
                             onUploadFile={handlePlaylistImageUpload}
                         />
                     }
                     imageUrl={imageUrl}
                     item={{
-                        blurHash: detailQuery?.(data as any)?.blurHash,
-                        dominantColor: detailQuery?.(data as any)?.dominantColor,
-                        imageId: detailQuery?.(data as any)?.imageId,
-                        imageUrl: detailQuery?.(data as any)?.imageUrl,
+                        blurHash: (detailQuery?.data as any)?.blurHash,
+                        dominantColor: (detailQuery?.data as any)?.dominantColor,
+                        imageId: (detailQuery?.data as any)?.imageId,
+                        imageUrl: (detailQuery?.data as any)?.imageUrl,
                         route: AppRoute.PLAYLISTS,
-                        thumbHash: detailQuery?.(data as any)?.thumbHash,
+                        thumbHash: (detailQuery?.data as any)?.thumbHash,
                         type: LibraryItem.PLAYLIST,
                     }}
                     onImageFileDrop={canUploadPlaylistImage ? handlePlaylistImageUpload : undefined}

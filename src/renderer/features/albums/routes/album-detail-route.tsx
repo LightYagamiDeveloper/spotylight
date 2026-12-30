@@ -35,7 +35,7 @@ const AlbumDetailRoute = () => {
 
     const imageUrl =
         useItemImageUrl({
-            id: detailQuery?.(data as any)?.imageId || undefined,
+            id: detailQuery?.data?.imageId || undefined,
             itemType: LibraryItem.ALBUM,
             type: 'itemCard',
         }) || '';
@@ -62,7 +62,7 @@ const AlbumDetailRoute = () => {
                                 itemType={LibraryItem.ALBUM}
                                 variant="default"
                             />
-                            <LibraryHeaderBar.Title>{detailQuery.(data as any).name}</LibraryHeaderBar.Title>
+                            <LibraryHeaderBar.Title>{detailQuery.data.name}</LibraryHeaderBar.Title>
                         </LibraryHeaderBar>
                     ),
                     offset: 200,

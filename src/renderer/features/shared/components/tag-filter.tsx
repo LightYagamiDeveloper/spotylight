@@ -88,13 +88,11 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
     const enumTags = useMemo(() => {
         const results: { label: string; options: { id: string; name: string }[]; value: string }[] =
             [];
+        const data = tagsQuery.data as any;
+        const excluded: string[] =
+            type === LibraryItem.ALBUM ? (data?.excluded?.album ?? []) : (data?.excluded?.song ?? []);
 
-        const excluded =
-            type === LibraryItem.ALBUM
-                ? tagsQuery.(data as any)?.excluded.album
-                : tagsQuery.(data as any)?.excluded.song;
-
-        for (const tag of tagsQuery.(data as any)?.tags || []) {
+        for (const tag of (data?.tags ?? []) as Array<{ name: string; options: { id: string; name: string }[] }>) {
             if (!excluded.includes(tag.name)) {
                 results.push({
                     label: NDSongQueryFieldsLabelMap[tag.name] ?? titleCase(tag.name),
@@ -105,7 +103,7 @@ export const TagFilters = ({ query, setCustom, type }: TagFiltersProps) => {
         }
 
         return results;
-    }, [tagsQuery.(data as any)?.tags, tagsQuery.(data as any)?.excluded.album, tagsQuery.(data as any)?.excluded.song, type]);
+    }, [tagsQuery.data, type]);
 
     return (
         <>

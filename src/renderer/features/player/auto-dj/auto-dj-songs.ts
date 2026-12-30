@@ -67,7 +67,7 @@ const collectSongsLibraryRandom = async (args: AutoDjSongCollectArgs): Promise<S
         (song) => args.allowDuplicates || !args.queueSongIdSet.has(song.id),
     );
     const shuffled = shuffleInPlace(pool);
-    return shuffled.slice(0, args.itemCount);
+    return shuffled.slice(0, args.itemCount) as Song[];
 };
 
 const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]> => {
@@ -96,7 +96,7 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
         for (const song of shuffledSimilarSongs.slice(0, slotsToFill)) {
             selectedSongIds.add((song as any).id);
-            selected.push(song);
+            selected.push(song as Song);
         }
 
         if (args.onlySimilar && selected.length > 0) {
@@ -148,7 +148,7 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
                 for (const song of shuffledSpiceSongs.slice(0, spiceSlotsToFill)) {
                     selectedSongIds.add((song as any).id);
-                    selected.push(song);
+                    selected.push(song as Song);
                 }
             }
 
@@ -166,7 +166,7 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
 
             for (const song of shuffledGenreSongs.slice(0, genreSlotsToFill)) {
                 selectedSongIds.add((song as any).id);
-                selected.push(song);
+                selected.push(song as Song);
             }
 
             if (args.onlySimilar && selected.length > 0) {
@@ -208,9 +208,9 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
                 ),
             );
 
-            for (const song of shuffledArtistSongs.slice(0, artistSlotsToFill)) {
+            for (const song of shuffledArtistSongs.slice(0, artistSlotsToFill) as Song[]) {
                 selectedSongIds.add((song as any).id);
-                selected.push(song);
+                selected.push(song as Song);
             }
 
             if (args.onlySimilar && selected.length > 0) {
@@ -234,9 +234,9 @@ const collectSongsSimilar = async (args: AutoDjSongCollectArgs): Promise<Song[]>
             ),
         );
 
-        for (const song of shuffledRandomSongs.slice(0, randomSlotsToFill)) {
+        for (const song of shuffledRandomSongs.slice(0, randomSlotsToFill) as Song[]) {
             selectedSongIds.add((song as any).id);
-            selected.push(song);
+            selected.push(song as Song);
         }
     }
 

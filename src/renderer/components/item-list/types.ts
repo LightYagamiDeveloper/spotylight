@@ -99,6 +99,6 @@ export interface ItemTableListColumnConfig {
     autoSize?: boolean;
     id: TableColumn;
     isEnabled: boolean;
-    pinned: 'left' | 'right' | null;
+    pinned?: 'left' | 'right' | null;
     width: number;
 }

@@ -58,7 +58,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
     const { recentPlaylistId } = useRecentPlaylists(serverId);
 
-    const playlists = playlistsQuery.(data as any)?.items;
+    const playlists = playlistsQuery.data?.items;
 
     const fuse = useMemo(() => {
         if (!playlists) return null;
@@ -79,7 +79,7 @@ export const AddToPlaylistAction = ({ items, itemType }: AddToPlaylistActionProp
 
         if (searchTerm && fuse) {
             const results = fuse.search(searchTerm);
-            const found = results.find((result) => result.(item as any).id === recentPlaylistId);
+            const found = results.find((result) => result.item.id === recentPlaylistId);
             if (!found) return null;
         }
 

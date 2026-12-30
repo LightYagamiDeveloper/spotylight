@@ -45,7 +45,7 @@ export const SimilarSongsList = ({ count, song }: SimilarSongsListProps) => {
     });
 
     const tableData = useMemo(() => {
-        return songQuery.data || [];
+        return (songQuery.data || []) as Song[];
     }, [songQuery.data]);
 
     if (songQuery.isLoading || songQuery.isRefetching) {

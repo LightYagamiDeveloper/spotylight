@@ -96,8 +96,9 @@ export const AddToPlaylistContextModal = ({
     const [playlistSelect, playlistMap] = useMemo(() => {
         const existingPlaylists = new Array<Playlist & { label: string; value: string }>();
         const playlistMap = new Map<string, string>();
+        const items = ((playlistList.data as { items?: Playlist[] } | undefined)?.items ?? []) as Playlist[];
 
-        for (const playlist of playlistList.(data as any)?.items ?? []) {
+        for (const playlist of items) {
             existingPlaylists.push({ ...playlist, label: playlist.name, value: playlist.id });
             playlistMap.set(playlist.id, playlist.name);
         }

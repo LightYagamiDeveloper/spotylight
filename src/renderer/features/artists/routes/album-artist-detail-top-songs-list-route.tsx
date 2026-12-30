@@ -45,7 +45,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
     const topSongsQuery = useSuspenseQuery(
         artistsQueries.topSongs({
             query: {
-                artist: detailQuery?.(data as any)?.name || '',
+                artist: detailQuery?.data?.name || '',
                 artistId: routeId,
                 type: topSongsQueryType,
             },
@@ -53,8 +53,8 @@ const AlbumArtistDetailTopSongsListRoute = () => {
         }),
     );
 
-    const itemCount = topSongsQuery?.(data as any)?.items?.length || 0;
-    const songs = useMemo(() => topSongsQuery?.(data as any)?.items || [], [topSongsQuery?.(data as any)?.items]);
+    const itemCount = topSongsQuery?.data?.items?.length || 0;
+    const songs = useMemo(() => topSongsQuery?.data?.items || [], [topSongsQuery?.data?.items]);
 
     const tableConfig = useSettingsStore((state) => state.lists[ItemListKey.SONG]?.table);
     const currentSong = usePlayerSong();
@@ -106,7 +106,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                     <AlbumArtistDetailTopSongsListHeader
                         data={songs}
                         itemCount={itemCount}
-                        title={detailQuery?.(data as any)?.name || 'Unknown'}
+                        title={detailQuery?.data?.name || 'Unknown'}
                     />
                 </ListContext.Provider>
             </AnimatedPage>
@@ -119,7 +119,7 @@ const AlbumArtistDetailTopSongsListRoute = () => {
                 <AlbumArtistDetailTopSongsListHeader
                     data={songs}
                     itemCount={itemCount}
-                    title={detailQuery?.(data as any)?.name || 'Unknown'}
+                    title={detailQuery?.data?.name || 'Unknown'}
                 />
                 <ItemTableList
                     activeRowId={currentSongId}

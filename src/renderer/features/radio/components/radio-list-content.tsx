@@ -13,7 +13,7 @@ import { sortRadioList } from '/@/shared/api/utils';
 import { ScrollArea } from '/@/shared/components/scroll-area/scroll-area';
 import { Spinner } from '/@/shared/components/spinner/spinner';
 import { Stack } from '/@/shared/components/stack/stack';
-import { LibraryItem, RadioListSort, SortOrder } from '/@/shared/types/domain-types';
+import { InternetRadioStation, LibraryItem, RadioListSort, SortOrder } from '/@/shared/types/domain-types';
 import { ItemListKey } from '/@/shared/types/types';
 
 export const RadioListContent = () => {
@@ -31,10 +31,14 @@ export const RadioListContent = () => {
     });
 
     const filteredAndSortedRadioStations = useMemo(() => {
-        let stations = radioListQuery.data || [];
+        let stations = (radioListQuery.data || []) as InternetRadioStation[];
 
         if (searchTerm) {
-            stations = searchLibraryItems(stations, searchTerm, LibraryItem.RADIO_STATION);
+            stations = searchLibraryItems(
+                stations as unknown as Parameters<typeof searchLibraryItems>[0],
+                searchTerm,
+                LibraryItem.RADIO_STATION,
+            ) as unknown as InternetRadioStation[];
         }
 
         if (sortBy && sortOrder) {
@@ -45,8 +49,8 @@ export const RadioListContent = () => {
     }, [radioListQuery.data, searchTerm, sortBy, sortOrder]);
 
     useEffect(() => {
-        setItemCount?.((filteredAndSortedRadioStations as any).length || 0);
-    }, [(filteredAndSortedRadioStations as any).length, setItemCount]);
+        setItemCount?.(filteredAndSortedRadioStations.length || 0);
+    }, [filteredAndSortedRadioStations.length, setItemCount]);
 
     if (radioListQuery.isLoading) {
         return <Spinner container />;

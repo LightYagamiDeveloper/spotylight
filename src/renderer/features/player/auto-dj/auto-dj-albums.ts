@@ -113,8 +113,8 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
         );
 
         for (const albumId of shuffledSimilarAlbumIds.slice(0, similarSlotsToFill)) {
-            selectedAlbumIdSet.add(albumId);
-            selectedAlbumIds.push(albumId);
+            selectedAlbumIdSet.add(albumId as string);
+            selectedAlbumIds.push(albumId as string);
         }
 
         if (args.onlySimilar && selectedAlbumIds.length > 0) {
@@ -182,8 +182,8 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
                 );
 
                 for (const albumId of shuffledSpiceAlbumIds.slice(0, spiceSlotsToFill)) {
-                    selectedAlbumIdSet.add(albumId);
-                    selectedAlbumIds.push(albumId);
+                    selectedAlbumIdSet.add(albumId as string);
+                    selectedAlbumIds.push(albumId as string);
                 }
             }
 
@@ -204,8 +204,8 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
             );
 
             for (const albumId of shuffledGenreAlbumIds.slice(0, genreSlotsToFill)) {
-                selectedAlbumIdSet.add(albumId);
-                selectedAlbumIds.push(albumId);
+                selectedAlbumIdSet.add(albumId as string);
+                selectedAlbumIds.push(albumId as string);
             }
 
             if (args.onlySimilar && selectedAlbumIds.length > 0) {
@@ -253,8 +253,8 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
             );
 
             for (const albumId of shuffledArtistAlbumIds.slice(0, artistSlotsToFill)) {
-                selectedAlbumIdSet.add(albumId);
-                selectedAlbumIds.push(albumId);
+                selectedAlbumIdSet.add(albumId as string);
+                selectedAlbumIds.push(albumId as string);
             }
 
             if (args.onlySimilar && selectedAlbumIds.length > 0) {
@@ -297,8 +297,8 @@ const collectAlbumsSimilar = async (args: AutoDjAlbumCollectArgs): Promise<strin
         );
 
         for (const albumId of shuffledRandomAlbumIds.slice(0, randomSlotsToFill)) {
-            selectedAlbumIdSet.add(albumId);
-            selectedAlbumIds.push(albumId);
+            selectedAlbumIdSet.add(albumId as string);
+            selectedAlbumIds.push(albumId as string);
         }
     }
 

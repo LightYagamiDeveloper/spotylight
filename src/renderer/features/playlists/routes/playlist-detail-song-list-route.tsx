@@ -111,14 +111,14 @@ const PlaylistDetailSongListRoute = () => {
 
         updatePlaylistMutation.mutate(
             {
-                apiClientProps: { serverId: detailQuery?.(data as any)?._serverId },
+                apiClientProps: { serverId: (detailQuery?.data as any)?._serverId },
                 body: {
-                    comment: detailQuery?.(data as any)?.description || '',
-                    name: detailQuery?.(data as any)?.name,
-                    ownerId: detailQuery?.(data as any)?.ownerId || '',
-                    public: detailQuery?.(data as any)?.public || false,
+                    comment: (detailQuery?.data as any)?.description || '',
+                    name: (detailQuery?.data as any)?.name,
+                    ownerId: (detailQuery?.data as any)?.ownerId || '',
+                    public: (detailQuery?.data as any)?.public || false,
                     queryBuilderRules: rules,
-                    sync: detailQuery?.(data as any)?.sync || false,
+                    sync: (detailQuery?.data as any)?.sync || false,
                 },
                 query: { id: playlistId },
             },
@@ -158,12 +158,12 @@ const PlaylistDetailSongListRoute = () => {
             children: (
                 <SaveAsPlaylistForm
                     body={{
-                        comment: detailQuery?.(data as any)?.description || '',
-                        name: detailQuery?.(data as any)?.name,
-                        ownerId: detailQuery?.(data as any)?.ownerId || '',
-                        public: detailQuery?.(data as any)?.public || false,
+                        comment: (detailQuery?.data as any)?.description || '',
+                        name: (detailQuery?.data as any)?.name,
+                        ownerId: (detailQuery?.data as any)?.ownerId || '',
+                        public: (detailQuery?.data as any)?.public || false,
                         queryBuilderRules: rules,
-                        sync: detailQuery?.(data as any)?.sync || false,
+                        sync: (detailQuery?.data as any)?.sync || false,
                     }}
                     onCancel={closeAllModals}
                     onSuccess={(data) =>
@@ -173,7 +173,7 @@ const PlaylistDetailSongListRoute = () => {
                             }),
                         )
                     }
-                    serverId={detailQuery?.(data as any)?._serverId || ''}
+                    serverId={(detailQuery?.data as any)?._serverId || ''}
                 />
             ),
             title: t('common.saveAs'),
@@ -200,7 +200,7 @@ const PlaylistDetailSongListRoute = () => {
     };
 
     const isSmartPlaylist = Boolean(
-        detailQuery?.(data as any)?.rules && server?.type === ServerType.NAVIDROME,
+        (detailQuery?.data as any)?.rules && server?.type === ServerType.NAVIDROME,
     );
 
     const playlistTarget = usePlaylistTarget();

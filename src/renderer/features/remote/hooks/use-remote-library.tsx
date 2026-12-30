@@ -166,19 +166,20 @@ export const useRemoteLibrary = () => {
                 // query, which isn't a reliable browse. Navidrome/Jellyfin
                 // both have real generic listings and work fine filterless.
                 if (server.type === ServerType.SUBSONIC && !searchTerm) {
-                    const { items } = await queryClient.fetchQuery(
+                    const result = (await queryClient.fetchQuery(
                         songsQueries.random({
                             query: { limit: pageSize, played: Played.All },
                             serverId: server.id,
                         }),
-                    );
+                    )) as { items: unknown[] };
+                    const items = result.items;
                     // RandomSongListQuery has no startIndex — not paginable,
                     // so "load more" just returns another random batch.
-                    remote?.respondTracks(requestId, true, cacheAndMapTracks(items));
+                    remote?.respondTracks(requestId, true, cacheAndMapTracks(items as any));
                     return;
                 }
 
-                const { items } = await queryClient.fetchQuery(
+                const result = (await queryClient.fetchQuery(
                     songsQueries.list({
                         query: {
                             limit: pageSize,
@@ -189,11 +190,12 @@ export const useRemoteLibrary = () => {
                         },
                         serverId: server.id,
                     }),
-                );
+                )) as { items: unknown[] };
+                const items = result.items;
                 remote?.respondTracks(
                     requestId,
                     items.length === pageSize,
-                    cacheAndMapTracks(items),
+                    cacheAndMapTracks(items as any),
                 );
             } catch {
                 remote?.respondTracks(requestId, false, []);
@@ -212,7 +214,7 @@ export const useRemoteLibrary = () => {
                 // Unlike songs, Subsonic's getAlbumList2 is a real generic
                 // listing even without a search term — no random-batch
                 // fallback needed here.
-                const { items } = await queryClient.fetchQuery(
+                const result = (await queryClient.fetchQuery(
                     albumQueries.list({
                         query: {
                             limit: pageSize,
@@ -223,7 +225,8 @@ export const useRemoteLibrary = () => {
                         },
                         serverId: server.id,
                     }),
-                );
+                )) as { items: unknown[] };
+                const items = result.items;
                 remote?.respondAlbums(
                     requestId,
                     items.length === pageSize,
@@ -243,7 +246,7 @@ export const useRemoteLibrary = () => {
 
             const pageSize = limit ?? DEFAULT_PAGE_SIZE;
             try {
-                const { items } = await queryClient.fetchQuery(
+                const result = (await queryClient.fetchQuery(
                     playlistsQueries.list({
                         query: {
                             limit: pageSize,
@@ -254,7 +257,8 @@ export const useRemoteLibrary = () => {
                         },
                         serverId: server.id,
                     }),
-                );
+                )) as { items: unknown[] };
+                const items = result.items;
                 remote?.respondPlaylists(
                     requestId,
                     items.length === pageSize,
@@ -383,8 +387,9 @@ export const useRemoteLibrary = () => {
                     queryKey: queryKeys.player.fetch({ similarSongs: song.id }),
                 });
 
-                if (similarSongs && (similarSongs as any).length > 0) {
-                    addToQueueByData([song, ...similarSongs], playType, song.id, undefined, true);
+                const similarSongsList = (similarSongs as unknown[] | null | undefined) ?? [];
+                if (similarSongsList.length > 0) {
+                    addToQueueByData([song, ...similarSongsList] as never[], playType, song.id, undefined, true);
                 }
                 ackOperation(requestId);
             } catch {

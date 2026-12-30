@@ -1,5 +1,3 @@
-import type ReactPlayer from 'react-player';
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
@@ -82,7 +80,7 @@ export function RadioWebPlayer() {
     }, [volume, isMuted, webAudio, player1Source]);
 
     const handlePlayer1Start = useCallback(
-        async (player: ReactPlayer) => {
+        async (player: { getInternalPlayer: () => HTMLMediaElement | null | undefined }) => {
             if (!webAudio) return;
 
             const internal = player.getInternalPlayer() as HTMLMediaElement | undefined;
