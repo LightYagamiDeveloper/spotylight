@@ -22,6 +22,7 @@ import { SONG_TABLE_COLUMNS } from '/@/renderer/components/item-list/item-table-
 import { ItemTableList } from '/@/renderer/components/item-list/item-table-list/item-table-list';
 import { ItemTableListColumn } from '/@/renderer/components/item-list/item-table-list/item-table-list-column';
 import { ItemControls } from '/@/renderer/components/item-list/types';
+import { SafeHtml } from '/@/renderer/components/safe-html/safe-html';
 import { artistsQueries } from '/@/renderer/features/artists/api/artists-api';
 import { AlbumArtistGridCarousel } from '/@/renderer/features/artists/components/album-artist-grid-carousel';
 import { useIsPlayerFetching, usePlayer } from '/@/renderer/features/player/context/player-context';
@@ -267,7 +268,9 @@ const AlbumArtistMetadataBiography = ({
                     })}
                 </TextTitle>
                 <Spoiler>
-                    <Text dangerouslySetInnerHTML={{ __html: sanitizedBiography }} />
+                    <Text>
+                        <SafeHtml html={sanitizedBiography} />
+                    </Text>
                 </Spoiler>
             </section>
         </Grid.Col>

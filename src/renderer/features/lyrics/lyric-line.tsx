@@ -3,6 +3,7 @@ import { ComponentPropsWithoutRef, memo, useMemo } from 'react';
 
 import styles from './lyric-line.module.css';
 
+import { SafeHtml } from '/@/renderer/components/safe-html/safe-html';
 import { sanitize } from '/@/renderer/utils/sanitize';
 import { Box } from '/@/shared/components/box/box';
 import { Stack } from '/@/shared/components/stack/stack';
@@ -39,16 +40,19 @@ export const LyricLine = memo(
             <Box className={clsx(styles.lyricLine, className)} style={style} {...props}>
                 <Stack gap={0}>
                     {lines.map((line, index) => (
-                        <span dangerouslySetInnerHTML={{ __html: sanitize(line) }} key={index} />
+                        <span key={index}>
+                            <SafeHtml html={sanitize(line)} />
+                        </span>
                     ))}
                     {romajiText && (
-                        <span
-                            className={styles.romajiLine}
-                            dangerouslySetInnerHTML={{ __html: sanitize(romajiText) }}
-                        />
+                        <span className={styles.romajiLine}>
+                            <SafeHtml html={sanitize(romajiText)} />
+                        </span>
                     )}
                     {translatedText && translatedText !== text && (
-                        <span dangerouslySetInnerHTML={{ __html: sanitize(translatedText) }} />
+                        <span>
+                            <SafeHtml html={sanitize(translatedText)} />
+                        </span>
                     )}
                 </Stack>
             </Box>

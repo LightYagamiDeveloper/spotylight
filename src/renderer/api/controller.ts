@@ -133,7 +133,12 @@ const apiController = <K extends keyof ControllerEndpoint>(
         throw new Error(`No server selected`);
     }
 
-    const controllerFn = endpoints?.[serverType]?.[endpoint];
+    const serverEndpoints = endpoints?.[serverType as keyof typeof endpoints] as
+        Record<string, unknown> | undefined;
+    const controllerFn =
+        serverEndpoints && Object.prototype.hasOwnProperty.call(serverEndpoints, endpoint)
+            ? (serverEndpoints[endpoint] as NonNullable<InternalControllerEndpoint[K]>)
+            : undefined;
 
     if (typeof controllerFn !== 'function') {
         logger.error(`Endpoint ${endpoint} is not implemented for ${serverType}`, {

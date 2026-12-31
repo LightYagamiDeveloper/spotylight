@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import packageJson from '../../package.json';
 
+import { SafeHtml } from '/@/renderer/components/safe-html/safe-html';
 import {
     GITHUB_RELEASES_URL,
     type GitHubRelease,
@@ -345,12 +346,9 @@ const ReleaseNotesContent = ({ onDismiss, version }: ReleaseNotesContentProps) =
                     height: '400px',
                 }}
             >
-                <Text
-                    dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-                    fw={400}
-                    lh="1.5"
-                    size="md"
-                />
+                <Text fw={400} lh="1.5" size="md">
+                    <SafeHtml html={sanitizedHtml} />
+                </Text>
             </ScrollArea>
             <Group justify="flex-end">
                 <Button

@@ -620,7 +620,9 @@ export const Visualizer = () => {
             presetList.length > 1
                 ? presetList.filter((name) => name !== currentPresetName)
                 : presetList;
-        const randomIndex = Math.floor(Math.random() * availablePresets.length);
+        const randomBuffer = new Uint32Array(1);
+        crypto.getRandomValues(randomBuffer);
+        const randomIndex = randomBuffer[0] % availablePresets.length;
         return availablePresets[randomIndex];
     };
 

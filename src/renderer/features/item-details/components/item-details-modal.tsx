@@ -3,6 +3,7 @@ import { ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath, Link } from 'react-router';
 
+import { SafeHtml } from '/@/renderer/components/safe-html/safe-html';
 import { SongPath } from '/@/renderer/features/item-details/components/song-path';
 import { AppRoute } from '/@/renderer/router/routes';
 import { formatDurationString, formatSizeString } from '/@/renderer/utils';
@@ -241,7 +242,9 @@ const AlbumArtistPropertyMapping: ItemDetailRow<AlbumArtist>[] = [
         render: (artist) =>
             artist.biography ? (
                 <Spoiler>
-                    <Text dangerouslySetInnerHTML={{ __html: sanitize(artist.biography) }} />
+                    <Text>
+                        <SafeHtml html={sanitize(artist.biography)} />
+                    </Text>
                 </Spoiler>
             ) : null,
     },

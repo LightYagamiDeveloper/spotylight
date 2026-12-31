@@ -3,6 +3,7 @@ import { ComponentPropsWithoutRef, memo, useMemo } from 'react';
 
 import styles from './karaoke-lyric-line.module.css';
 
+import { SafeHtml } from '/@/renderer/components/safe-html/safe-html';
 import { testRtl } from '/@/renderer/features/lyrics/api/lyrics-rtl';
 import { splitWordCues } from '/@/renderer/features/lyrics/api/split-word-cue';
 import { sanitize } from '/@/renderer/utils/sanitize';
@@ -93,9 +94,10 @@ const renderWordSpans = (
                     isRtl: false,
                     isZeroDuration: false,
                 })}
-                dangerouslySetInnerHTML={{ __html: sanitize(cueLine.value) }}
                 data-lyric-time={cueLine.startMs}
-            />
+            >
+                <SafeHtml html={sanitize(cueLine.value)} />
+            </span>
         );
     }
 
@@ -139,15 +141,12 @@ const renderWordSpans = (
 
         return (
             <span key={wordKey} {...wordProps}>
-                <span
-                    className="karaoke-word-text"
-                    dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-                />
-                <span
-                    aria-hidden
-                    className="karaoke-word-highlight"
-                    dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-                />
+                <span className="karaoke-word-text">
+                    <SafeHtml html={sanitizedHtml} />
+                </span>
+                <span aria-hidden className="karaoke-word-highlight">
+                    <SafeHtml html={sanitizedHtml} />
+                </span>
             </span>
         );
     });
@@ -271,18 +270,14 @@ export const KaraokeLyricLine = memo(
                         );
                     })}
                     {pronunciationFallbackText && (
-                        <span
-                            className={styles.overlayLine}
-                            dangerouslySetInnerHTML={{
-                                __html: sanitize(pronunciationFallbackText),
-                            }}
-                        />
+                        <span className={styles.overlayLine}>
+                            <SafeHtml html={sanitize(pronunciationFallbackText)} />
+                        </span>
                     )}
                     {!hasSyncedTranslation && translatedText && translatedText !== text && (
-                        <span
-                            className={styles.translationLine}
-                            dangerouslySetInnerHTML={{ __html: sanitize(translatedText) }}
-                        />
+                        <span className={styles.translationLine}>
+                            <SafeHtml html={sanitize(translatedText)} />
+                        </span>
                     )}
                     {extraOverlays?.map((overlay, overlayIndex) => {
                         const hasSyncedExtra = hasSyncedOverlayCueLines(overlay.cueLines);
@@ -308,9 +303,10 @@ export const KaraokeLyricLine = memo(
                             return (
                                 <span
                                     className={styles.overlayLine}
-                                    dangerouslySetInnerHTML={{ __html: sanitize(overlay.text) }}
                                     key={`extra-overlay-${overlayIndex}`}
-                                />
+                                >
+                                    <SafeHtml html={sanitize(overlay.text)} />
+                                </span>
                             );
                         }
 
