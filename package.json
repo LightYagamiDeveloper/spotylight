@@ -77,13 +77,6 @@
         "*.{ts,tsx}": "eslint --max-warnings=0 --fix",
         "*.{css,scss}": "stylelint --max-warnings=0 --fix"
     },
-    "pnpm": {
-        "overrides": {
-            "xml2js": "0.5.0",
-            "domutils": "^4.0.3",
-            "css-select": "^7.0.0"
-        }
-    },
     "dependencies": {
         "@atlaskit/pragmatic-drag-and-drop": "4.0.2",
         "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "^3.2.3",
