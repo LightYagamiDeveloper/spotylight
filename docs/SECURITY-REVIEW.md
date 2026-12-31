@@ -52,7 +52,7 @@ server da parte dell'utente.
 
 ## Verifiche eseguite
 
-```
+```text
 pnpm run typecheck   -> OK
 pnpm run lint-code   -> OK (eslint --max-warnings=0)
 pnpm run build       -> OK

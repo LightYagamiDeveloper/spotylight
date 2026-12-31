@@ -6,7 +6,7 @@ Automatic Weblate translation commits (subject `Translated using Weblate`) are s
 
 ## Format
 
-```
+```text
 type(scope): subject
 
 [optional body]

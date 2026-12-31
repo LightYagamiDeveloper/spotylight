@@ -7,6 +7,8 @@ description: >
   /caveman-review. Auto-triggers when reviewing pull requests.
 ---
 
+# Caveman Review
+
 Write code review comments terse and actionable. One line per finding. Location, problem, fix. No throat-clearing.
 
 ## Rules
