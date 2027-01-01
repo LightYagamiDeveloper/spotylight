@@ -272,8 +272,9 @@ export const useAppStore = createWithEqualityFn<AppSlice>()(
             },
             name: 'store_app',
             partialize: (state) => {
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars -- ignore non-persisted state
-                const { globalExpanded: _, latestVersion: __, ...rest } = state;
+                const rest = { ...state };
+                delete (rest as Partial<AppSlice>).globalExpanded;
+                delete (rest as Partial<AppSlice>).latestVersion;
                 return rest;
             },
             version: 5,

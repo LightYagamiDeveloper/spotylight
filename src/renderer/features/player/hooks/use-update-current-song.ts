@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import isEqual from 'lodash/isEqual';
+import omit from 'lodash/omit';
 import { useCallback } from 'react';
 
 import { api } from '/@/renderer/api';
@@ -37,8 +38,7 @@ export const useUpdateCurrentSong = () => {
                 });
 
                 if (updatedSong) {
-                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                    const { _uniqueId, ...currentSongData } = currentSong;
+                    const currentSongData = omit(currentSong, '_uniqueId');
 
                     if (!isEqual(currentSongData, updatedSong)) {
                         updateQueueSong(currentSong.id, updatedSong);

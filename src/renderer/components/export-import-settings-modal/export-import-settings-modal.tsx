@@ -1,4 +1,5 @@
 import { t } from 'i18next';
+import omit from 'lodash/omit';
 import { useCallback, useState } from 'react';
 import { ZodError } from 'zod';
 
@@ -23,8 +24,7 @@ enum SCREENS {
 }
 
 export const ExportImportSettingsModal = () => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Version needs to be omitted from the settings object
-    const { version, ...settings } = useSettingsForExport();
+    const settings = omit(useSettingsForExport(), 'version');
     const { setSettings } = useSettingsStoreActions();
 
     const [currentScreen, setCurrentScreen] = useState<SCREENS>(SCREENS.FILE_PICKER);
@@ -32,9 +32,7 @@ export const ExportImportSettingsModal = () => {
 
     const onItemSelected = useCallback((itemContents: string) => {
         const settingsFile = JSON.parse(itemContents) as VersionedSettings;
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Version needs to be omitted from the settings object
-        const { version, ...settings } = settingsFile;
-        const parsedResult = settings as SettingsState;
+        const parsedResult = omit(settingsFile, 'version') as SettingsState;
         setSettingsFile(parsedResult);
         setCurrentScreen(SCREENS.DIFF_VISUALS);
     }, []);
@@ -43,8 +41,7 @@ export const ExportImportSettingsModal = () => {
         (itemContents: string): { error?: string; isValid: boolean } => {
             try {
                 JSON.parse(itemContents);
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars -- "err" is not useful and the catch cannot be empty
-            } catch (err) {
+            } catch {
                 return {
                     error: t('setting.exportImportSettings_notValidJSON'),
                     isValid: false,

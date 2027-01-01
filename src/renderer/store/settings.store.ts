@@ -53,8 +53,8 @@ const deepMergeIntoState = <T extends Record<string, any>>(
     updates: DeepPartial<T>,
 ): void => {
     // Skip 'actions' property
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { actions, ...updatesWithoutActions } = updates as any;
+    const updatesWithoutActions = { ...(updates as Record<string, unknown>) };
+    delete updatesWithoutActions.actions;
 
     // Use mergeWith to replace arrays instead of merging them by index
     mergeWith(state, updatesWithoutActions, (_objValue, srcValue) => {
