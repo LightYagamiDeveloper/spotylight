@@ -374,7 +374,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
                 });
 
                 clearTimeout(timeoutIds.current[fetchId] as ReturnType<typeof setTimeout>);
-                delete timeoutIds.current[fetchId];
+                Reflect.deleteProperty(timeoutIds.current, fetchId);
                 if (toastId) {
                     toast.hide(toastId);
                 }
@@ -435,7 +435,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
                 }
 
                 clearTimeout(timeoutIds.current[fetchId] as ReturnType<typeof setTimeout>);
-                delete timeoutIds.current[fetchId];
+                Reflect.deleteProperty(timeoutIds.current, fetchId);
                 if (toastId) {
                     toast.hide(toastId);
                 }
@@ -584,7 +584,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
 
                 if (fetchId && timeoutIds.current) {
                     clearTimeout(timeoutIds.current[fetchId] as ReturnType<typeof setTimeout>);
-                    delete timeoutIds.current[fetchId];
+                    Reflect.deleteProperty(timeoutIds.current, fetchId);
                 }
 
                 if (toastId) {
@@ -609,7 +609,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
 
                 if (fetchId && timeoutIds.current) {
                     clearTimeout(timeoutIds.current[fetchId] as ReturnType<typeof setTimeout>);
-                    delete timeoutIds.current[fetchId];
+                    Reflect.deleteProperty(timeoutIds.current, fetchId);
                 }
                 if (toastId) {
                     toast.hide(toastId);

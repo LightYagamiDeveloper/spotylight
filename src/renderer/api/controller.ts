@@ -141,7 +141,7 @@ const apiController = <K extends keyof ControllerEndpoint>(
             : undefined;
 
     if (typeof controllerFn !== 'function') {
-        logger.error(`Endpoint ${endpoint} is not implemented for ${serverType}`, {
+        logger.error(`Endpoint ${String(endpoint)} is not implemented for ${serverType}`, {
             endpoint,
             serverType,
         });

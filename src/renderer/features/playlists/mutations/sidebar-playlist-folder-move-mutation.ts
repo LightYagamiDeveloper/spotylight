@@ -20,7 +20,7 @@ export type SidebarPlaylistFolderMoveUpdate = {
 export const useSidebarPlaylistFolderMove = () => {
     const queryClient = useQueryClient();
 
-    return useMutation<void, AxiosError, SidebarPlaylistFolderMoveArgs>({
+    return useMutation<undefined, AxiosError, SidebarPlaylistFolderMoveArgs>({
         mutationFn: async ({ serverId, updates }) => {
             for (const { newName, playlist } of updates) {
                 if (newName === playlist.name) continue;

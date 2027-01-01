@@ -111,7 +111,9 @@ const DragDropZoneText = ({ icon, onItemSelected, validateItem }: DragDropZoneTe
                     return;
                 }
 
-                processItem(contents.toString());
+                const text =
+                    typeof contents === 'string' ? contents : new TextDecoder().decode(contents);
+                processItem(text);
             });
 
             reader.readAsText(files[0]);

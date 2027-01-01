@@ -57,70 +57,6 @@ const ALPHA_UPDATER_CONFIG = {
 
 type UpdaterInstance = AppImageUpdater | MacUpdater | NsisUpdater | typeof autoUpdater;
 
-class AppUpdater {
-    constructor() {
-        const effectiveChannel = store.get('release_channel') as string;
-        log.info('Effective update channel:', effectiveChannel);
-        if (effectiveChannel === 'alpha') {
-            checkAllChannelsAndGetBest().then(({ result, updater: updaterInstance }) => {
-                attachUpdaterMilestoneLogs(updaterInstance);
-
-                if (!result?.isUpdateAvailable) {
-                    log.info('Updater check complete', { available: false });
-                    return;
-                }
-
-                log.info('Updater check complete', {
-                    available: true,
-                    version: result.updateInfo.version,
-                });
-
-                updaterInstance.autoInstallOnAppQuit = true;
-                updaterInstance.autoRunAppAfterInstall = true;
-                if (isMacOS()) {
-                    getMainWindow()?.webContents.send(
-                        'update-available',
-                        result.updateInfo.version,
-                    );
-                } else {
-                    log.info('Updater download starting', { version: result.updateInfo.version });
-                    updaterInstance.autoDownload = true;
-                    updaterInstance.checkForUpdatesAndNotify();
-                }
-            });
-            return;
-        }
-
-        const updater = configureAndGetUpdater();
-        attachUpdaterMilestoneLogs(updater);
-
-        if (isMacOS()) {
-            autoUpdater.autoDownload = false;
-            autoUpdater
-                .checkForUpdates()
-                .then((result) => {
-                    if (result?.isUpdateAvailable) {
-                        log.info('Updater check complete', {
-                            available: true,
-                            version: result.updateInfo.version,
-                        });
-                        getMainWindow()?.webContents.send(
-                            'update-available',
-                            result.updateInfo.version,
-                        );
-                    } else {
-                        log.info('Updater check complete', { available: false });
-                    }
-                })
-                .catch((err) => {
-                    log.error('Check for updates failed', err);
-                });
-        } else {
-            autoUpdater.checkForUpdatesAndNotify();
-        }
-    }
-}
-
 function attachUpdaterMilestoneLogs(updater: UpdaterInstance): void {
     let downloadStarted = false;
 
@@ -335,12 +271,72 @@ function createGithubUpdaterInstance(
     return updater;
 }
 
+function initAppUpdater(): void {
+    const effectiveChannel = store.get('release_channel') as string;
+    log.info('Effective update channel:', effectiveChannel);
+    if (effectiveChannel === 'alpha') {
+        checkAllChannelsAndGetBest().then(({ result, updater: updaterInstance }) => {
+            attachUpdaterMilestoneLogs(updaterInstance);
+
+            if (!result?.isUpdateAvailable) {
+                log.info('Updater check complete', { available: false });
+                return;
+            }
+
+            log.info('Updater check complete', {
+                available: true,
+                version: result.updateInfo.version,
+            });
+
+            updaterInstance.autoInstallOnAppQuit = true;
+            updaterInstance.autoRunAppAfterInstall = true;
+            if (isMacOS()) {
+                getMainWindow()?.webContents.send('update-available', result.updateInfo.version);
+            } else {
+                log.info('Updater download starting', { version: result.updateInfo.version });
+                updaterInstance.autoDownload = true;
+                updaterInstance.checkForUpdatesAndNotify();
+            }
+        });
+        return;
+    }
+
+    const updater = configureAndGetUpdater();
+    attachUpdaterMilestoneLogs(updater);
+
+    if (isMacOS()) {
+        autoUpdater.autoDownload = false;
+        autoUpdater
+            .checkForUpdates()
+            .then((result) => {
+                if (result?.isUpdateAvailable) {
+                    log.info('Updater check complete', {
+                        available: true,
+                        version: result.updateInfo.version,
+                    });
+                    getMainWindow()?.webContents.send(
+                        'update-available',
+                        result.updateInfo.version,
+                    );
+                } else {
+                    log.info('Updater check complete', { available: false });
+                }
+            })
+            .catch((err) => {
+                log.error('Check for updates failed', err);
+            });
+    } else {
+        autoUpdater.checkForUpdatesAndNotify();
+    }
+}
+
 protocol.registerSchemesAsPrivileged([
     { privileges: { bypassCSP: true, corsEnabled: true }, scheme: 'spotylight' },
 ]);
 
-process.on('uncaughtException', (error: any) => {
+process.on('uncaughtException', (error: unknown) => {
     log.error('Error in main process', error);
+    process.exit(1);
 });
 
 if (store.get('ignore_ssl')) {
@@ -884,7 +880,7 @@ async function createWindow(first = true): Promise<void> {
     });
 
     if (!disableAutoUpdates() && store.get('disable_auto_updates') !== true) {
-        new AppUpdater();
+        initAppUpdater();
     }
 
     const theme = store.get('theme') as TitleTheme | undefined;

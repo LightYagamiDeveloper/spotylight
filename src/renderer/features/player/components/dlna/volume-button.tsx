@@ -212,7 +212,7 @@ export const DlnaVolumeButton = () => {
     }, []);
 
     const handleMemberVolume = useCallback((deviceId: string, nextVolume: number) => {
-        void dlnaPlayer?.setGroupMemberVolume(deviceId, nextVolume);
+        dlnaPlayer?.setGroupMemberVolume(deviceId, nextVolume);
         setGroupMembers((current) => {
             const next = current.map((member) =>
                 member.device.id === deviceId ? { ...member, volume: nextVolume } : member,

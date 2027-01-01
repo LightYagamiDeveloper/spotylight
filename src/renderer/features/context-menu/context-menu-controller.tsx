@@ -30,7 +30,7 @@ interface ContextMenuControllerProps {
     event: React.MouseEvent<unknown>;
 }
 
-export const ContextMenuController = createCallable<ContextMenuControllerProps, void>(
+export const ContextMenuController = createCallable<ContextMenuControllerProps, undefined>(
     ({ call, cmd, event }) => {
         const { libraryId } = useParams() as { libraryId: string };
         const queryClient = useQueryClient();

@@ -517,7 +517,8 @@ const enableServer = (config: RemoteConfig): Promise<void> => {
 
                 ws.on('message', (data) => {
                     try {
-                        const json = JSON.parse(data.toString()) as ClientEvent;
+                        const raw = Buffer.isBuffer(data) ? data.toString('utf-8') : String(data);
+                        const json = JSON.parse(raw) as ClientEvent;
                         const event = json.event;
 
                         if (!ws.auth) {
@@ -817,7 +818,7 @@ const enableServer = (config: RemoteConfig): Promise<void> => {
                 });
             }, UP_TIMEOUT_MS);
         } catch (error) {
-            reject(error);
+            reject(error instanceof Error ? error : new Error(String(error)));
             shutdownServer();
         }
     });

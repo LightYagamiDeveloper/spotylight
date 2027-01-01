@@ -455,8 +455,7 @@ export type Song = {
     year: null | number;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-type ApiContext = {};
+type ApiContext = Record<string, never>;
 
 type BaseEndpointArgs = {
     apiClientProps: {
@@ -730,7 +729,7 @@ export const songListSortMap: SongListSortMap = {
         year: undefined,
     },
     navidrome: {
-        album: NDSongListSort.ALBUM_SONGS,
+        album: NDSongListSort.ALBUM,
         albumArtist: NDSongListSort.ALBUM_ARTIST,
         artist: NDSongListSort.ARTIST,
         bpm: NDSongListSort.BPM,

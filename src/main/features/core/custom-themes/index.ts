@@ -50,7 +50,9 @@ const sanitizeColors = (
             sanitized[key] = value;
         } else {
             invalidKeys.push(key);
-            log.warn(`Custom theme "${themeId}" has an invalid color for "${key}": ${value}`);
+            log.warn(
+                `Custom theme "${themeId}" has an invalid color for "${key}": ${String(value)}`,
+            );
         }
     }
 

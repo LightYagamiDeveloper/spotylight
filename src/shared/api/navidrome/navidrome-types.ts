@@ -44,7 +44,6 @@ export enum NDPlaylistListSort {
 export enum NDSongListSort {
     ALBUM = 'album',
     ALBUM_ARTIST = 'order_album_artist_name',
-    ALBUM_SONGS = 'album',
     ARTIST = 'artist',
     BPM = 'bpm',
     CHANNELS = 'channels',

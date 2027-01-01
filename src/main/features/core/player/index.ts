@@ -873,6 +873,7 @@ process.on('uncaughtException', async (error) => {
     await cleanupMpv(true).catch(() => {
         // Ignore cleanup errors during crash
     });
+    process.exit(1);
 });
 
 // Handle unhandled rejections - cleanup mpv

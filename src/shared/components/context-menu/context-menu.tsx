@@ -41,7 +41,7 @@ interface ContextMenuProps {
     children: ReactNode;
 }
 
-interface DividerProps {}
+type DividerProps = Record<string, never>;
 
 interface ItemProps {
     children: ReactNode;
