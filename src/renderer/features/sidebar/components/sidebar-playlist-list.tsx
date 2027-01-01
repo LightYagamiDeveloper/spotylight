@@ -141,7 +141,7 @@ export const PlaylistRowButton = memo(
         const { isDraggedOver, isDragging, ref } = useDragDrop<HTMLAnchorElement>({
             drag: {
                 getId: () => {
-                    return item && item.id ? [item.id] : [];
+                    return item?.id ? [item.id] : [];
                 },
                 getItem: () => {
                     return item ? [item] : [];
@@ -506,7 +506,7 @@ const useSidebarPlaylistItems = (scope: 'owned' | 'shared') => {
             const isOwned = !playlist.owner || playlist.owner === server.username;
             if (isOwned === (scope === 'owned')) {
                 // Filter out playlists that match the regex
-                if (regex && regex.test(playlist.name)) {
+                if (regex?.test(playlist.name)) {
                     continue;
                 }
                 scopedPlaylistItems.push(playlist);

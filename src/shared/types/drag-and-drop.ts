@@ -3,17 +3,17 @@ import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
 import { LibraryItem } from '/@/shared/types/domain-types';
 
 export enum DragTarget {
-    ALBUM = LibraryItem.ALBUM,
-    ALBUM_ARTIST = LibraryItem.ALBUM_ARTIST,
-    ARTIST = LibraryItem.ARTIST,
-    FOLDER = LibraryItem.FOLDER,
+    ALBUM = 'album',
+    ALBUM_ARTIST = 'albumArtist',
+    ARTIST = 'artist',
+    FOLDER = 'folder',
     GENERIC = 'generic',
-    GENRE = LibraryItem.GENRE,
+    GENRE = 'genre',
     GRID_ROW = 'gridRow',
-    PLAYLIST = LibraryItem.PLAYLIST,
-    QUEUE_SONG = LibraryItem.QUEUE_SONG,
+    PLAYLIST = 'playlist',
+    QUEUE_SONG = 'queueSong',
     SIDEBAR_PLAYLIST_FOLDER = 'sidebarPlaylistFolder',
-    SONG = LibraryItem.SONG,
+    SONG = 'song',
     TABLE_COLUMN = 'tableColumn',
 }
 

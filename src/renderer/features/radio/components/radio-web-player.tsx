@@ -115,7 +115,7 @@ export function RadioWebPlayer() {
             } catch {
                 processedMediaElementRef.current = internal;
 
-                if (webAudio && webAudio.gains[0]) {
+                if (webAudio?.gains[0]) {
                     const linearVolume = volume / 100;
                     const gainValue = isMuted ? 0 : linearVolume;
                     webAudio.gains[0].gain.setValueAtTime(gainValue, 0);

@@ -721,7 +721,7 @@ ipcMain.handle(
             let tempInstance: MpvAPI | null = null;
             let mpvToUse: MpvAPI | null = null;
 
-            if (instance && instance.isRunning()) {
+            if (instance?.isRunning()) {
                 mpvToUse = instance;
             } else {
                 try {

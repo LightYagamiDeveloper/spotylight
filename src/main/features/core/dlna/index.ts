@@ -438,8 +438,7 @@ async function ensureEventServer(): Promise<void> {
                 if (
                     !filePath ||
                     safeName !== path.basename(filePath) ||
-                    !resolvedPath ||
-                    !resolvedPath.startsWith(tmpRoot + path.sep) ||
+                    !resolvedPath?.startsWith(tmpRoot + path.sep) ||
                     !servedTempFiles.has(resolvedPath)
                 ) {
                     res.writeHead(403);
@@ -795,7 +794,7 @@ function handleTopologyNotify(xml: string): void {
                         fetchXml(location)
                             .then((descXml) => {
                                 const modelMatch = descXml.match(/<modelName>(.*?)<\/modelName>/);
-                                if (modelMatch && modelMatch[1]) {
+                                if (modelMatch?.[1]) {
                                     const formattedName = `${zoneName} (${modelMatch[1]})`;
                                     const idx = groupMembers.findIndex(
                                         (m) => m.id === `uuid:${uuid}`,

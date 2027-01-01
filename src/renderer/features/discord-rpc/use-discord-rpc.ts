@@ -197,15 +197,13 @@ export const useDiscordRpc = () => {
             };
 
             const activity: SetActivity = {
-                details: truncate((song?.name && song.name.padEnd(2, ' ')) || 'Idle'),
+                details: truncate(song?.name?.padEnd(2, ' ') || 'Idle'),
                 instance: false,
                 largeImageKey: undefined,
-                largeImageText: truncate(
-                    (song?.album && song.album.padEnd(2, ' ')) || 'Unknown album',
-                ),
+                largeImageText: truncate(song?.album?.padEnd(2, ' ') || 'Unknown album'),
                 smallImageKey: undefined,
                 smallImageText: undefined,
-                state: truncate((artists && artists.padEnd(2, ' ')) || 'Unknown artist'),
+                state: truncate(artists?.padEnd(2, ' ') || 'Unknown artist'),
                 statusDisplayType: statusDisplayMap[discordSettings.displayType],
                 // I would love to use the actual type as opposed to hardcoding to 2,
                 // but manually installing the discord-types package appears to break things

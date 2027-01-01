@@ -6,7 +6,7 @@ import {
     UseSuspenseQueryOptions,
 } from '@tanstack/react-query';
 import throttle from 'lodash/throttle';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { use, useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { queryKeys } from '/@/renderer/api/query-keys';
 import { useListContext } from '/@/renderer/context/list-context';
@@ -263,7 +263,7 @@ export const useItemListInfiniteLoader = ({
 
     // Suspend if refetching
     if (isRefetchingRef.current && refetchPromiseRef.current) {
-        throw refetchPromiseRef.current;
+        use(refetchPromiseRef.current);
     }
 
     const onRangeChangedBase = useCallback(
