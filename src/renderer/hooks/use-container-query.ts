@@ -23,18 +23,18 @@ export const useContainerQuery = (props?: UseContainerQueryProps) => {
         sm,
         xl,
         xs,
-    } = props || {};
+    } = props ?? {};
     const { height, ref, width } = useElementSize();
 
-    const isXs = width >= (xs || 360);
-    const isSm = width >= (sm || 480);
-    const isMd = width >= (md || 600);
-    const isLg = width >= (lg || 768);
-    const isXl = width >= (xl || 960);
-    const is2xl = width >= (xxl || 1152);
-    const is3xl = width >= (xxxl || 1280);
-    const is4xl = width >= (xxxxl || 1440);
-    const is5xl = width >= (xxxxxl || 1600);
+    const isXs = width >= (xs ?? 360);
+    const isSm = width >= (sm ?? 480);
+    const isMd = width >= (md ?? 600);
+    const isLg = width >= (lg ?? 768);
+    const isXl = width >= (xl ?? 960);
+    const is2xl = width >= (xxl ?? 1152);
+    const is3xl = width >= (xxxl ?? 1280);
+    const is4xl = width >= (xxxxl ?? 1440);
+    const is5xl = width >= (xxxxxl ?? 1600);
 
     const isCalculated = width !== 0;
 

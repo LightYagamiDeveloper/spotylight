@@ -357,7 +357,7 @@ const getListenBrainzUrl = (
         return `https://listenbrainz.org/album/${mbzReleaseGroupId}`;
     }
 
-    if (albumArtist || albumName) {
+    if ((albumArtist ?? '') !== '' || (albumName ?? '') !== '') {
         return `https://listenbrainz.org/search/?search_term=${encodeURIComponent([albumArtist, albumName].filter(Boolean).join(' ').trim())}`;
     }
 
@@ -387,7 +387,7 @@ const AlbumMetadataExternalLinks = ({
 }: AlbumMetadataExternalLinksProps) => {
     const { t } = useTranslation();
 
-    const listenBrainzUrl = getListenBrainzUrl(mbzReleaseGroupId || null, albumArtist, albumName);
+    const listenBrainzUrl = getListenBrainzUrl(mbzReleaseGroupId ?? null, albumArtist, albumName);
     const qobuzUrl = getQobuzUrl(albumArtist, albumName);
 
     if (!externalLinks || (!lastFM && !listenBrainz && !musicBrainz && !qobuz && !spotify)) {
@@ -404,8 +404,8 @@ const AlbumMetadataExternalLinks = ({
                     <ActionIcon
                         component="a"
                         href={`https://www.last.fm/music/${encodeURIComponent(
-                            albumArtist || '',
-                        )}/${encodeURIComponent(albumName || '')}`}
+                            albumArtist ?? '',
+                        )}/${encodeURIComponent(albumName ?? '')}`}
                         icon="brandLastfm"
                         iconProps={{
                             size: '2xl',
@@ -475,8 +475,8 @@ const AlbumMetadataExternalLinks = ({
                         component="a"
                         href={
                             nativeSpotify
-                                ? `spotify:search:${encodeURIComponent(albumArtist || '').replaceAll('%20', '+')}+${encodeURIComponent(albumName || '').replaceAll('%20', '+')}`
-                                : `https://open.spotify.com/search/${encodeURIComponent(albumArtist || '')}%20${encodeURIComponent(albumName || '')}`
+                                ? `spotify:search:${encodeURIComponent(albumArtist ?? '').replaceAll('%20', '+')}+${encodeURIComponent(albumName ?? '').replaceAll('%20', '+')}`
+                                : `https://open.spotify.com/search/${encodeURIComponent(albumArtist ?? '')}%20${encodeURIComponent(albumName ?? '')}`
                         }
                         icon="brandSpotify"
                         iconProps={{

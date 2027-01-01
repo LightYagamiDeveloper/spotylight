@@ -1067,7 +1067,7 @@ const AlbumArtistMetadataExternalLinks = ({
     spotify,
 }: AlbumArtistMetadataExternalLinksProps) => {
     const { t } = useTranslation();
-    const listenBrainzUrl = getListenBrainzUrl(mbzId || null, artistName);
+    const listenBrainzUrl = getListenBrainzUrl(mbzId ?? null, artistName);
     const qobuzUrl = getQobuzUrl(artistName);
 
     if (!externalLinks || (!lastFM && !listenBrainz && !musicBrainz && !qobuz && !spotify)) {
@@ -1084,7 +1084,7 @@ const AlbumArtistMetadataExternalLinks = ({
                     {lastFM && (
                         <ActionIcon
                             component="a"
-                            href={`https://www.last.fm/music/${encodeURIComponent(artistName || '')}`}
+                            href={`https://www.last.fm/music/${encodeURIComponent(artistName ?? '')}`}
                             icon="brandLastfm"
                             iconProps={{
                                 size: '2xl',
@@ -1150,8 +1150,8 @@ const AlbumArtistMetadataExternalLinks = ({
                             component="a"
                             href={
                                 nativeSpotify
-                                    ? `spotify:search:${encodeURIComponent(artistName || '').replaceAll('%20', '+')}`
-                                    : `https://open.spotify.com/search/${encodeURIComponent(artistName || '')}`
+                                    ? `spotify:search:${encodeURIComponent(artistName ?? '').replaceAll('%20', '+')}`
+                                    : `https://open.spotify.com/search/${encodeURIComponent(artistName ?? '')}`
                             }
                             icon="brandSpotify"
                             iconProps={{
@@ -1275,7 +1275,7 @@ export const AlbumArtistDetailContent = ({
         albumArtistId?: string;
         artistId?: string;
     };
-    const routeId = (artistId || albumArtistId) as string;
+    const routeId = (artistId ?? albumArtistId) as string;
     const server = useCurrentServer();
     const { addToQueueByData } = usePlayer();
     const queryClient = useQueryClient();
@@ -1602,7 +1602,7 @@ const ArtistAlbums = ({ albumsQuery, order }: ArtistAlbumsProps) => {
         albumArtistId?: string;
         artistId?: string;
     };
-    const routeId = (artistId || albumArtistId) as string;
+    const routeId = (artistId ?? albumArtistId) as string;
 
     const rows = useGridRows(LibraryItem.ALBUM, ItemListKey.ALBUM);
 

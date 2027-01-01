@@ -60,7 +60,7 @@ const hasTypingSensitiveAccelerator = (accelerator?: string): boolean => {
     if (!accelerator) return false;
 
     const parts = accelerator.toLowerCase().split('+');
-    const key = parts.at(-1) || '';
+    const key = parts.at(-1) ?? '';
 
     if (/^f(?:[1-9]|1\d|2[0-4])$/.test(key) || /^(?:media|volume)/.test(key)) {
         return false;
@@ -188,26 +188,26 @@ export default class MenuBuilder {
             label: 'Playback',
             submenu: [
                 {
-                    accelerator: accelerators?.play || accelerators?.playPause,
+                    accelerator: accelerators?.play ?? accelerators?.playPause,
                     click: () => {
                         this.mainWindow.webContents.send('renderer-player-play');
                     },
                     enabled: isPlaybackItemEnabled(
                         inputFocused,
-                        accelerators?.play || accelerators?.playPause,
+                        accelerators?.play ?? accelerators?.playPause,
                     ),
                     id: MENU_ITEM_IDS.play,
                     label: 'Play',
                     visible: !isPlaying,
                 },
                 {
-                    accelerator: accelerators?.pause || accelerators?.playPause,
+                    accelerator: accelerators?.pause ?? accelerators?.playPause,
                     click: () => {
                         this.mainWindow.webContents.send('renderer-player-pause');
                     },
                     enabled: isPlaybackItemEnabled(
                         inputFocused,
-                        accelerators?.pause || accelerators?.playPause,
+                        accelerators?.pause ?? accelerators?.playPause,
                     ),
                     id: MENU_ITEM_IDS.pause,
                     label: 'Pause',
@@ -530,8 +530,8 @@ export default class MenuBuilder {
         if (shuffleItem) shuffleItem.checked = shuffleEnabled;
 
         const playbackAccelerators = [
-            [MENU_ITEM_IDS.play, accelerators?.play || accelerators?.playPause],
-            [MENU_ITEM_IDS.pause, accelerators?.pause || accelerators?.playPause],
+            [MENU_ITEM_IDS.play, accelerators?.play ?? accelerators?.playPause],
+            [MENU_ITEM_IDS.pause, accelerators?.pause ?? accelerators?.playPause],
             [MENU_ITEM_IDS.next, accelerators?.next],
             [MENU_ITEM_IDS.previous, accelerators?.previous],
             [MENU_ITEM_IDS.seekForward, accelerators?.seekForward],
