@@ -448,13 +448,10 @@ const TableColumnConfig = ({
     });
 
     const labelMap = useMemo(() => {
-        return data.reduce(
-            (acc, item) => {
-                acc[item.value] = item.label;
-                return acc;
-            },
-            {} as Record<string, string>,
-        );
+        return data.reduce<Record<string, string>>((acc, item) => {
+            acc[item.value] = item.label;
+            return acc;
+        }, {});
     }, [data]);
 
     const handleChangeEnabled = useCallback((item: ItemTableListColumnConfig, checked: boolean) => {

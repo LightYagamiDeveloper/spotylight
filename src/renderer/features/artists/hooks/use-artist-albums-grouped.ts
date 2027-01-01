@@ -31,66 +31,7 @@ export const groupAlbumsByReleaseType = (
 ): Record<string, Album[]> => {
     if (groupingType === 'all') {
         // Group by all individual release types
-        const grouped = albums.reduce(
-            (acc, album) => {
-                // Priority 1: Appears on - artist is not an album artist
-                const isAlbumArtist = album.albumArtists?.some((artist) => artist.id === routeId);
-                if (!isAlbumArtist) {
-                    const appearsOnKey = 'appears-on';
-                    if (!acc[appearsOnKey]) {
-                        acc[appearsOnKey] = [];
-                    }
-                    acc[appearsOnKey].push(album);
-                    return acc;
-                }
-
-                // Priority 2: Compilations
-                if (album.isCompilation) {
-                    const compilationKey = 'compilation';
-                    if (!acc[compilationKey]) {
-                        acc[compilationKey] = [];
-                    }
-                    acc[compilationKey].push(album);
-                    return acc;
-                }
-
-                // Group by all release types
-                const normalizedTypes = getNormalizedReleaseTypes(album);
-                if (normalizedTypes.length > 0) {
-                    // Sort release types: primaries first (alphabetically), then secondaries (alphabetically)
-                    const primaryTypes = normalizedTypes
-                        .filter((type) => PRIMARY_RELEASE_TYPES.includes(type))
-                        .sort();
-                    const secondaryTypes = normalizedTypes
-                        .filter((type) => !PRIMARY_RELEASE_TYPES.includes(type))
-                        .sort();
-                    const sortedTypes = [...primaryTypes, ...secondaryTypes];
-
-                    const combinedKey = sortedTypes.join('/');
-                    if (!acc[combinedKey]) {
-                        acc[combinedKey] = [];
-                    }
-                    acc[combinedKey].push(album);
-                } else {
-                    // If no release types, use "album" as fallback
-                    const albumKey = 'album';
-                    if (!acc[albumKey]) {
-                        acc[albumKey] = [];
-                    }
-                    acc[albumKey].push(album);
-                }
-
-                return acc;
-            },
-            {} as Record<string, Album[]>,
-        );
-
-        return grouped;
-    }
-
-    // Group by primary release types
-    const grouped = albums.reduce(
-        (acc, album) => {
+        const grouped = albums.reduce<Record<string, Album[]>>((acc, album) => {
             // Priority 1: Appears on - artist is not an album artist
             const isAlbumArtist = album.albumArtists?.some((artist) => artist.id === routeId);
             if (!isAlbumArtist) {
@@ -102,35 +43,88 @@ export const groupAlbumsByReleaseType = (
                 return acc;
             }
 
+            // Priority 2: Compilations
+            if (album.isCompilation) {
+                const compilationKey = 'compilation';
+                if (!acc[compilationKey]) {
+                    acc[compilationKey] = [];
+                }
+                acc[compilationKey].push(album);
+                return acc;
+            }
+
+            // Group by all release types
             const normalizedTypes = getNormalizedReleaseTypes(album);
+            if (normalizedTypes.length > 0) {
+                // Sort release types: primaries first (alphabetically), then secondaries (alphabetically)
+                const primaryTypes = normalizedTypes
+                    .filter((type) => PRIMARY_RELEASE_TYPES.includes(type))
+                    .sort();
+                const secondaryTypes = normalizedTypes
+                    .filter((type) => !PRIMARY_RELEASE_TYPES.includes(type))
+                    .sort();
+                const sortedTypes = [...primaryTypes, ...secondaryTypes];
 
-            let matchedType: null | string;
-
-            if (normalizedTypes.includes('album')) {
-                matchedType = 'album';
-            } else if (normalizedTypes.includes('single')) {
-                matchedType = 'single';
-            } else if (normalizedTypes.includes('ep')) {
-                matchedType = 'ep';
-            } else if (normalizedTypes.includes('broadcast')) {
-                matchedType = 'broadcast';
-            } else if (normalizedTypes.includes('other')) {
-                matchedType = 'other';
-            } else if (normalizedTypes.length > 0) {
-                matchedType = normalizedTypes[0];
+                const combinedKey = sortedTypes.join('/');
+                if (!acc[combinedKey]) {
+                    acc[combinedKey] = [];
+                }
+                acc[combinedKey].push(album);
             } else {
-                matchedType = 'album';
+                // If no release types, use "album" as fallback
+                const albumKey = 'album';
+                if (!acc[albumKey]) {
+                    acc[albumKey] = [];
+                }
+                acc[albumKey].push(album);
             }
 
-            const releaseTypeKey = matchedType;
-            if (!acc[releaseTypeKey]) {
-                acc[releaseTypeKey] = [];
-            }
-            acc[releaseTypeKey].push(album);
             return acc;
-        },
-        {} as Record<string, Album[]>,
-    );
+        }, {});
+
+        return grouped;
+    }
+
+    // Group by primary release types
+    const grouped = albums.reduce<Record<string, Album[]>>((acc, album) => {
+        // Priority 1: Appears on - artist is not an album artist
+        const isAlbumArtist = album.albumArtists?.some((artist) => artist.id === routeId);
+        if (!isAlbumArtist) {
+            const appearsOnKey = 'appears-on';
+            if (!acc[appearsOnKey]) {
+                acc[appearsOnKey] = [];
+            }
+            acc[appearsOnKey].push(album);
+            return acc;
+        }
+
+        const normalizedTypes = getNormalizedReleaseTypes(album);
+
+        let matchedType: null | string;
+
+        if (normalizedTypes.includes('album')) {
+            matchedType = 'album';
+        } else if (normalizedTypes.includes('single')) {
+            matchedType = 'single';
+        } else if (normalizedTypes.includes('ep')) {
+            matchedType = 'ep';
+        } else if (normalizedTypes.includes('broadcast')) {
+            matchedType = 'broadcast';
+        } else if (normalizedTypes.includes('other')) {
+            matchedType = 'other';
+        } else if (normalizedTypes.length > 0) {
+            matchedType = normalizedTypes[0];
+        } else {
+            matchedType = 'album';
+        }
+
+        const releaseTypeKey = matchedType;
+        if (!acc[releaseTypeKey]) {
+            acc[releaseTypeKey] = [];
+        }
+        acc[releaseTypeKey].push(album);
+        return acc;
+    }, {});
 
     return grouped;
 };

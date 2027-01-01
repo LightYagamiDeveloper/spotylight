@@ -204,13 +204,12 @@ export const NDSongQueryFields = [
     { label: 'Year', type: 'number', value: 'year' },
 ];
 
-export const NDSongQueryFieldsLabelMap: Record<string, string> = NDSongQueryFields.reduce(
-    (acc, field) => {
-        acc[field.value] = field.label;
-        return acc;
-    },
-    {} as Record<string, string>,
-);
+export const NDSongQueryFieldsLabelMap: Record<string, string> = NDSongQueryFields.reduce<
+    Record<string, string>
+>((acc, field) => {
+    acc[field.value] = field.label;
+    return acc;
+}, {});
 
 export const NDSongQueryPlaylistOperators = [
     {

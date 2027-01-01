@@ -193,7 +193,7 @@ export const HotkeyManagerSettings = memo(() => {
     );
 
     const duplicateHotkeyMap = useMemo(() => {
-        const countPerHotkey = Object.values(bindings).reduce(
+        const countPerHotkey = Object.values(bindings).reduce<Record<string, number>>(
             (acc, key) => {
                 const hotkey = key.hotkey;
                 if (!hotkey) return acc;
@@ -206,7 +206,7 @@ export const HotkeyManagerSettings = memo(() => {
 
                 return acc;
             },
-            {} as Record<string, number>,
+            {},
         );
 
         const duplicateKeys = Object.keys(countPerHotkey).filter((key) => countPerHotkey[key] > 1);
