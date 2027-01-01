@@ -34,9 +34,15 @@ const ALLOWED_ATTRS: Record<string, Set<string>> = {
     img: new Set(['alt', 'src', 'title']),
 };
 
-const SAFE_URL_RE = /^(?:https?:)?\/\/[^\s]+$/i;
-
-const isSafeUrl = (value: string): boolean => SAFE_URL_RE.test(value);
+const isSafeUrl = (value: string): boolean => {
+    const candidate = value.startsWith('//') ? `https:${value}` : value;
+    try {
+        const parsed = new URL(candidate);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+        return false;
+    }
+};
 
 const renderNode = (node: Node, key: string): ReactNode => {
     if (node.nodeType === Node.TEXT_NODE) {

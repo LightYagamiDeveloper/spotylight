@@ -40,17 +40,22 @@ export type LyricsQueryResult = {
 
 // Match LRC lyrics format by https://github.com/ustbhuangyi/lyric-parser
 // [mm:ss.SSS] text
-const timeExp = /\[(\d{2,6}):(\d{2})(?:\.(\d{1,3}))?\]([^\n]+)(?:\n|$)/g;
+const timeExp = /^\[(\d{2,6}):(\d{2})(?:\.(\d{1,3}))?\](.+)$/;
 
 // Match karaoke lyrics format returned by NetEase
 // [SSS,???] text
-const alternateTimeExp = /\[(\d*),(\d*)]([^\n]+)(\n|$)/g;
+const alternateTimeExp = /^\[(\d*),(\d*)\](.+)$/;
 
 const formatLyrics = (lyrics: string) => {
-    const synchronizedLines = lyrics.matchAll(timeExp);
+    const lines = lyrics.split(/\r?\n/);
     const formattedLyrics: SynchronizedLyrics = [];
 
-    for (const line of synchronizedLines) {
+    for (const rawLine of lines) {
+        const line = rawLine.match(timeExp);
+        if (!line) {
+            continue;
+        }
+
         const [, minute, sec, ms, text] = line;
         const minutes = parseInt(minute, 10);
         const seconds = parseInt(sec, 10);
@@ -64,10 +69,16 @@ const formatLyrics = (lyrics: string) => {
         formattedLyrics.push({ startMs: timeInMilis, text });
     }
 
-    if (formattedLyrics.length > 0) return formattedLyrics;
+    if (formattedLyrics.length > 0) {
+        return formattedLyrics;
+    }
 
-    const alternateSynchronizedLines = lyrics.matchAll(alternateTimeExp);
-    for (const line of alternateSynchronizedLines) {
+    for (const rawLine of lines) {
+        const line = rawLine.match(alternateTimeExp);
+        if (!line) {
+            continue;
+        }
+
         const [, timeInMilis, , text] = line;
         const cleanText = text
             .replaceAll(/\(\d+,\d+\)/g, '')
@@ -76,7 +87,9 @@ const formatLyrics = (lyrics: string) => {
         formattedLyrics.push({ startMs: Number(timeInMilis), text: cleanText });
     }
 
-    if (formattedLyrics.length > 0) return formattedLyrics;
+    if (formattedLyrics.length > 0) {
+        return formattedLyrics;
+    }
 
     // If no synchronized lyrics were found, return the original lyrics
     return lyrics;
