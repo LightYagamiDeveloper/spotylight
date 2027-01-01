@@ -275,7 +275,7 @@ function initAppUpdater(): void {
     const effectiveChannel = store.get('release_channel') as string;
     log.info('Effective update channel:', effectiveChannel);
     if (effectiveChannel === 'alpha') {
-        checkAllChannelsAndGetBest().then(({ result, updater: updaterInstance }) => {
+        void checkAllChannelsAndGetBest().then(({ result, updater: updaterInstance }) => {
             attachUpdaterMilestoneLogs(updaterInstance);
 
             if (!result?.isUpdateAvailable) {
@@ -378,7 +378,7 @@ ipcMain.on('input-focus-state', (_event, focused: boolean) => {
 });
 
 if (process.env.NODE_ENV === 'production') {
-    import('source-map-support').then((sourceMapSupport) => {
+    void import('source-map-support').then((sourceMapSupport) => {
         sourceMapSupport.install();
     });
 }
@@ -386,13 +386,13 @@ if (process.env.NODE_ENV === 'production') {
 const isDevelopment = process.env.NODE_ENV === 'development' || process.env.DEBUG_PROD === 'true';
 
 if (isDevelopment) {
-    import('electron-debug').then((electronDebug) => {
+    void import('electron-debug').then((electronDebug) => {
         electronDebug.default();
     });
 }
 
 const installExtensions = async () => {
-    import('electron-devtools-installer').then((installer) => {
+    void import('electron-devtools-installer').then((installer) => {
         const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
         const extensions = ['REACT_DEVELOPER_TOOLS', 'REDUX_DEVTOOLS'];
 
@@ -568,8 +568,9 @@ const createTray = () => {
         },
         {
             click: () => {
-                if (mainWindow === null) createWindow(false);
-                else {
+                if (mainWindow === null) {
+                    void createWindow(false);
+                } else {
                     showMainWindow();
                 }
             },
@@ -1206,7 +1207,7 @@ if (!singleInstance) {
                 });
             });
 
-            createWindow();
+            void createWindow();
             if (store.get('window_enable_tray', true)) {
                 createTray();
             }
