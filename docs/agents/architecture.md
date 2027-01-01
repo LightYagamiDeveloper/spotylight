@@ -1,6 +1,7 @@
 # Architecture
 
-Process and build boundaries. Read when work crosses main / preload / renderer / remote / web, or touches `window.api` / IPC.
+Process and build boundaries. Read when work crosses main / preload / renderer /
+remote / web, or touches `window.api` / IPC.
 
 ## Layout
 
@@ -22,7 +23,9 @@ Process and build boundaries. Read when work crosses main / preload / renderer /
 | Remote | `pnpm build:remote` (`remote.vite.config.ts`) | `out/remote` |
 | Default package | `pnpm build` | electron + remote |
 
-Desktop-only surfaces (custom themes, mpv, MPRIS, many `window.api.*` modules) must gate on `isElectron()` and null-check `window.api`. See `docs/CUSTOM_THEMES.md` for themes.
+Desktop-only surfaces (custom themes, mpv, MPRIS, many `window.api.*` modules)
+must gate on `isElectron()` and null-check `window.api`. See
+`docs/CUSTOM_THEMES.md` for themes.
 
 ## Aliases
 
@@ -41,9 +44,11 @@ Desktop-only surfaces (custom themes, mpv, MPRIS, many `window.api.*` modules) m
 - **preload** → preload + shared (plus the existing relative main env exception).
 - **shared** → no `/@/renderer`, `/@/main`, `/@/remote`, `/@/preload`.
 - **renderer** → `/@/renderer`, `/@/shared`, `/@/i18n` — not `/@/main`.
-- **remote** → `/@/remote`, `/@/shared`; may reuse selected `/@/renderer` utilities (theme, logger) — do not grow that into a full renderer dependency.
+- **remote** → `/@/remote`, `/@/shared`; may reuse selected `/@/renderer`
+  utilities (theme, logger) — do not grow that into a full renderer dependency.
 
-Electron capabilities from the UI: `window.api.*` (typed in `src/preload/index.d.ts`), never direct main imports.
+Electron capabilities from the UI: `window.api.*` (typed in
+`src/preload/index.d.ts`), never direct main imports.
 
 ## Related
 

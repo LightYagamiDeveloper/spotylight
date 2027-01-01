@@ -1,13 +1,15 @@
 # SpotyLight Context
 
-SpotyLight is a desktop music client for self-hosted servers (Navidrome, Jellyfin, OpenSubsonic).
+SpotyLight is a desktop music client for self-hosted servers (Navidrome,
+Jellyfin, OpenSubsonic).
 
 ## Glossary
 
 - **Server**: a configured backend music source (Navidrome, Jellyfin, or Subsonic-compatible).
 - **Player**: playback engine and queue state (web player, MPV, or DLNA output).
 - **Renderer**: React UI running in the Electron renderer process.
-- **Main process**: Electron main process handling OS integration, IPC handlers, and services.
+- **Main process**: Electron main process handling OS integration, IPC handlers,
+  and services.
 - **Remote**: web remote control interface served by the app.
 - **Custom theme**: user-provided theme JSON/CSS loaded from the themes directory.
 

@@ -1,8 +1,11 @@
 # Custom Themes
 
-Custom themes let you add your own light and dark themes to the **desktop** app without rebuilding SpotyLight. Drop JSON theme files into the Themes folder; SpotyLight watches that folder and reloads themes when files change.
+Custom themes let you add your own light and dark themes to the **desktop** app
+without rebuilding SpotyLight. Drop JSON theme files into the Themes folder;
+SpotyLight watches that folder and reloads themes when files change.
 
-Custom themes are **Electron / desktop only**. They are not available in the web or Docker builds.
+Custom themes are **Electron / desktop only**. They are not available in the web
+or Docker builds.
 
 ---
 
@@ -11,7 +14,8 @@ Custom themes are **Electron / desktop only**. They are not available in the web
 1. Open **Settings → General → Theme**.
 2. Under **Custom Themes**, click **Open Folder** to reveal the Themes directory.
 3. Add a `.json` file (for example `my-theme.json`).
-4. Select the theme from the Theme dropdown (it appears under Dark or Light based on `mode`).
+4. Select the theme from the Theme dropdown (it appears under Dark or Light
+   based on `mode`).
 
 You can also click **Reload** in Settings if a change was not picked up automatically.
 
@@ -25,7 +29,9 @@ You can also click **Reload** in Settings if a change was not picked up automati
 
 The development build uses the same folder.
 
-Theme files must be **`.json` files in the root of the Themes folder** (not nested in subfolders). Linked stylesheets may live next to them or in subfolders, as long as they stay inside Themes.
+Theme files must be **`.json` files in the root of the Themes folder** (not
+nested in subfolders). Linked stylesheets may live next to them or in
+subfolders, as long as they stay inside Themes.
 
 ---
 
@@ -61,7 +67,8 @@ Each theme is a single JSON object.
 | **id** | Filename without `.json` (e.g. `rose-pine-custom.json` → `rose-pine-custom`) |
 | **label** | Title-cased id with `-` / `_` replaced by spaces (e.g. `Rose Pine Custom`) |
 
-Use a unique filename. The id is what appears in settings and what you use when another theme `extends` this one.
+Use a unique filename. The id is what appears in settings and what you use when
+another theme `extends` this one.
 
 ### Fields
 
@@ -74,7 +81,8 @@ Use a unique filename. The id is what appears in settings and what you use when 
 | `mantineOverride` | No | Partial [Mantine theme override](https://mantine.dev/theming/theme-object/). |
 | `stylesheets` | No | Array of CSS file paths **relative to the Themes folder**. Contents are inlined when the theme is active. Paths that escape the Themes folder are ignored. |
 
-Unspecified color and app values fall back to SpotyLight’s default theme (and then to anything provided by `extends`).
+Unspecified color and app values fall back to SpotyLight’s default theme (and
+then to anything provided by `extends`).
 
 ---
 
@@ -98,7 +106,10 @@ Supported `colors` keys:
 | `state-success` | Success state |
 | `state-warning` | Warning state |
 
-Values must be valid CSS colors recognized by SpotyLight’s color validator (for example `rgb(...)`, `rgba(...)`, `#rrggbb`, `#rgb`). Named CSS colors like `red` are rejected. Invalid entries are ignored and listed under Custom Themes warnings in Settings.
+Values must be valid CSS colors recognized by SpotyLight’s color validator (for
+example `rgb(...)`, `rgba(...)`, `#rrggbb`, `#rgb`). Named CSS colors like `red`
+are rejected. Invalid entries are ignored and listed under Custom Themes
+warnings in Settings.
 
 ---
 
@@ -126,7 +137,8 @@ Supported `app` keys (CSS values as strings):
 
 ## Extending themes
 
-Use `extends` to start from a built-in or another custom theme and only override what you need.
+Use `extends` to start from a built-in or another custom theme and only override
+what you need.
 
 ```json
 {
@@ -141,21 +153,31 @@ Use `extends` to start from a built-in or another custom theme and only override
 Rules:
 
 - Custom theme fields always win over the theme they extend.
-- Custom → custom chains are flattened when loading (depth limit of 10; cycles are ignored).
-- If `extends` is a built-in id, merging with that built-in’s defaults happens in the renderer.
-- If `extends` is omitted, the theme still merges onto SpotyLight’s shared default palette.
+- Custom → custom chains are flattened when loading (depth limit of 10; cycles
+  are ignored).
+- If `extends` is a built-in id, merging with that built-in’s defaults happens
+  in the renderer.
+- If `extends` is omitted, the theme still merges onto SpotyLight’s shared
+  default palette.
 
 ### Built-in theme ids
 
 Use these as `extends` values (same ids as in Settings):
 
-`ayuDark`, `ayuLight`, `catppuccinLatte`, `catppuccinMocha`, `defaultDark`, `defaultLight`, `dracula`, `everforestDark`, `everforestLight`, `githubDark`, `githubLight`, `glassyDark`, `gruvboxDark`, `gruvboxLight`, `highContrastDark`, `highContrastLight`, `materialDark`, `materialLight`, `monokai`, `nightOwl`, `nord`, `oneDark`, `rosePine`, `rosePineDawn`, `rosePineMoon`, `shadesOfPurple`, `solarizedDark`, `solarizedLight`, `tokyoNight`, `vscodeDarkPlus`, `vscodeLightPlus`, `zenburn`
+`ayuDark`, `ayuLight`, `catppuccinLatte`, `catppuccinMocha`, `defaultDark`,
+`defaultLight`, `dracula`, `everforestDark`, `everforestLight`, `githubDark`,
+`githubLight`, `glassyDark`, `gruvboxDark`, `gruvboxLight`, `highContrastDark`,
+`highContrastLight`, `materialDark`, `materialLight`, `monokai`, `nightOwl`,
+`nord`, `oneDark`, `rosePine`, `rosePineDawn`, `rosePineMoon`, `shadesOfPurple`,
+`solarizedDark`, `solarizedLight`, `tokyoNight`, `vscodeDarkPlus`,
+`vscodeLightPlus`, `zenburn`
 
 ---
 
 ## Linked stylesheets
 
-For larger visual overrides (glass effects, layout tweaks, etc.), point `stylesheets` at CSS files inside the Themes folder:
+For larger visual overrides (glass effects, layout tweaks, etc.), point
+`stylesheets` at CSS files inside the Themes folder:
 
 ```json
 {
@@ -174,7 +196,9 @@ Themes/
 
 Notes:
 
-- SpotyLight watches **JSON** theme files for automatic reload. After editing only a CSS file, click **Reload** in Settings (or touch/save the `.json` file) so stylesheets are re-read.
+- SpotyLight watches **JSON** theme files for automatic reload. After editing
+  only a CSS file, click **Reload** in Settings (or touch/save the `.json` file)
+  so stylesheets are re-read.
 - Empty or unreadable stylesheet paths are skipped with a console warning.
 
 ---
@@ -218,7 +242,8 @@ Notes:
     "state-warning": "rgb(217, 119, 6)"
   },
   "app": {
-    "overlay-header": "linear-gradient(rgb(250 249 246 / 50%) 0%, rgb(250 249 246 / 80%))",
+    "overlay-header": "linear-gradient(rgb(250 249 246 / 50%) 0%, rgb(250 249
+    246 / 80%))",
     "scrollbar-handle-background": "rgba(120, 120, 120, 30%)"
   },
   "mantineOverride": {
@@ -256,4 +281,5 @@ Notes:
 | CSS changes not applying | Edit/save the `.json` or click **Reload**; stylesheet watch is tied to JSON changes. |
 | Extending does nothing / looks wrong | Confirm the `extends` id matches a built-in id or another custom filename (without `.json`). Avoid circular chains. |
 
-Broken themes still appear in Settings with their error message so you can fix them without digging through logs.
+Broken themes still appear in Settings with their error message so you can fix
+them without digging through logs.

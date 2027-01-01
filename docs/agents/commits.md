@@ -1,8 +1,12 @@
 # Commits
 
-Conventional Commits for history that can feed release notes and scoped changelogs. Enforced by commitlint (`commitlint.config.mjs`) and the Test workflow.
+Conventional Commits for history that can feed release notes and scoped
+changelogs. Enforced by commitlint (`commitlint.config.mjs`) and the Test
+workflow.
 
-Automatic Weblate translation commits (subject `Translated using Weblate`) are skipped via the config's `ignores` list, since they do not follow the conventional format.
+Automatic Weblate translation commits (subject `Translated using Weblate`) are
+skipped via the config's `ignores` list, since they do not follow the
+conventional format.
 
 ## Format
 
@@ -25,15 +29,20 @@ Examples:
 
 Use the conventional set (from `@commitlint/config-conventional`):
 
-`feat` · `fix` · `perf` · `refactor` · `docs` · `style` · `test` · `build` · `ci` · `chore` · `revert`
+`feat` · `fix` · `perf` · `refactor` · `docs` · `style` · `test` · `build` ·
+`ci` · `chore` · `revert`
 
-Prefer `feat` / `fix` / `perf` for user-facing notes; keep chore/build/ci out of highlight sections when generating notes.
+Prefer `feat` / `fix` / `perf` for user-facing notes; keep chore/build/ci out of
+highlight sections when generating notes.
 
 ## Scopes
 
-Scope = product area a release-note reader cares about — not Electron process (`main` / `preload`) and not “settings” (scope the feature the setting belongs to).
+Scope = product area a release-note reader cares about — not Electron process
+(`main` / `preload`) and not “settings” (scope the feature the setting belongs
+to).
 
-Scope is optional. When present, it must be one of (see `commitlint.config.mjs` — source of truth):
+Scope is optional. When present, it must be one of (see `commitlint.config.mjs`
+— source of truth):
 
 ### Product
 

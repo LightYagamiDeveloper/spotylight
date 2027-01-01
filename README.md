@@ -1,8 +1,11 @@
 # SpotyLight
 
-Client musicale self-hosted in stile Spotify per la propria libreria su Navidrome (e su server compatibili Subsonic/OpenSubsonic o Jellyfin).
+Client musicale self-hosted in stile Spotify per la propria libreria su
+Navidrome (e su server compatibili Subsonic/OpenSubsonic o Jellyfin).
 
-SpotyLight include branding proprio, supporto PWA per la versione web e hardening di sicurezza. È distribuito con licenza GPL-3.0 (vedi [LICENSE](LICENSE) e [NOTICE](NOTICE)).
+SpotyLight include branding proprio, supporto PWA per la versione web e
+hardening di sicurezza. È distribuito con licenza GPL-3.0 (vedi
+[LICENSE](LICENSE) e [NOTICE](NOTICE)).
 
 ## Indice
 
@@ -24,28 +27,35 @@ SpotyLight include branding proprio, supporto PWA per la versione web e hardenin
 
 - Versione applicazione: `1.17.0` (da `package.json`).
 - Sviluppo attivo sulla branch predefinita `main`.
-- Nessuna release pubblicata: si installa via Docker/Compose oppure si compila dai sorgenti.
+- Nessuna release pubblicata: si installa via Docker/Compose oppure si compila
+  dai sorgenti.
 
 ## Funzioni principali
 
 - Interfaccia moderna in stile Spotify, tema scuro e chiaro, temi personalizzabili.
 - Supporto server Navidrome, Subsonic/OpenSubsonic e Jellyfin.
 - Player web integrato e, nella app desktop, backend player MPV.
-- Scrobbling verso il server, testi sincronizzati e non, editor di playlist smart (Navidrome).
+- Scrobbling verso il server, testi sincronizzati e non, editor di playlist
+  smart (Navidrome).
 - Versione web installabile come PWA (service worker per l'app shell).
 - Versione desktop Electron multipiattaforma (Windows, macOS, Linux).
 
 ## Requisiti
 
-- Un server musicale: [Navidrome](https://www.navidrome.org/), un server [OpenSubsonic](https://opensubsonic.netlify.app/) o [Jellyfin](https://jellyfin.org/).
+- Un server musicale: [Navidrome](https://www.navidrome.org/), un server
+  [OpenSubsonic](https://opensubsonic.netlify.app/) o
+  [Jellyfin](https://jellyfin.org/).
 - Per l'uso via Docker: Docker e Docker Compose.
-- Per lo sviluppo o la build desktop: Node.js 24.x (l'immagine Docker usa `node:24.22.3-alpine`) e pnpm `11.5.2` (versione fissata in `packageManager`); per il player desktop serve MPV.
+- Per lo sviluppo o la build desktop: Node.js 24.x (l'immagine Docker usa
+  `node:24.22.3-alpine`) e pnpm `11.5.2` (versione fissata in `packageManager`);
+  per il player desktop serve MPV.
 
 ## Installazione
 
 ### Docker Compose (versione web)
 
-Il file [`docker-compose.yaml`](docker-compose.yaml) del repository contiene un esempio pronto:
+Il file [`docker-compose.yaml`](docker-compose.yaml) del repository contiene un
+esempio pronto:
 
 ```yaml
 services:
@@ -83,13 +93,16 @@ pnpm run build:web    # build della app web standalone
 pnpm run package      # pacchettizzazione desktop
 ```
 
-Lo script `postinstall` scarica Electron e ricompila le dipendenze native; servono gli strumenti di build della piattaforma.
+Lo script `postinstall` scarica Electron e ricompila le dipendenze native;
+servono gli strumenti di build della piattaforma.
 
 ## Uso
 
 1. Avvia l'app (Docker, web o desktop).
-2. Apri il menu server e aggiungi il tuo server inserendo URL completo (protocollo e porta), utente e password.
-3. Per Navidrome conviene salvare la password e alzare il `SessionTimeout` del server (es. 72h).
+2. Apri il menu server e aggiungi il tuo server inserendo URL completo
+   (protocollo e porta), utente e password.
+3. Per Navidrome conviene salvare la password e alzare il `SessionTimeout` del
+   server (es. 72h).
 
 ### Configurazione tramite variabili d'ambiente
 
@@ -107,7 +120,9 @@ Usate dalla versione Docker/web:
 | `PUBLIC_PATH` | Sottopercorso in cui è ospitata l'app, es. `/spotylight` |
 | `CSP_EXTRA_SRC` | Origini aggiuntive consentite dalla Content-Security-Policy |
 
-Le impostazioni dell'app (tema, lingua, ecc.) possono essere forzate al primo avvio con variabili `FS_*`: elenco completo in [`docs/ENV_SETTINGS.md`](docs/ENV_SETTINGS.md).
+Le impostazioni dell'app (tema, lingua, ecc.) possono essere forzate al primo
+avvio con variabili `FS_*`: elenco completo in
+[`docs/ENV_SETTINGS.md`](docs/ENV_SETTINGS.md).
 
 ## Test
 
@@ -124,7 +139,8 @@ L'unico test unitario presente è `tests/filter-regex.test.mjs` (runner `node:te
 node --test tests/
 ```
 
-Richiede le dipendenze installate (`pnpm install`) e un Node.js con supporto nativo al type stripping dei file TypeScript. La CI attuale non lo esegue.
+Richiede le dipendenze installate (`pnpm install`) e un Node.js con supporto
+nativo al type stripping dei file TypeScript. La CI attuale non lo esegue.
 
 ## Struttura
 
@@ -150,7 +166,8 @@ tests/       test unitari
 
 ## Licenza
 
-GPL-3.0. Vedi [`LICENSE`](LICENSE). Gli avvisi di copyright e di licenza conservati sono in [`NOTICE`](NOTICE).
+GPL-3.0. Vedi [`LICENSE`](LICENSE). Gli avvisi di copyright e di licenza
+conservati sono in [`NOTICE`](NOTICE).
 
 ## Crediti
 

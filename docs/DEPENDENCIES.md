@@ -34,5 +34,10 @@ None of the three can be removed without losing types or breaking the typecheck.
 
 ## Notes
 
-- Node is now declared in `package.json` (`engines.node: >=24`) and `.nvmrc` (24), matching the Node 24 image used by the Docker build.
-- `i18next-parser` was replaced by `i18next-cli`. The config lives in `i18next.config.ts` and keeps the same input globs, output catalog, sort order and 4-space indentation as before. The catalog at `src/renderer/i18n/locales/` is a key inventory only; the runtime translations loaded by the app are `src/i18n/locales/*.json` and are not touched by extraction.
+- Node is now declared in `package.json` (`engines.node: >=24`) and `.nvmrc`
+  (24), matching the Node 24 image used by the Docker build.
+- `i18next-parser` was replaced by `i18next-cli`. The config lives in
+  `i18next.config.ts` and keeps the same input globs, output catalog, sort order
+  and 4-space indentation as before. The catalog at `src/renderer/i18n/locales/`
+  is a key inventory only; the runtime translations loaded by the app are
+  `src/i18n/locales/*.json` and are not touched by extraction.
