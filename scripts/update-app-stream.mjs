@@ -16,15 +16,22 @@ if (positionalArgs.length > 3) {
     process.exit(1);
 }
 
-const packageFile = positionalArgs[0] || path.resolve(process.cwd(), 'package.json');
+const packageFile = path.resolve(positionalArgs[0] || path.resolve(process.cwd(), 'package.json'));
+if (path.extname(packageFile).toLowerCase() !== '.json') {
+    throw new Error('Package file must use .json extension');
+}
 
 const packageContent = fs.readFileSync(packageFile, 'utf8');
 const packageJson = JSON.parse(packageContent);
 const version = packageJson.version;
 
 const time = Math.floor((Date.parse(positionalArgs[1]) || Date.now()) / 1000);
-const metainfoFile =
-    positionalArgs[2] || path.resolve(process.cwd(), 'dev.lightyagami.spotylight.metainfo.xml');
+const metainfoFile = path.resolve(
+    positionalArgs[2] || path.resolve(process.cwd(), 'dev.lightyagami.spotylight.metainfo.xml'),
+);
+if (path.extname(metainfoFile).toLowerCase() !== '.xml') {
+    throw new Error('Metainfo file must use .xml extension');
+}
 
 const parser = new XMLParser({ ignoreAttributes: false });
 const metainfoContent = fs.readFileSync(metainfoFile, 'utf8');

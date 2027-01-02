@@ -104,8 +104,22 @@ const labelFromId = (id: string) =>
         .replace(/\b\w/g, (char) => char.toUpperCase())
         .trim() || id;
 
+const isPathInsideThemesDir = (targetPath: string): boolean => {
+    const resolvedTarget = path.resolve(targetPath);
+    const relative = path.relative(path.resolve(themesPath), resolvedTarget);
+    return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative);
+};
+
+const readTrustedTextFile = async (filePath: string): Promise<string> => {
+    const resolvedPath = path.resolve(filePath);
+    if (!isPathInsideThemesDir(resolvedPath)) {
+        throw new Error(`Refusing to read file outside themes directory: ${resolvedPath}`);
+    }
+    return fs.readFile(resolvedPath, 'utf8');
+};
+
 const readJsonFile = async (filePath: string): Promise<RawCustomTheme> => {
-    const content = await fs.readFile(filePath, 'utf8');
+    const content = await readTrustedTextFile(filePath);
     const parsed = JSON.parse(content);
 
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
@@ -159,7 +173,7 @@ const readStylesheetContents = async (stylesheetPaths: string[]): Promise<string
     const contents = await Promise.all(
         stylesheetPaths.map(async (stylesheetPath) => {
             try {
-                return await fs.readFile(stylesheetPath, 'utf8');
+                return await readTrustedTextFile(stylesheetPath);
             } catch (error) {
                 log.warn(`Failed to read linked stylesheet ${stylesheetPath}`, error);
                 return '';
