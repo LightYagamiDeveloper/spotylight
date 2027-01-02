@@ -286,7 +286,8 @@ const sentenceCasePostProcessor: PostProcessorModule = {
     },
     type: 'postProcessor',
 };
-i18n.use(lowerCasePostProcessor)
+void i18n
+    .use(lowerCasePostProcessor)
     .use(upperCasePostProcessor)
     .use(titleCasePostProcessor)
     .use(sentenceCasePostProcessor)

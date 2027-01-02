@@ -187,7 +187,9 @@ const ReleaseNotesContent = ({ onDismiss, version }: ReleaseNotesContentProps) =
                 {releaseOptions.length > 1 && (
                     <Select
                         data={releaseOptions}
-                        onChange={(v) => v && setSelectedVersion(v)}
+                        onChange={(v) => {
+                            if (v) setSelectedVersion(v);
+                        }}
                         value={selectedVersion}
                     />
                 )}
@@ -221,7 +223,9 @@ const ReleaseNotesContent = ({ onDismiss, version }: ReleaseNotesContentProps) =
                 {releaseOptions.length > 1 && (
                     <Select
                         data={releaseOptions}
-                        onChange={(v) => v && setSelectedVersion(v)}
+                        onChange={(v) => {
+                            if (v) setSelectedVersion(v);
+                        }}
                         value={selectedVersion}
                     />
                 )}
@@ -255,7 +259,9 @@ const ReleaseNotesContent = ({ onDismiss, version }: ReleaseNotesContentProps) =
                 {releaseOptions.length > 1 && (
                     <Select
                         data={releaseOptions}
-                        onChange={(v) => v && setSelectedVersion(v)}
+                        onChange={(v) => {
+                            if (v) setSelectedVersion(v);
+                        }}
                         value={selectedVersion}
                     />
                 )}
