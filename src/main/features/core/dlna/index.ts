@@ -10,6 +10,7 @@ import {
     unlinkSync,
 } from 'fs';
 import http from 'http';
+import { isIP } from 'node:net';
 import os from 'os';
 import path from 'path';
 
@@ -51,6 +52,66 @@ import { discoverDevices } from './ssdp-discovery';
 
 import log from '/@/main/logger';
 import { parseHttpUrl } from '/@/shared/utils/parse-http-url';
+
+const isPrivateIpv4 = (hostname: string): boolean => {
+    const parts = hostname.split('.').map((part) => Number(part));
+    if (
+        parts.length !== 4 ||
+        parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)
+    ) {
+        return false;
+    }
+    const [a, b] = parts;
+    return (
+        a === 10 ||
+        a === 127 ||
+        (a === 100 && b >= 64 && b <= 127) ||
+        (a === 169 && b === 254) ||
+        (a === 172 && b >= 16 && b <= 31) ||
+        (a === 192 && b === 168)
+    );
+};
+
+const isPrivateIpv6 = (hostname: string): boolean => {
+    const normalized = hostname.toLowerCase();
+    return (
+        normalized === '::1' ||
+        normalized.startsWith('fc') ||
+        normalized.startsWith('fd') ||
+        normalized.startsWith('fe80:')
+    );
+};
+
+const isAllowedDlnaHost = (hostname: string): boolean => {
+    const lower = hostname.toLowerCase();
+    if (lower === 'localhost' || lower.endsWith('.local')) return true;
+    const ipVersion = isIP(lower);
+    if (ipVersion === 4) return isPrivateIpv4(lower);
+    if (ipVersion === 6) return isPrivateIpv6(lower);
+    return false;
+};
+
+const assertSafeDlnaUrl = (value: string): URL => {
+    const url = parseHttpUrl(value);
+    if (!isAllowedDlnaHost(url.hostname)) {
+        throw new Error('DLNA URL host is not allowed');
+    }
+    return url;
+};
+
+const safeTmpPath = (fileName: string): null | string => {
+    const safeName = path.basename(fileName);
+    if (!safeName || safeName !== fileName || !/^[a-zA-Z0-9._-]+$/.test(safeName)) {
+        return null;
+    }
+    const tmpRoot = path.resolve(os.tmpdir());
+    const filePath = path.resolve(tmpRoot, safeName);
+    const relative = path.relative(tmpRoot, filePath);
+    if (relative.startsWith('..') || path.isAbsolute(relative)) {
+        return null;
+    }
+    return filePath;
+};
 
 let connectedDevice: DlnaDevice | null = null;
 let currentCoordinatorId = '';
@@ -431,18 +492,12 @@ async function ensureEventServer(): Promise<void> {
         ) {
             try {
                 const qs = new URLSearchParams(req.url.split('?')[1] ?? '');
-                const filePath = qs.get('path');
-                const tmpRoot = path.resolve(os.tmpdir());
-                const safeName = filePath ? path.basename(filePath) : '';
-                const resolvedPath = safeName ? path.resolve(tmpRoot, safeName) : '';
-                if (
-                    !filePath ||
-                    safeName !== path.basename(filePath) ||
-                    !resolvedPath?.startsWith(tmpRoot + path.sep) ||
-                    !servedTempFiles.has(resolvedPath)
-                ) {
+                const requestedPath = qs.get('path');
+                const resolvedPath = requestedPath ? safeTmpPath(requestedPath) : null;
+                if (!requestedPath || !resolvedPath || !servedTempFiles.has(resolvedPath)) {
                     res.writeHead(403);
-                    return res.end();
+                    res.end();
+                    return;
                 }
                 const stat = statSync(resolvedPath);
                 const fileSize = stat.size;
@@ -524,7 +579,10 @@ function fetchTopologyForDevice(device: DlnaDevice): Promise<string> {
         try {
             const parsedUrl = new URL(device.controlUrl);
             const controlUrl = `http://${parsedUrl.hostname}:1400/ZoneGroupTopology/Control`;
-            dlnaLog(`[Discovery/Topology] Requesting from ${device.name} at ${controlUrl}`);
+            const safeControlUrl = assertSafeDlnaUrl(controlUrl);
+            dlnaLog(
+                `[Discovery/Topology] Requesting from ${device.name} at ${safeControlUrl.toString()}`,
+            );
             const body = `<?xml version="1.0" encoding="utf-8"?>
             <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
                 <s:Body>
@@ -532,7 +590,6 @@ function fetchTopologyForDevice(device: DlnaDevice): Promise<string> {
                 </s:Body>
             </s:Envelope>`;
             const req = http.request(
-                controlUrl,
                 {
                     headers: {
                         Connection: 'close',
@@ -541,7 +598,11 @@ function fetchTopologyForDevice(device: DlnaDevice): Promise<string> {
                         SOAPAction:
                             '"urn:schemas-upnp-org:service:ZoneGroupTopology:1#GetZoneGroupState"',
                     },
+                    hostname: safeControlUrl.hostname,
                     method: 'POST',
+                    path: `${safeControlUrl.pathname}${safeControlUrl.search}`,
+                    port: safeControlUrl.port || '80',
+                    protocol: safeControlUrl.protocol,
                 },
                 (res) => {
                     dlnaLog(`[Discovery/Topology] HTTP ${res.statusCode} from ${device.name}`);
@@ -581,15 +642,28 @@ function fetchTopologyForDevice(device: DlnaDevice): Promise<string> {
 }
 
 function fetchXml(url: string): Promise<string> {
-    parseHttpUrl(url);
+    let parsedUrl: URL;
+    try {
+        parsedUrl = assertSafeDlnaUrl(url);
+    } catch {
+        return Promise.resolve('');
+    }
     return new Promise((resolve) => {
-        const req = http.get(url, (res) => {
-            let data = '';
-            res.on('data', (chunk) => (data += chunk));
-            res.on('end', () => {
-                resolve(data);
-            });
-        });
+        const req = http.get(
+            {
+                hostname: parsedUrl.hostname,
+                path: `${parsedUrl.pathname}${parsedUrl.search}`,
+                port: parsedUrl.port || (parsedUrl.protocol === 'https:' ? 443 : 80),
+                protocol: parsedUrl.protocol,
+            },
+            (res) => {
+                let data = '';
+                res.on('data', (chunk) => (data += chunk));
+                res.on('end', () => {
+                    resolve(data);
+                });
+            },
+        );
         req.on('error', () => {
             resolve('');
         });
@@ -905,6 +979,7 @@ function refreshTopology() {
     try {
         const parsedUrl = new URL(connectedDevice.controlUrl);
         const controlUrl = `http://${parsedUrl.hostname}:1400/ZoneGroupTopology/Control`;
+        const safeControlUrl = assertSafeDlnaUrl(controlUrl);
         const body = `<?xml version="1.0" encoding="utf-8"?>
             <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
                 <s:Body>
@@ -912,7 +987,6 @@ function refreshTopology() {
                 </s:Body>
             </s:Envelope>`;
         const req = http.request(
-            controlUrl,
             {
                 headers: {
                     Connection: 'close',
@@ -921,7 +995,11 @@ function refreshTopology() {
                     SOAPAction:
                         '"urn:schemas-upnp-org:service:ZoneGroupTopology:1#GetZoneGroupState"',
                 },
+                hostname: safeControlUrl.hostname,
                 method: 'POST',
+                path: `${safeControlUrl.pathname}${safeControlUrl.search}`,
+                port: safeControlUrl.port || '80',
+                protocol: safeControlUrl.protocol,
             },
             (res) => {
                 let data = '';
@@ -942,13 +1020,14 @@ function refreshTopology() {
 }
 
 async function renewEventSubscription(device: DlnaDevice): Promise<void> {
-    if (!subscriptionSid) return;
+    const sid = subscriptionSid;
+    if (!sid) return;
     try {
-        const parsedUrl = new URL(getEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getEventUrl(device));
         await new Promise<void>((resolve, reject) => {
             const req = http.request(
                 {
-                    headers: { SID: subscriptionSid!, TIMEOUT: 'Second-1800' },
+                    headers: { SID: sid, TIMEOUT: 'Second-1800' },
                     hostname: parsedUrl.hostname,
                     method: 'SUBSCRIBE',
                     path: parsedUrl.pathname,
@@ -974,13 +1053,14 @@ async function renewEventSubscription(device: DlnaDevice): Promise<void> {
 }
 
 async function renewTopologySubscription(device: DlnaDevice): Promise<void> {
-    if (!topologySubscriptionSid) return;
+    const sid = topologySubscriptionSid;
+    if (!sid) return;
     try {
-        const parsedUrl = new URL(getTopologyEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getTopologyEventUrl(device));
         await new Promise<void>((resolve, reject) => {
             const req = http.request(
                 {
-                    headers: { SID: topologySubscriptionSid!, TIMEOUT: 'Second-1800' },
+                    headers: { SID: sid, TIMEOUT: 'Second-1800' },
                     hostname: parsedUrl.hostname,
                     method: 'SUBSCRIBE',
                     path: parsedUrl.pathname,
@@ -1035,7 +1115,7 @@ async function startEventSubscription(device: DlnaDevice): Promise<void> {
     await ensureEventServer();
     const callbackUrl = `http://${lanIp}:${eventServerPort}/notify`;
     try {
-        const parsedUrl = new URL(getEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getEventUrl(device));
         const sid = await new Promise<string>((resolve, reject) => {
             const req = http.request(
                 {
@@ -1412,7 +1492,7 @@ async function startTopologySubscription(device: DlnaDevice): Promise<void> {
     await ensureEventServer();
     const callbackUrl = `http://${lanIp}:${eventServerPort}/topology`;
     try {
-        const parsedUrl = new URL(getTopologyEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getTopologyEventUrl(device));
         const sid = await new Promise<string>((resolve, reject) => {
             const req = http.request(
                 {
@@ -1453,13 +1533,14 @@ async function stopEventSubscription(device: DlnaDevice): Promise<void> {
         clearTimeout(subscriptionRenewalTimeout);
         subscriptionRenewalTimeout = null;
     }
-    if (!subscriptionSid) return;
+    const sid = subscriptionSid;
+    if (!sid) return;
     try {
-        const parsedUrl = new URL(getEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getEventUrl(device));
         await new Promise<void>((resolve) => {
             const req = http.request(
                 {
-                    headers: { SID: subscriptionSid! },
+                    headers: { SID: sid },
                     hostname: parsedUrl.hostname,
                     method: 'UNSUBSCRIBE',
                     path: parsedUrl.pathname,
@@ -1509,13 +1590,14 @@ async function stopTopologySubscription(device: DlnaDevice): Promise<void> {
         clearTimeout(topologyRenewalTimeout);
         topologyRenewalTimeout = null;
     }
-    if (!topologySubscriptionSid) return;
+    const sid = topologySubscriptionSid;
+    if (!sid) return;
     try {
-        const parsedUrl = new URL(getTopologyEventUrl(device));
+        const parsedUrl = assertSafeDlnaUrl(getTopologyEventUrl(device));
         await new Promise<void>((resolve) => {
             const req = http.request(
                 {
-                    headers: { SID: topologySubscriptionSid! },
+                    headers: { SID: sid },
                     hostname: parsedUrl.hostname,
                     method: 'UNSUBSCRIBE',
                     path: parsedUrl.pathname,
@@ -2248,10 +2330,8 @@ ipcMain.handle(
         const safeUrlId = createHash('md5').update(data.url).digest('hex').substring(0, 16);
         const pp = data.preservePitch ? '1' : '0';
         const fileName = `dlna-speed-${safeUrlId}-s${data.speed}-p${pp}.mp3`;
-        const safeFileName = path.basename(fileName);
-        const tmpRoot = path.resolve(os.tmpdir());
-        const filePath = path.resolve(tmpRoot, safeFileName);
-        if (!filePath.startsWith(tmpRoot + path.sep)) {
+        const filePath = safeTmpPath(fileName);
+        if (!filePath) {
             return null;
         }
         if (servedTempFiles.has(filePath) && existsSync(filePath)) {
@@ -2332,10 +2412,8 @@ ipcMain.handle(
         const safeUrlId = createHash('md5').update(data.url).digest('hex').substring(0, 16);
         const pp = data.preservePitch ? '1' : '0';
         const fileName = `dlna-speed-${safeUrlId}-s${data.speed}-p${pp}.mp3`;
-        const safeFileName = path.basename(fileName);
-        const tmpRoot = path.resolve(os.tmpdir());
-        const filePath = path.resolve(tmpRoot, safeFileName);
-        if (!filePath.startsWith(tmpRoot + path.sep)) {
+        const filePath = safeTmpPath(fileName);
+        if (!filePath) {
             return null;
         }
         try {
